@@ -948,7 +948,7 @@ export function HeroStage() {
                     y="22"
                     textAnchor="middle"
                     fontSize="64"
-                    fontWeight="700"
+                    fontWeight="600"
                     letterSpacing="-1"
                     strokeWidth="1.6"
                     strokeLinejoin="round"

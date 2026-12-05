@@ -28,6 +28,13 @@ export interface TestimonialCardProps {
   /** Текст посилання на сайт клієнта. */
   siteLabel?: string;
   /**
+   * Вимкнене посилання на сайт клієнта (наприклад, сайт тимчасово не працює).
+   * Робиться через `aria-disabled`, без адреси: посилання лишається у фокусі, але нікуди не веде.
+   */
+  siteDisabled?: boolean;
+  /** Пояснення, чому посилання на сайт вимкнене. Показується під ним і читається через `aria-describedby`. */
+  siteDisabledReason?: string;
+  /**
    * Адреса оригіналу відгуку (профіль на Upwork тощо). Відкривається в новій вкладці.
    * Без адреси посилання під відгуком немає.
    */
@@ -102,6 +109,8 @@ export function TestimonialCard({
   originalLang = "en",
   siteHref,
   siteLabel = "Zobacz stronę klienta",
+  siteDisabled = false,
+  siteDisabledReason,
   sourceHref,
   sourceLabel = "Opinia na Upwork",
   sourceDisabled = false,
@@ -111,6 +120,7 @@ export function TestimonialCard({
 }: TestimonialCardProps) {
   const rootRef = useRef<HTMLElement>(null);
   const reasonId = useId();
+  const siteReasonId = useId();
   const originalId = useId();
   const [showOriginal, setShowOriginal] = useState(false);
   const stars = Math.max(0, Math.min(5, Math.round(rating)));
@@ -172,6 +182,7 @@ export function TestimonialCard({
   }, [revealDelay]);
 
   const showReason = sourceDisabled && Boolean(sourceDisabledReason);
+  const showSiteReason = siteDisabled && Boolean(siteDisabledReason);
 
   // moves: у активному посиланні стрілка «тягне» в нову вкладку, зсуваючись угору й управо.
   const arrow = (moves: boolean) => (
@@ -188,6 +199,27 @@ export function TestimonialCard({
     >
       <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
     </svg>
+  );
+
+  // Вимкнене посилання: без адреси, лишається у фокусі, під ним пояснення (якщо є).
+  const disabledLink = (label: string, reason: string | undefined, id: string) => (
+    <span className="flex flex-col gap-2">
+      <span
+        role="link"
+        tabIndex={0}
+        aria-disabled="true"
+        aria-describedby={reason ? id : undefined}
+        className={`${linkBase} cursor-not-allowed text-text-muted`}
+      >
+        {label}
+        {arrow(false)}
+      </span>
+      {reason && (
+        <span id={id} className="text-caption text-text-muted">
+          {reason}
+        </span>
+      )}
+    </span>
   );
 
   return (
@@ -207,7 +239,10 @@ export function TestimonialCard({
             data-star
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className={`size-5 ${i < stars ? "fill-accent" : "fill-line"}`}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+            // Порожня зірка — контур accent: відрізняється від заповненої формою, а не лише кольором.
+            className={`size-6 ${i < stars ? "fill-accent" : "fill-none stroke-accent"}`}
           >
             <path d="M12 2.5l2.94 6.08 6.56.9-4.78 4.63 1.17 6.64L12 17.6l-5.89 3.15 1.17-6.64L2.5 9.48l6.56-.9L12 2.5Z" />
           </svg>
@@ -262,7 +297,7 @@ export function TestimonialCard({
       <figcaption className="flex items-center gap-4 border-t border-line pt-6">
         <span
           aria-hidden="true"
-          className="flex aspect-portrait size-12 shrink-0 items-center justify-center rounded-control bg-accent text-body-strong text-canvas"
+          className="flex aspect-portrait size-8 shrink-0 items-center justify-center rounded-control bg-accent text-body-strong text-canvas"
         >
           {initials}
         </span>
@@ -272,38 +307,26 @@ export function TestimonialCard({
         </span>
       </figcaption>
 
-      {(siteHref || sourceHref || sourceDisabled) && (
+      {(siteHref || siteDisabled || sourceHref || sourceDisabled) && (
         <div className="flex flex-wrap gap-x-6 gap-y-3">
-          {siteHref && (
-            <a
-              href={siteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkActive}
-            >
-              <DrawnLabel>{siteLabel}</DrawnLabel>
-              <span className="sr-only">(otwiera się w nowej karcie)</span>
-              {arrow(true)}
-            </a>
+          {siteDisabled ? (
+            disabledLink(siteLabel, showSiteReason ? siteDisabledReason : undefined, siteReasonId)
+          ) : (
+            siteHref && (
+              <a
+                href={siteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkActive}
+              >
+                <DrawnLabel>{siteLabel}</DrawnLabel>
+                <span className="sr-only">(otwiera się w nowej karcie)</span>
+                {arrow(true)}
+              </a>
+            )
           )}
           {sourceDisabled ? (
-            <span className="flex flex-col gap-2">
-              <span
-                role="link"
-                tabIndex={0}
-                aria-disabled="true"
-                aria-describedby={showReason ? reasonId : undefined}
-                className={`${linkBase} cursor-not-allowed text-text-muted`}
-              >
-                {sourceLabel}
-                {arrow(false)}
-              </span>
-              {showReason && (
-                <span id={reasonId} className="text-caption text-text-muted">
-                  {sourceDisabledReason}
-                </span>
-              )}
-            </span>
+            disabledLink(sourceLabel, showReason ? sourceDisabledReason : undefined, reasonId)
           ) : (
             sourceHref && (
               <a

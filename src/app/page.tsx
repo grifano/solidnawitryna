@@ -97,7 +97,13 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <Navigation items={menu} label="Menu główne" menuLabel="Menu" />
+          {/* Поля панелі меню такі самі, як поля сторінки: пункти стоять на одній лінії з контентом. */}
+          <Navigation
+            items={menu}
+            label="Menu główne"
+            menuLabel="Menu"
+            panelClassName="max-lg:px-4 md:max-lg:px-16"
+          />
         </header>
       </div>
 

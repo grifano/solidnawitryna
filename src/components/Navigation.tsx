@@ -46,6 +46,13 @@ export interface NavigationProps {
   closeLabel?: string;
   /** Клас для зовнішнього `nav` (положення в шапці тощо). */
   className?: string;
+  /**
+   * Бокові поля панелі меню на вузькому екрані, щоб пункти стояли на одній лінії з контентом
+   * сторінки. Задає сторінка, бо поля належать її розкладці. Кожен клас пиши з префіксом `max-lg:`
+   * (на широкому екрані цей самий список стоїть у ряд у шапці й полів не має):
+   * `"max-lg:px-4 md:max-lg:px-16"`.
+   */
+  panelClassName?: string;
 }
 
 const itemBase =
@@ -71,7 +78,9 @@ const wrapperBase =
 const listBase =
   "flex gap-2 " +
   "max-lg:h-full max-lg:flex-col max-lg:overflow-y-auto " +
-  "max-lg:bg-canvas max-lg:px-4 md:max-lg:px-16 max-lg:pt-8 max-lg:pb-8";
+  "max-lg:bg-canvas max-lg:pt-8 max-lg:pb-8";
+// Поля панелі, якщо сторінка не передала свої (panelClassName).
+const panelDefault = "max-lg:px-4";
 
 /*
  * Таймлайн анімації меню той самий, що в заставки першого екрана (HeroStage):
@@ -116,6 +125,7 @@ export function Navigation({
   menuLabel = "Menu",
   closeLabel = "Zamknij",
   className,
+  panelClassName = panelDefault,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   // Список видно на вузькому екрані, поки меню відкрите або триває анімація закриття.
@@ -283,7 +293,7 @@ export function Navigation({
         style={{ top: edge.top }}
         className={[wrapperBase, shown ? "" : "max-lg:hidden"].join(" ")}
       >
-        <ul id={listId} ref={listRef} className={listBase}>
+        <ul id={listId} ref={listRef} className={`${listBase} ${panelClassName}`}>
           {items.map((item, index) => {
             const active = !item.disabled && item.href === activeHref;
             if (item.disabled) {

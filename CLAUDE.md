@@ -74,12 +74,12 @@
 - **Button:** варіанти `primary` (заливка `accent`, hover `accent-hover`, текст `text-canvas`) і `secondary` (межа `text-muted`, hover `surface`); розміри `md`, `lg`. З `href` стає посиланням `next/link` (сторінка, якір, зовнішня адреса в новій вкладці); з `href` і `disabled` адреса прибирається (`span role="link"`). Вимкнена: `disabled` у пропсах дає `aria-disabled`, пояснення в `disabledReason` (`aria-describedby`).
 - **FormField:** поле з підписом над ним (`label` обов'язковий), `error`, `disabled`. Межа `text-muted` 2 px. Стани: default, hover (заливка `surface` у будь-якому стані, звичайна межа ще й `text`), focus, заповнене, помилка (`danger`, іконка, `aria-invalid`), disabled.
 - **WorkCard:** вся картка — одне посилання. Пропси `title`, `description`, `image`, `imageAlt`, `href`, `sizes`, `disabled`, `disabledReason`. Обкладинка `aspect-cover`, `rounded-card`, рамка `line`. Hover: рамка й назва `accent`. Disabled: без адреси (`aria-disabled`), у фокусі, hover немає, обкладинка сіра.
-- **Navigation** (клієнтський): пропси `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`. Активний пункт `aria-current="page"`. Пункт `items` може бути `disabled` (з `disabledReason`). Менше 1024 px згортається в кнопку-меню на весь екран; закривається кнопкою, Escape або вибором пункту.
+- **Navigation** (клієнтський): пропси `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`, `panelClassName` (бокові поля відкритого меню задає сторінка, класи з префіксом `max-lg:`). Активний пункт `aria-current="page"`. Пункт `items` може бути `disabled` (з `disabledReason`). Менше 1024 px згортається в кнопку-меню на весь екран; закривається кнопкою, Escape або вибором пункту.
 - **Logo:** `variant` `full` або `mark`; з `href` — посилання, без нього `role="img"`. Hover: знак припіднімається вправо (`rotate-6`). `disabled` (лише з `href`): без адреси (`aria-disabled`), у фокусі, hover немає.
 - **Chip:** коротка неінтерактивна позначка, рамка `line`, `text-caption`, `rounded-control`. Кілька — в `ul` > `li` з `flex flex-wrap gap-3`.
-- **TestimonialCard** (клієнтський): відгук клієнта. Пропси `quote`, `name`, `role`, `rating`, `translated` (позначка «(tłumaczenie)»), `original` і `originalLang` (кнопка «Pokaż oryginał» розгортає оригінал на картці), `siteHref`, `siteLabel` (живий сайт клієнта), `sourceHref`, `sourceLabel`, `sourceDisabled`, `sourceDisabledReason`, `revealDelay`. Сама картка не натискається; посилання відкриваються в новій вкладці. Hover і focus посилань: лінія під текстом малюється зліва направо (як підкреслення шапки в мобільному меню), значок зсувається на 2 px. Поява при прокрутці (підйом і проявлення, зірки по одній), без анімації при `motion-reduce` і без JS.
+- **TestimonialCard** (клієнтський): відгук клієнта. Пропси `quote`, `name`, `role`, `rating`, `translated` (позначка «(tłumaczenie)»), `original` і `originalLang` (кнопка «Pokaż oryginał» розгортає оригінал на картці), `siteHref`, `siteLabel`, `siteDisabled`, `siteDisabledReason` (живий сайт клієнта), `sourceHref`, `sourceLabel`, `sourceDisabled`, `sourceDisabledReason`, `revealDelay`. Сама картка не натискається; посилання відкриваються в новій вкладці. Hover і focus посилань: лінія під текстом малюється зліва направо (як підкреслення шапки в мобільному меню), значок зсувається на 2 px. Поява при прокрутці (підйом і проявлення, зірки по одній), без анімації при `motion-reduce` і без JS.
 - **IconButton:** кругла кнопка зі значком; `label` обов'язковий (`aria-label`), `disabled` через `aria-disabled`, значок `size-6 fill-current`.
-- Спільне для інтерактивних: focus — контур 2 px `accent`, відступ 3 px; перехід 150 мс; без анімації при `motion-reduce`.
+- Спільне для інтерактивних: focus — контур 2 px `accent`, відступ 3 px; переходи й анімації станів від 150 до 300 мс (зміна кольору — 150 мс, малювання лінії чи рух — до 300 мс); без анімації при `motion-reduce`.
 
 ## Правила
 
@@ -89,7 +89,7 @@
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#123456]`, `text-[17px]`) заборонені.
 - Нові кольори не додавати.
 - Використовуй готові компоненти замість нових.
-- Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку. Виняток: перемикач, який завжди доступний, disabled не має (кнопка «Pokaż oryginał» у `TestimonialCard`).
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`), а не атрибут `disabled`.
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/…"`), не з `public`.
 - Після змін у компонентах оновлюй його історію (Controls) і документацію в Storybook. Новий компонент: одразу історія й docs, потім рядок у розділі «Компоненти».
