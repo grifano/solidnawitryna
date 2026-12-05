@@ -3,6 +3,7 @@ import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
+import { RotatingWord } from "@/components/RotatingWord";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import portrait from "@/assets/serhii.jpg";
 import { HeroStage } from "./HeroStage";
@@ -12,6 +13,22 @@ const menu = [
   { label: "Realizacje", href: "#cases" },
   { label: "Usługi", href: "#services" },
   { label: "O mnie", href: "#about" },
+];
+
+/*
+ * Для кого сайти (родовий відмінок після «dla»). Транспортних компаній тут немає свідомо:
+ * конкуренція з роботодавцем.
+ */
+const AUDIENCES = [
+  "fryzjerów",
+  "mechaników",
+  "dentystów",
+  "kawiarni",
+  "salonów kosmetycznych",
+  "restauracji",
+  "fizjoterapeutów",
+  "wulkanizacji",
+  "hydraulików",
 ];
 
 /* Адреса консультації: коли буде Calendly, заміни якір на https://calendly.com/… */
@@ -116,14 +133,24 @@ export default function Home() {
         >
           <div className="flex flex-col items-start gap-6">
             <p data-intro="reveal" className="text-label text-accent uppercase">
-              Marka i strona dla małych firm usługowych
+              Strony dla małych firm usługowych
             </p>
             <h1 className="text-heading md:text-display">
               Strona, o którą nie trzeba się martwić
             </h1>
+            {/* Слово, що змінюється, стоїть у кінці окремого рядка: запас під найдовше слово
+                лишається порожнім місцем праворуч, і текст не стрибає. */}
             <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
-              Robię markę i stronę, a potem się nią opiekuję. SEO, aktualizacje,
-              kopie zapasowe i bezpieczeństwo biorę na siebie.
+              <span className="block">
+                Tworzę strony od A do Z dla{" "}
+                <RotatingWord
+                  words={AUDIENCES}
+                  suffix="."
+                  className="text-lead-strong text-text"
+                />
+              </span>
+              Nigdzie nie znikam. Ze mną dostajesz stałą opiekę, stały kontakt i szybką
+              pomoc.
             </p>
             {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
             <div
