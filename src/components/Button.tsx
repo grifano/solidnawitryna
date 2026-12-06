@@ -6,11 +6,15 @@ import {
   type ReactNode,
 } from "react";
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "link";
 export type ButtonSize = "md" | "lg";
 
 interface ButtonBaseProps {
-  /** Вигляд кнопки: `primary` — на кольорі accent, `secondary` — без заливки, з межею. */
+  /**
+   * Вигляд кнопки: `primary` — на кольорі accent, `secondary` — без заливки, з межею,
+   * `link` — текстове посилання кольору accent поруч з основною кнопкою (без межі й заливки,
+   * при hover і focus під текстом малюється лінія зліва направо).
+   */
   variant?: ButtonVariant;
   /** Розмір: `md` — звичайний, `lg` — великий. */
   size?: ButtonSize;
@@ -66,6 +70,8 @@ const variants: Record<ButtonVariant, string> = {
     "border-accent bg-accent text-canvas not-aria-disabled:hover:bg-accent-hover",
   secondary:
     "border-text-muted bg-transparent text-text not-aria-disabled:hover:bg-surface",
+  /* Межа прозора, але лишається: висота й базова лінія такі самі, як у кнопок поруч. */
+  link: "group border-transparent bg-transparent text-accent",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -73,13 +79,37 @@ const sizes: Record<ButtonSize, string> = {
   lg: "px-8 py-4 text-lead-strong",
 };
 
-const disabledStyles =
-  "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-text-muted";
+const disabledStyles: Record<ButtonVariant, string> = {
+  primary:
+    "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-text-muted",
+  secondary:
+    "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-text-muted",
+  link: "aria-disabled:cursor-not-allowed aria-disabled:text-text-muted",
+};
+
+/** Для `link`: лінія під текстом малюється зліва направо при hover і focus (як у TestimonialCard). */
+function Label({ variant, children }: { variant: ButtonVariant; children: ReactNode }) {
+  if (variant !== "link") return children;
+  return (
+    <span className="relative">
+      {children}
+      <span
+        aria-hidden="true"
+        className={
+          "absolute inset-x-0 top-full h-0.5 origin-left scale-x-0 bg-current " +
+          "transition-transform duration-300 ease-in-out motion-reduce:transition-none " +
+          "group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-disabled:hidden"
+        }
+      />
+    </span>
+  );
+}
 
 export type ButtonProps = ButtonLinkProps | ButtonActionProps;
 
 /**
- * Кнопка дизайн-системи: основна дія (`primary`) або другорядна (`secondary`).
+ * Кнопка дизайн-системи: основна дія (`primary`), другорядна (`secondary`) або текстове
+ * посилання поруч з основною (`link`).
  * Без `href` це `<button>`, з `href` — посилання з тим самим виглядом.
  */
 export function Button(props: ButtonProps) {
@@ -121,7 +151,7 @@ function ButtonLink({
   ...rest
 }: ButtonLinkProps) {
   const reasonId = useId();
-  const classes = [base, variants[variant], sizes[size], disabledStyles, className]
+  const classes = [base, variants[variant], sizes[size], disabledStyles[variant], className]
     .filter(Boolean)
     .join(" ");
 
@@ -141,7 +171,7 @@ function ButtonLink({
         aria-describedby={describedByIds}
         className={classes}
       >
-        {children}
+        <Label variant={variant}>{children}</Label>
       </span>
     );
     if (!showReason) return link;
@@ -158,7 +188,7 @@ function ButtonLink({
       aria-describedby={describedBy}
       className={classes}
     >
-      {children}
+      <Label variant={variant}>{children}</Label>
     </Link>
   );
 }
@@ -197,11 +227,11 @@ function ButtonAction({
       aria-disabled={disabled || undefined}
       aria-describedby={describedByIds}
       onClick={handleClick}
-      className={[base, variants[variant], sizes[size], disabledStyles, className]
+      className={[base, variants[variant], sizes[size], disabledStyles[variant], className]
         .filter(Boolean)
         .join(" ")}
     >
-      {children}
+      <Label variant={variant}>{children}</Label>
     </button>
   );
 

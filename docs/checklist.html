@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чек-лист розбору сайту дизайнера</title>
+<style>
+  :root {
+    color-scheme: dark light;
+    --canvas: #16161a;
+    --surface: #222228;
+    --line: #34343c;
+    --text: #f2f2f4;
+    --muted: #a4a4ae;
+    --accent: #e0a96d;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --canvas: #faf8f5;
+      --surface: #f0ece6;
+      --line: #ddd7ce;
+      --text: #1c1c20;
+      --muted: #5e5e66;
+      --accent: #a3612a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  label.field { display: block; font-weight: 600; margin-bottom: 8px; }
+  input[type="url"], textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 2px solid var(--muted);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  textarea { min-height: 40px; resize: vertical; font-size: 14px; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .item input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: var(--canvas);
+    padding: 12px 0;
+    margin: 24px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .progress { font-weight: 600; }
+  .progress span { color: var(--accent); }
+  button {
+    font: inherit; font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: 2px solid var(--muted);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+  button:hover { background: var(--surface); }
+  section { margin-top: 32px; }
+  h2 {
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+    display: flex; justify-content: space-between;
+  }
+  h2 small { color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 400; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: background-color 150ms;
+  }
+  .item:hover { background: var(--surface); }
+  .item .row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .item input[type="checkbox"] {
+    width: 20px; height: 20px; margin: 2px 0 0; flex: none;
+    accent-color: var(--accent); cursor: pointer;
+  }
+  .item.done .q { color: var(--muted); text-decoration: line-through; }
+  .item .hint { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .item.done .hint { text-decoration: none; }
+  .item textarea { margin-top: 12px; }
+  .saved { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Чек-лист розбору сайту дизайнера</h1>
+  <p class="lead">Розбираємо головну за питаннями, а не за «подобається / не подобається». Відмітки й нотатки зберігаються в цьому браузері.</p>
+
+  <label class="field" for="site">Сайт, який розбираєш</label>
+  <input id="site" type="url" placeholder="https://" autocomplete="off">
+
+  <div class="bar">
+    <p class="progress" aria-live="polite">Готово: <span id="count">0</span> з <span id="total">0</span></p>
+    <button type="button" id="reset">Reset</button>
+  </div>
+
+  <div id="list"></div>
+  <p class="saved">Зберігається автоматично.</p>
+</main>
+
+<script>
+  const GROUPS = [
+    { title: "Перший екран", items: [
+      ["Чи зрозуміло за 5 секунд, хто це і що робить?"],
+      ["Заголовок називає лише роль чи ще й аудиторію і результат?"],
+      ["Чи є головна кнопка і що вона каже?"],
+      ["Чи немає «фальшивого дна»: чи видно, що сторінка триває?"],
+    ]},
+    { title: "Структура", items: [
+      ["Хто, судячи зі сторінки, головний відвідувач: рекрутер, клієнт?"],
+      ["На яке питання відвідувача відповідає кожен блок і чи йдуть вони по порядку?"],
+      ["Скільки робіт і чи вони виглядають як одна серія?"],
+    ]},
+    { title: "Заклик і форма", items: [
+      ["Скільки полів і чи кожне потрібне?"],
+      ["Чи є мітки над полями, чи лише підказки всередині?"],
+      ["Що написано на кнопці надсилання?"],
+      ["Чи сказано, коли чекати відповіді?"],
+      ["Якими є тексти помилок і повідомлення про успіх?", "Тестові заявки на чужі сайти не надсилаємо: оцінюємо те, що видно на сторінці."],
+    ]},
+    { title: "Тексти й деталі", items: [
+      ["Чи є одруківки в заголовках і кнопках?"],
+      ["Чи переписані стандартні тексти конструктора?"],
+      ["Чи звучить текст як конкретна людина чи як шаблон?"],
+    ]},
+  ];
+
+  const KEY = "site-review-checklist-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  let state = load();
+  state.checks ??= {}; state.notes ??= {}; state.site ??= "";
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+  const list = document.getElementById("list");
+  const site = document.getElementById("site");
+  const countEl = document.getElementById("count");
+  let total = 0;
+
+  GROUPS.forEach((g, gi) => {
+    const sec = document.createElement("section");
+    const h = document.createElement("h2");
+    h.innerHTML = `<span>${g.title}</span><small data-group="${gi}"></small>`;
+    const ol = document.createElement("ol");
+    g.items.forEach(([q, hint], ii) => {
+      const id = `${gi}-${ii}`;
+      total++;
+      const li = document.createElement("li");
+      li.className = "item";
+      li.dataset.group = gi;
+      li.innerHTML = `
+        <label class="row" for="c${id}">
+          <input type="checkbox" id="c${id}" data-id="${id}">
+          <span><span class="q"></span>${hint ? '<span class="hint"></span>' : ""}</span>
+        </label>
+        <textarea data-note="${id}" rows="1" aria-label="Нотатка до пункту" placeholder="Нотатка (необов’язково)"></textarea>`;
+      li.querySelector(".q").textContent = q;
+      if (hint) li.querySelector(".hint").textContent = hint;
+      ol.appendChild(li);
+    });
+    sec.append(h, ol);
+    list.appendChild(sec);
+  });
+  document.getElementById("total").textContent = total;
+
+  function render() {
+    site.value = state.site;
+    list.querySelectorAll("input[data-id]").forEach(cb => {
+      cb.checked = !!state.checks[cb.dataset.id];
+      cb.closest(".item").classList.toggle("done", cb.checked);
+    });
+    list.querySelectorAll("textarea[data-note]").forEach(t => { t.value = state.notes[t.dataset.note] || ""; });
+    countEl.textContent = Object.values(state.checks).filter(Boolean).length;
+    GROUPS.forEach((g, gi) => {
+      const done = g.items.filter((_, ii) => state.checks[`${gi}-${ii}`]).length;
+      list.querySelector(`small[data-group="${gi}"]`).textContent = `${done} / ${g.items.length}`;
+    });
+  }
+
+  list.addEventListener("change", e => {
+    const id = e.target.dataset.id;
+    if (!id) return;
+    state.checks[id] = e.target.checked;
+    save(); render();
+  });
+  list.addEventListener("input", e => {
+    const id = e.target.dataset.note;
+    if (!id) return;
+    state.notes[id] = e.target.value;
+    save();
+  });
+  site.addEventListener("input", () => { state.site = site.value; save(); });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!confirm("Скинути всі відмітки, нотатки й адресу сайту?")) return;
+    state = { checks: {}, notes: {}, site: "" };
+    save(); render();
+  });
+
+  render();
+</script>
+</body>
+</html>

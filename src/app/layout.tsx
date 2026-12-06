@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pl" className={dmSans.variable} suppressHydrationWarning>
-      {/* overflow-x-clip: портрет відкочується вправо з поворотом, його блок не має давати горизонтальний скрол. */}
+      {/* overflow-x-clip: ніщо на сторінці не має давати горизонтальний скрол. */}
       <body className="overflow-x-clip bg-canvas font-sans text-body text-text">
-        {/* Без JS інтро не грає: ховаємо заставку й портрет, показуємо готову сцену. */}
+        {/* Без JS інтро не грає: ховаємо заставку, фото в шапці показуємо одразу. */}
         <noscript>
           <style>
-            {`[data-sc="splash"],[data-sc="photo"],[data-sc="rings"],[data-sc="ctrls"]{display:none}[data-sc="scene"],[data-intro="by"]{opacity:1}`}
+            {`[data-sc="splash"]{display:none}[data-intro="by"]{opacity:1}`}
           </style>
         </noscript>
         {/* Заставку показуємо раз за сесію: на повторних відкриттях ховаємо її до гідратації. */}

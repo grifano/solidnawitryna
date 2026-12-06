@@ -24,7 +24,7 @@ _Кнопка для дії на сторінці: надіслати форму
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`variant\` | \`primary\`, \`secondary\` | \`primary\` |
+| \`variant\` | \`primary\`, \`secondary\`, \`link\` | \`primary\` |
 | \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під кнопкою | немає |
@@ -36,6 +36,7 @@ _Кнопка для дії на сторінці: надіслати форму
 
 - \`primary\`: заливка \`accent\`, текст \`canvas\`. Контраст тексту до заливки не менше 4,5:1 в обох темах (у Dark 6,32:1, у Light 6,36:1).
 - \`secondary\`: без заливки, межа \`text-muted\` (контраст до фону не менше 3:1), текст \`text\`.
+- \`link\`: текстове посилання кольору \`accent\` без межі й заливки, тієї самої висоти, що й кнопка поруч. Hover і focus: під текстом зліва направо малюється лінія 2 px за 300 мс (як у посилань \`TestimonialCard\`). Disabled: текст \`text-muted\`, лінії немає.
 - Hover: у \`primary\` заливка стає трохи темнішою (\`accent-hover\`, контраст тексту \`canvas\` не менше 4,5:1), у \`secondary\` з'являється заливка \`surface\`.
 - Focus (Tab на клавіатурі): контур 2 px кольору \`accent\` з відступом 3 px, контраст до фону не менше 3:1. Показується лише при навігації з клавіатури.
 - Перехід: колір заливки, межі й тексту змінюється плавно за 150 мс (\`transition duration-150 ease-out\`). При натисканні кнопка трохи стискається до 97% (\`active:scale-97\`). Вимкнена кнопка не стискається. Якщо в системі ввімкнено «зменшити рух», анімація вимкнена (\`motion-reduce:transition-none\`).
@@ -53,6 +54,7 @@ _Кнопка для дії на сторінці: надіслати форму
 ## Коли використовувати
 
 - Основна кнопка: одна на екран або блок, для головної дії.
+- \`link\`: другорядний перехід поруч з основною кнопкою, коли друга кнопка відтягувала б увагу від головної дії (на першому екрані: «Napisz, czego potrzebujesz» + «Zobacz realizacje»).
 - Другорядна кнопка: для додаткової дії поруч з основною або коли дія не головна.
 - Вимкнену кнопку лишай, коли дію тимчасово не можна виконати й користувачу треба пояснити чому. Завжди додавай \`disabledReason\`.
 - Не став дві основні кнопки поруч.
@@ -63,15 +65,15 @@ _Кнопка для дії на сторінці: надіслати форму
 \`\`\`tsx
 import { Button } from "@/components/Button";
 
-<Button>Napisz do mnie</Button>
+<Button>Napisz, czego potrzebujesz</Button>
 <Button variant="secondary" size="lg">Zobacz prace</Button>
-<Button href="#form">Zamów mini-audyt</Button>
-<Button variant="secondary" href="https://calendly.com/…">Umów konsultację</Button>
+<Button href="#form">Napisz, czego potrzebujesz</Button>
+<Button variant="link" href="#cases">Zobacz realizacje</Button>
 <Button disabled disabledReason="Uzupełnij formularz, aby wysłać wiadomość.">
   Wyślij
 </Button>
-<Button href="https://calendly.com/…" disabled disabledReason="Kalendarz będzie dostępny wkrótce.">
-  Umów konsultację
+<Button variant="link" href="#cases" disabled disabledReason="Realizacje pojawią się wkrótce.">
+  Zobacz realizacje
 </Button>
 \`\`\`
 `,
@@ -81,7 +83,7 @@ import { Button } from "@/components/Button";
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary"],
+      options: ["primary", "secondary", "link"],
       description: "Вигляд кнопки",
     },
     size: {
@@ -105,7 +107,7 @@ import { Button } from "@/components/Button";
     children: { control: "text", description: "Текст кнопки" },
   },
   args: {
-    children: "Napisz do mnie",
+    children: "Napisz, czego potrzebujesz",
     variant: "primary",
     size: "md",
     disabled: false,
@@ -119,20 +121,22 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 /**
- * Кнопка-посилання: з `href` це `<a>` з тим самим виглядом. Адресу задай в `href` у коді.
+ * Кнопка-посилання: з `href` це `<a>`. За замовчуванням — як на першому екрані сайту:
+ * варіант `link` «Zobacz realizacje» (#cases) поруч з основною кнопкою. Адресу задай в `href` у коді.
  * Перемикач `disabled` прибирає адресу: посилання лишається у фокусі, але нікуди не веде.
  */
 export const AsLink: Story = {
   args: {
-    children: "Umów bezpłatną konsultację",
-    variant: "secondary",
-    disabledReason: "Kalendarz konsultacji będzie dostępny wkrótce.",
+    children: "Zobacz realizacje",
+    variant: "link",
+    size: "lg",
+    disabledReason: "Realizacje pojawią się wkrótce.",
   },
   render: ({ variant, size, children, disabled, disabledReason }) => (
     <Button
       variant={variant}
       size={size}
-      href="#consultation"
+      href="#cases"
       disabled={disabled}
       disabledReason={disabledReason}
     >

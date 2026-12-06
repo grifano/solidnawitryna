@@ -6,7 +6,8 @@ import { Navigation } from "@/components/Navigation";
 import { RotatingWord } from "@/components/RotatingWord";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import portrait from "@/assets/serhii.jpg";
-import { HeroStage } from "./HeroStage";
+import { Intro } from "./Intro";
+import { SPLASH_MS } from "./introTiming";
 
 /* Секцій з цими id ще немає: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
 const menu = [
@@ -17,23 +18,23 @@ const menu = [
 
 /*
  * Для кого сайти (родовий відмінок після «dla»). Транспортних компаній тут немає свідомо:
- * конкуренція з роботодавцем.
+ * конкуренція з роботодавцем. Слова стоять у заголовку h1 капслоком у рядку «Strona dla […],»:
+ * щоб від 1024 px він лишався одним рядком (896 px), слово має бути не довшим за «MECHANIKÓW».
  */
 const AUDIENCES = [
-  "fryzjerów",
   "mechaników",
+  "fryzjerów",
   "dentystów",
-  "kawiarni",
-  "salonów kosmetycznych",
-  "restauracji",
-  "fizjoterapeutów",
-  "wulkanizacji",
-  "hydraulików",
+  "szkół tańca",
+  "tatuatorów",
+  "lektorów",
+  "szkół jazdy",
 ];
 
-/* Адреса консультації: коли буде Calendly, заміни якір на https://calendly.com/… */
+/* Одна головна дія на сторінці: форма. Calendly поки немає (рішення 6.12.2026, див. docs/plan.md). */
 const FORM_HREF = "#form";
-const CONSULTATION_HREF = "#consultation";
+const FORM_CTA = "Napisz, czego potrzebujesz";
+const CASES_HREF = "#cases";
 
 /*
  * Відгуки з Upwork (листопад 2026). Окремої сторінки для одного відгуку Upwork не має:
@@ -90,7 +91,7 @@ export default function Home() {
       <div className="px-4 md:px-16">
         <header className="relative z-40 mx-auto flex max-w-page items-center justify-between gap-4 border-b border-line py-4">
           <div className="flex min-w-0 items-center gap-4">
-            {/* Лого лежить зверху й має фон: підпис виїжджає з-під нього (див. HeroStage). */}
+            {/* Лого лежить зверху й має фон: підпис виїжджає з-під нього (див. Intro). */}
             <Logo
               href="#top"
               label="solidnawitryna.pl, strona główna"
@@ -124,49 +125,61 @@ export default function Home() {
         </header>
       </div>
 
-      {/* overflow-x-clip: портрет у HeroStage відкочується за правий край. На телефоні clip на body
-          цього не стримує (сторінка ширшала до 426 px), тому обрізаємо ще й тут. */}
       <main id="main" className="overflow-x-clip px-4 md:px-16">
-        <section
-          id="top"
-          className="mx-auto grid max-w-page items-center gap-8 py-section lg:grid-cols-2"
-        >
-          <div className="flex flex-col items-start gap-6">
-            <p data-intro="reveal" className="text-label text-accent uppercase">
-              Strony dla małych firm usługowych
-            </p>
-            <h1 className="text-heading md:text-display">
-              Strona, o którą nie trzeba się martwić
-            </h1>
-            {/* Слово, що змінюється, стоїть у кінці окремого рядка: запас під найдовше слово
-                лишається порожнім місцем праворуч, і текст не стрибає. */}
-            <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
+        <Intro />
+        <section id="top" className="mx-auto flex max-w-page flex-col items-start gap-6 py-section">
+          <p data-intro="reveal" className="text-label text-accent uppercase">
+            Strony dla małych firm usługowych
+          </p>
+          {/* Заголовок на всю ширину. Кожен рядок (data-intro="line") після заставки виринає
+              знизу зі своєї смуги (див. Intro). Слово, що змінюється, стоїть в окремому рядку:
+              дужки стоять на місці, а ширина між ними плавно йде за словом (fitWidth).
+              Дужки й слово в кольорі бренду (accent); скрінрідер дужок не читає.
+              Слова починають мінятися, коли заставка зникла. */}
+          <h1 className="text-heading uppercase md:text-display">
+            {/* Від 1024 px «Strona dla [słowo],» стоїть в одному рядку (найдовше 867 px з 896).
+                Вужче рядок переноситься лише перед дужкою: «[słowo],» не розривається. */}
+            <span data-intro="line" className="block">
               <span className="block">
-                Tworzę strony od A do Z dla{" "}
-                <RotatingWord
-                  words={AUDIENCES}
-                  suffix="."
-                  className="text-lead-strong text-text"
-                />
+                Strona dla{" "}
+                <span className="whitespace-nowrap">
+                  <span className="text-accent">
+                    <span aria-hidden="true">[</span>
+                    <RotatingWord
+                      words={AUDIENCES}
+                      interval={2000}
+                      startDelay={SPLASH_MS}
+                      fitWidth
+                    />
+                    <span aria-hidden="true">]</span>
+                  </span>
+                  ,
+                </span>
               </span>
-              Nigdzie nie znikam. Ze mną dostajesz stałą opiekę, stały kontakt i szybką
-              pomoc.
-            </p>
-            {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
-            <div
-              data-intro="reveal"
-              className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:flex-wrap"
-            >
-              <Button size="lg" href={FORM_HREF}>
-                Zamów bezpłatny mini-audyt
-              </Button>
-              <Button size="lg" variant="secondary" href={CONSULTATION_HREF}>
-                Umów bezpłatną konsultację
-              </Button>
-            </div>
+            </span>
+            <span data-intro="line" className="block">
+              <span className="block">
+                o którą nie trzeba się martwić i która przyciąga klientów
+              </span>
+            </span>
+          </h1>
+          <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
+            Ty zajmujesz się klientami, a ja biorę na siebie projekt i wykonanie strony.
+            Nigdzie nie znikam, odpisuję w ciągu doby.
+          </p>
+          {/* Головна дія — кнопка до форми; поруч не друга кнопка, а посилання на роботи.
+              375: кнопка на всю ширину, посилання під нею. Від 768: в ряд. */}
+          <div
+            data-intro="reveal"
+            className="flex w-full flex-col items-center gap-4 md:w-auto md:flex-row md:gap-6"
+          >
+            <Button size="lg" href={FORM_HREF} className="w-full md:w-auto">
+              {FORM_CTA}
+            </Button>
+            <Button size="lg" variant="link" href={CASES_HREF}>
+              Zobacz realizacje
+            </Button>
           </div>
-
-          <HeroStage />
         </section>
 
         <section
@@ -210,7 +223,7 @@ export default function Home() {
 
           <div className="flex w-full flex-col md:w-auto md:flex-row">
             <Button size="lg" href={FORM_HREF}>
-              Napisz do mnie
+              {FORM_CTA}
             </Button>
           </div>
         </section>
