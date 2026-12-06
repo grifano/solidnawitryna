@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SolidnaWitryna",
-  description: "Strona, o którą nie trzeba się martwić.",
+  description: "Strona, o którą nie musisz się martwić.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

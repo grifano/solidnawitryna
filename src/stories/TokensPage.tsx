@@ -42,7 +42,7 @@ const breakpoints = [
   { name: "(без префікса)", width: "375 px", note: "телефон, база" },
   { name: "md:", width: "768 px", note: "планшет вертикально" },
   { name: "lg:", width: "1024 px", note: "невеликий ноутбук" },
-  { name: "xl:", width: "1440 px", note: "широкий екран" },
+  { name: "xl:", width: "1280 px", note: "широкий екран (макет 1440)" },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -90,7 +90,7 @@ export function TokensPage() {
               <span className="text-caption text-text-muted">
                 <code>{t.name}</code> · <em>{t.note}</em>
               </span>
-              <span className={t.className}>Strona, o którą nie trzeba się martwić</span>
+              <span className={t.className}>Strona, o którą nie musisz się martwić</span>
             </li>
           ))}
         </ul>

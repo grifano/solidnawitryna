@@ -20,7 +20,7 @@ const meta = {
             </span>
             ,
           </span>
-          <span className="block">o którą nie trzeba się martwić</span>
+          <span className="block">o którą nie musisz się martwić</span>
         </p>
       </div>
     ),

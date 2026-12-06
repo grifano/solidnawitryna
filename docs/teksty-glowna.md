@@ -9,7 +9,7 @@ Dec 6, 2026 · склад і порядок секцій — у `docs/plan.md`, 
 | № | Секція | Стан |
 | --- | --- | --- |
 | 1 | Навігація | меню: Usługi, Realizacje, O mnie, Kontakt |
-| 2 | Hero | затверджено, нижче (у коді ще стара версія) |
+| 2 | Hero | затверджено, нижче (у коді) |
 | 3 | Usługi | затверджено, нижче |
 | 4 | Realizacje | затверджено, нижче |
 | 5 | Opinie | є на сайті |
@@ -30,8 +30,6 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 **Lead:** Ty zajmujesz się klientami, a ja stroną, także po jej uruchomieniu. Na wiadomości odpisuję w ciągu doby.
 
 **Przycisk:** Napisz, czego potrzebujesz · **link obok:** Zobacz realizacje
-
-У коді поки стара версія, замінити під час будови секцій: H1 «Strona dla [mechaników], o którą nie trzeba się martwić i która przyciąga klientów»; lead «Ty zajmujesz się klientami, a ja biorę na siebie projekt i wykonanie strony. Przejmuję opiekę nad stroną, nigdzie nie znikam, odpisuję w ciągu doby.»
 
 ---
 

@@ -51,7 +51,7 @@
 - **Радіуси:** `rounded-control` (кнопки, поля, chips, перемикач, портрет), `rounded-card` (картки).
 - **Пропорції:** `aspect-portrait` (1 / 1), `aspect-cover` (4 / 3).
 - **Тіні:** немає (стандартні скинуто).
-- **Брейкпоінти:** база 375 px без префікса, `md:` 768, `lg:` 1024, `xl:` 1440. Стандартні `sm` і `2xl` скинуто.
+- **Брейкпоінти:** база 375 px без префікса, `md:` 768, `lg:` 1024, `xl:` 1440 (макет 1440, діє від 1280). Стандартні `sm` і `2xl` скинуто.
 - **Токени лише для сторінок:** `max-w-page` (1312 px), `max-w-reading` (576 px), `py-section` / `gap-section` (96 px, на мобільному 64 px).
 - **Токен лише для заставки першого екрана (`src/app/Intro.tsx`):** `w-splash-mark`.
 - Стандартні палітра, розміри тексту, радіуси й тіні Tailwind скинуто (`--color-*: initial` та інші).
@@ -63,7 +63,7 @@
 - **Button:** варіанти `primary` (заливка `accent`, hover `accent-hover`, текст `text-canvas`), `secondary` (межа `text-muted`, hover `surface`) і `link` (текст `accent` без межі й заливки, hover і focus малюють лінію під текстом, disabled — `text-muted`); розміри `md`, `lg`. З `href` стає посиланням `next/link` (сторінка, якір, зовнішня адреса в новій вкладці); з `href` і `disabled` адреса прибирається (`span role="link"`). Вимкнена: `disabled` у пропсах дає `aria-disabled`, пояснення в `disabledReason` (`aria-describedby`).
 - **FormField:** поле з підписом над ним (`label` обов'язковий), `error`, `disabled`. Межа `text-muted` 2 px. Стани: default, hover (заливка `surface` у будь-якому стані, звичайна межа ще й `text`), focus, заповнене, помилка (`danger`, іконка, `aria-invalid`), disabled.
 - **WorkCard:** вся картка — одне посилання. Пропси `title`, `description`, `image`, `imageAlt`, `href`, `sizes`, `disabled`, `disabledReason`. Обкладинка `aspect-cover`, `rounded-card`, рамка `line`. Hover: рамка й назва `accent`. Disabled: без адреси (`aria-disabled`), у фокусі, hover немає, обкладинка сіра.
-- **Navigation** (клієнтський): пропси `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`, `panelClassName` (бокові поля відкритого меню задає сторінка, класи з префіксом `max-lg:`). Активний пункт `aria-current="page"`. Пункт `items` може бути `disabled` (з `disabledReason`). Менше 1024 px згортається в кнопку-меню на весь екран; закривається кнопкою, Escape або вибором пункту.
+- **Navigation** (клієнтський): пропси `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`, `panelClassName` (бокові поля відкритого меню задає сторінка, класи з префіксом `max-lg:`), `panelFooter` (вміст унизу відкритого меню до 1024 px: на сайті фото й «by Serhii Orlenko» до 768 px). Активний пункт `aria-current="page"`. Пункт `items` може бути `disabled` (з `disabledReason`). Менше 1024 px згортається в кнопку-меню на весь екран; закривається кнопкою, Escape або вибором пункту.
 - **Logo:** `variant` `full` або `mark`; з `href` — посилання, без нього `role="img"`. Hover: знак припіднімається вправо (`rotate-6`). `disabled` (лише з `href`): без адреси (`aria-disabled`), у фокусі, hover немає.
 - **Chip:** коротка неінтерактивна позначка, рамка `line`, `text-caption`, `rounded-control`. Кілька — в `ul` > `li` з `flex flex-wrap gap-3`.
 - **TestimonialCard** (клієнтський): відгук клієнта. Пропси `quote`, `name`, `role`, `rating`, `translated` (позначка «(tłumaczenie)»), `original` і `originalLang` (кнопка «Pokaż oryginał» розгортає оригінал на картці), `siteHref`, `siteLabel`, `siteDisabled`, `siteDisabledReason` (живий сайт клієнта), `sourceHref`, `sourceLabel`, `sourceDisabled`, `sourceDisabledReason`, `revealDelay`. Сама картка не натискається; посилання відкриваються в новій вкладці. Hover і focus посилань: лінія під текстом малюється зліва направо (як підкреслення шапки в мобільному меню), значок зсувається на 2 px. Поява при прокрутці (підйом і проявлення, зірки по одній), без анімації при `motion-reduce` і без JS.
@@ -83,6 +83,8 @@
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`), а не атрибут `disabled`.
 - Імена в коді (id секцій і якорі, змінні, файли) — англійською, а не польською: `reviews`, а не `opinie`. Польською лише тексти, які бачить відвідувач.
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/…"`), не з `public`.
+- Ширини курсу в класах: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
+- Секції головної лежать у `src/components/sections/` (по файлу на секцію, з `id` з `docs/homepage.md`). Це не компоненти системи: історій і docs у Storybook не потребують.
 - Після змін у компонентах оновлюй його історію (Controls) і документацію в Storybook. Новий компонент: одразу історія й docs, потім рядок у розділі «Компоненти».
 
 ## Посилання

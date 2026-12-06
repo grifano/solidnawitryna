@@ -81,7 +81,7 @@
   --breakpoint-*: initial;
   --breakpoint-md: 48rem; /* 768 px, планшет вертикально (md:) */
   --breakpoint-lg: 64rem; /* 1024 px, невеликий ноутбук (lg:) */
-  --breakpoint-xl: 90rem; /* 1440 px, широкий екран (xl:) */
+  --breakpoint-xl: 80rem; /* макет 1440 px, діє від 1280 px, широкий екран (xl:) */
 
   /* ---------- Пропорції картинок (ширина / висота) ---------- */
   --aspect-portrait: 1 / 1; /* портрет */

@@ -1,9 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import Image from "next/image";
+import portrait from "@/assets/serhii.jpg";
 import { Logo } from "./Logo";
 import { Navigation, type NavigationProps } from "./Navigation";
 
-// Керувальний аргумент лише для історії: у Controls вимикає один пункт (у самого компонента такого пропса немає, disabled стоїть на пункті).
-type StoryArgs = NavigationProps & { disabledHref: string };
+// Керувальні аргументи лише для історії: disabledHref вимикає один пункт (у самого компонента такого пропса немає, disabled стоїть на пункті),
+// withFooter показує фото й підпис унизу відкритого меню (проп panelFooter).
+type StoryArgs = NavigationProps & { disabledHref: string; withFooter: boolean };
+
+const footer = (
+  <div className="flex items-center gap-3 border-t border-line px-4 pt-6">
+    <Image
+      src={portrait}
+      alt=""
+      sizes="3rem"
+      className="aspect-portrait size-12 rounded-control object-cover"
+    />
+    <span className="text-caption text-text-muted">
+      by <span className="text-body-strong text-text">Serhii Orlenko</span>
+    </span>
+  </div>
+);
 
 const items = [
   { label: "Prace", href: "/prace" },
@@ -15,9 +32,10 @@ const meta = {
   title: "Components/Navigation",
   component: Navigation,
   tags: ["autodocs"],
-  render: ({ disabledHref, ...args }) => (
+  render: ({ disabledHref, withFooter, ...args }) => (
     <Navigation
       {...args}
+      panelFooter={withFooter ? footer : undefined}
       items={args.items.map((item) =>
         item.href === disabledHref
           ? { ...item, disabled: true, disabledReason: "Sekcja jest w przygotowaniu" }
@@ -66,8 +84,9 @@ _Меню сайту: пункти, за якими користувач пер�
 | \`closeLabel\` | текст тієї ж кнопки, коли меню відкрите | \`Zamknij\` |
 | \`className\` | клас для зовнішнього \`nav\` | немає |
 | \`panelClassName\` | бокові поля панелі меню на вузькому екрані; кожен клас з префіксом \`max-lg:\` | \`max-lg:px-4\` |
+| \`panelFooter\` | вміст унизу відкритого меню на вузькому екрані (фото й підпис «by …»); від 1024 px схований | немає |
 
-Активний пункт у Controls перемикається параметром \`activeHref\`. Вимкнений пункт перемикається параметром «disabledHref» (він є лише в історії; у коді \`disabled\` і \`disabledReason\` ставляться на самому пункті в \`items\`).
+Нижній вміст меню в Controls вмикає параметр «withFooter» (лише в історії; у коді це \`panelFooter\`). Активний пункт у Controls перемикається параметром \`activeHref\`. Вимкнений пункт перемикається параметром «disabledHref» (він є лише в історії; у коді \`disabled\` і \`disabledReason\` ставляться на самому пункті в \`items\`).
 
 ## Варіанти й стани
 
@@ -77,6 +96,7 @@ _Меню сайту: пункти, за якими користувач пер�
 - Активний пункт: межа 2 px \`accent\` і текст \`text\`. Пункт відрізняється від інших не лише кольором, а й межею. Для скрінрідера він має \`aria-current="page"\`.
 - Вузький екран (менше 1024 px, тобто 375 і 768): пункти сховані, видно кнопку «Menu» (вторинна \`Button\`). Кнопка має \`aria-expanded\` і \`aria-controls\`. Відкрите меню лягає поверх сторінки (\`fixed\`, фон \`canvas\`) від нижнього краю шапки до низу екрана і виїжджає з-під шапки: обгортка з \`overflow-hidden\` обрізає панель по цій межі, тож вона не заходить на лого й підпис «by …». Верхній край обгортки рахується при відкритті. Нижню межу шапки підкреслює лінія \`accent\` 1 px: при відкритті вона малюється зліва направо, при закритті стягується справа наліво, пункти йдуть стовпчиком великим текстом (\`text-heading\`), сторінка під меню не прокручується. Шапка (лого й кнопка) лишається над меню на тому самому місці: кнопка не рухається й не міняє ширину, підпис «Menu» плавно (150 мс) змінюється на «Zamknij» в одній клітинці. Для цього шапка сторінки має \`relative z-40\`, а лого й кнопка вищі за список.
 - Анімація меню (та сама, що в заставки першого екрана): відкриття — панель виїжджає з-під шапки за 600 мс (\`cubic-bezier(.7,0,.2,1)\`), пункти виринають (прозорість і зсув 18 px) за 450 мс із кроком 70 мс, починаючи з 300 мс. Закриття — пункти гаснуть за 200 мс, панель піднімається за 600 мс. При «зменшити рух» меню відкривається й закривається миттєво.
+- Нижній вміст (\`panelFooter\`): притиснутий до низу відкритого меню (\`mt-auto pt-8\`), виринає й гасне разом із пунктами, останнім у черзі. Від 1024 px не показується. На сайті це фото й «by Serhii Orlenko» до 768 px; від 768 вони стоять у шапці, тому сторінка ховає їх у меню класом \`md:hidden\`.
 - Закриття меню: клавіша Escape (фокус повертається на кнопку «Menu»), повторний клік по кнопці або вибір пункту.
 - Disabled: пункт з \`disabled\` робиться через \`aria-disabled\`, без адреси (\`role="link"\`, \`tabIndex=0\`). Він лишається у фокусі, нікуди не веде й не закриває меню. Межа 2 px \`line\` пунктиром, текст \`text-muted\`, курсор \`not-allowed\`, hover-ефекту немає. Вимкнений пункт не буває активним. Пояснення \`disabledReason\` читає скрінрідер через \`aria-describedby\`, на екрані його не видно.
 - Перехід: колір заливки, межі й тексту змінюється за 150 мс. При «зменшити рух» у системі анімація вимкнена (\`motion-reduce:transition-none\`).
@@ -89,7 +109,7 @@ _Меню сайту: пункти, за якими користувач пер�
 - Текст: \`text-body-strong\` (пункти на широкому екрані), \`text-heading\` (пункти у відкритому меню на вузькому).
 - Радіуси: \`rounded-control\` (пункт).
 - Анімація: тривалості 600, 450, 200 і 150 мс, криві як у заставки першого екрана.
-- Відступи: \`px-4 py-3\` (пункт на вузькому екрані), \`lg:py-2\` (пункт на широкому, від 1024 px), \`gap-2\` (між пунктами), \`pt-8 pb-8\` (верх і низ панелі меню), \`px-4\` (бокові поля панелі за замовчуванням; інші задає сторінка через \`panelClassName\`).
+- Відступи: \`px-4 py-3\` (пункт на вузькому екрані), \`lg:py-2\` (пункт на широкому, від 1024 px), \`gap-2\` (між пунктами), \`pt-8 pb-8\` (верх і низ панелі меню), \`pt-8\` (над нижнім вмістом), \`px-4\` (бокові поля панелі за замовчуванням; інші задає сторінка через \`panelClassName\`).
 - Шрифт: \`font-sans\`.
 
 ## Коли використовувати
@@ -172,6 +192,11 @@ export function SiteNavigation() {
       control: "text",
       description: "Текст кнопки, коли меню відкрите на весь екран",
     },
+    withFooter: {
+      control: "boolean",
+      description: "Фото й підпис унизу відкритого меню (лише для історії; у коді проп panelFooter)",
+    },
+    panelFooter: { control: false },
     panelClassName: {
       control: {
         type: "select",
@@ -188,6 +213,7 @@ export function SiteNavigation() {
     items,
     activeHref: "/prace",
     disabledHref: "",
+    withFooter: true,
     label: "Menu główne",
     menuLabel: "Menu",
     closeLabel: "Zamknij",

@@ -160,18 +160,17 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Загальне**
 
-- **id:** у коді лише англійські слова (рішення 6.12.2026): `top`, `services`, `cases`, `reviews`, `about`, `form`, `footer`. У `src/app/page.tsx` секція відгуків ще має `id="opinie"` і `opinie-title`: перейменувати на `reviews` і `reviews-title`, коли будуємо секції.
+- **id:** у коді лише англійські слова (рішення 6.12.2026): `top`, `services`, `cases`, `reviews`, `about`, `form`, `footer`.
 - **Немає сторінок:** кейсів (×3, шаблон) і `/polityka-prywatnosci`. У `src/app` лише головна.
 
 **1. Навігація**
 
 - Компоненти: `Logo`, `Navigation`.
-- Бракує: у `Navigation` немає місця під фото внизу відкритого меню на 375. Новий проп (наприклад, `panelFooter`), оновити історію й docs.
+- Фото й «by Serhii Orlenko» внизу відкритого меню до 768 px — проп `panelFooter`.
 
 **2. Hero**
 
 - Компоненти: `Button` (`primary`, `link`), `RotatingWord`, заставка `Intro`.
-- Код треба оновити за текстами: там ще стара версія H1 і ліду.
 - Неоднозначно: таблиця не описує заставку на 768+ (де знак і фото). Кнопка й посилання на 1024/1440 — лише через «як 768».
 
 **3. Usługi**
