@@ -9,11 +9,15 @@ import portrait from "@/assets/serhii.jpg";
 import { Intro } from "./Intro";
 import { SPLASH_MS } from "./introTiming";
 
-/* Секцій з цими id ще немає: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
+/*
+ * Меню за порядком секцій у docs/plan.md. Секцій з цими id ще немає (є лише #opinie):
+ * меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404.
+ */
 const menu = [
-  { label: "Realizacje", href: "#cases" },
   { label: "Usługi", href: "#services" },
+  { label: "Realizacje", href: "#cases" },
   { label: "O mnie", href: "#about" },
+  { label: "Kontakt", href: "#form" },
 ];
 
 /*
@@ -37,10 +41,11 @@ const FORM_CTA = "Napisz, czego potrzebujesz";
 const CASES_HREF = "#cases";
 
 /*
- * Відгуки з Upwork (листопад 2026). Окремої сторінки для одного відгуку Upwork не має:
- * навіть посилання з кнопки «Share on LinkedIn» (/ab/g/pub/wom/prx/…) лише перенаправляє
- * на профіль. Тому ведемо прямо на профіль, на блок «Client feedback» (якір). Без входу
- * Upwork показує лише початок відгуку, тому оригінал англійською (дослівно, з помилками
+ * Відгуки з Upwork (листопад 2026). Посилання на Upwork дозволені на картках відгуків і у футері
+ * (docs/plan.md): людина може перевірити, що відгуки справжні. Окремої сторінки для одного
+ * відгуку Upwork не має: навіть посилання з кнопки «Share on LinkedIn» (/ab/g/pub/wom/prx/…) лише
+ * перенаправляє на профіль. Тому ведемо прямо на профіль, на блок «Client feedback» (якір). Без
+ * входу Upwork показує лише початок відгуку, тому оригінал англійською (дослівно, з помилками
  * автора) розгортається просто на картці. Пропуски (…) однакові в перекладі й оригіналі.
  * Randy G. = Randy W. George, sensei Fresno Samurai Arts (є на сторінці школи).
  * Ryan K. = Ryan Kelley, контракт «Webflow Expert for Website Portfolio» (травень 2023):
@@ -128,9 +133,6 @@ export default function Home() {
       <main id="main" className="overflow-x-clip px-4 md:px-16">
         <Intro />
         <section id="top" className="mx-auto flex max-w-page flex-col items-start gap-6 py-section">
-          <p data-intro="reveal" className="text-label text-accent uppercase">
-            Strony dla małych firm usługowych
-          </p>
           {/* Заголовок на всю ширину. Кожен рядок (data-intro="line") після заставки виринає
               знизу зі своєї смуги (див. Intro). Слово, що змінюється, стоїть в окремому рядку:
               дужки стоять на місці, а ширина між ними плавно йде за словом (fitWidth).
@@ -165,7 +167,7 @@ export default function Home() {
           </h1>
           <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
             Ty zajmujesz się klientami, a ja biorę na siebie projekt i wykonanie strony.
-            Nigdzie nie znikam, odpisuję w ciągu doby.
+            Przejmuję opiekę nad stroną, nigdzie nie znikam, odpisuję w ciągu doby.
           </p>
           {/* Головна дія — кнопка до форми; поруч не друга кнопка, а посилання на роботи.
               375: кнопка на всю ширину, посилання під нею. Від 768: в ряд. */}

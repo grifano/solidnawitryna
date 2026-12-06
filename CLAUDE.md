@@ -19,27 +19,16 @@
 
 ## Кольори
 
-Імена з `@theme` (`--color-*`). Dark за замовчуванням; тема йде за системною (`prefers-color-scheme`), а `data-theme="light"` чи `"dark"` на `<html>` примусово її вмикає. Класи: `bg-canvas`, `text-text-muted`, `border-line`, `fill-scene-warm`.
+Імена з `@theme` (`--color-*`). Dark за замовчуванням; тема йде за системною (`prefers-color-scheme`), а `data-theme="light"` чи `"dark"` на `<html>` примусово її вмикає. Класи: `bg-canvas`, `text-text-muted`, `border-line`.
 
 - `canvas` — фон сторінки; текст на заливці accent (`text-canvas`).
-- `surface` — картки, смуга реалізацій, ореол фото, hover кнопок без заливки.
+- `surface` — картки, смуга реалізацій, hover кнопок без заливки.
 - `line` — лише декор: розділювачі, рамки карток і chips.
 - `accent` — кнопка, посилання, eyebrow, фокус-кільце.
 - `accent-hover` — заливка основної кнопки при hover.
 - `text` — основний текст.
 - `text-muted` — другорядний текст; межі полів і кнопок без заливки.
 - `danger` — помилка: текст і межа поля.
-- Кольори сцени, однакові в Dark і Light, лише для ілюстрації першого екрана (`HeroStage`):
-  - `scene-ink` — контури, дах, текст у вікні.
-  - `scene-paper` — вікно, стіни, світлі деталі.
-  - `scene-sky` — панель вікна, картки, небо, шибки.
-  - `scene-line` — тонкі лінії й заглушки тексту.
-  - `scene-accent` — акцент у сцені.
-  - `scene-accent-soft` — світліший акцент.
-  - `scene-warm` — кнопка, олівець, зірка, промені.
-  - `scene-green` — щит, крона.
-  - `scene-hill` — пагорб.
-  - `scene-muted` — напрямні й контур напису.
 
 ## Типографіка
 
@@ -61,10 +50,10 @@
 - **Рамки** (без токенів): 1 px декор, 2 px елементи керування (`border-2`; клас на 1,5 px без дужок Tailwind не створює), 2 px фокус-кільце `accent` з відступом 3 px.
 - **Радіуси:** `rounded-control` (кнопки, поля, chips, перемикач, портрет), `rounded-card` (картки).
 - **Пропорції:** `aspect-portrait` (1 / 1), `aspect-cover` (4 / 3).
-- **Тіні:** лише `drop-shadow-scene` (вікно в ілюстрації першого екрана).
+- **Тіні:** немає (стандартні скинуто).
 - **Брейкпоінти:** база 375 px без префікса, `md:` 768, `lg:` 1024, `xl:` 1440. Стандартні `sm` і `2xl` скинуто.
 - **Токени лише для сторінок:** `max-w-page` (1312 px), `max-w-reading` (576 px), `py-section` / `gap-section` (96 px, на мобільному 64 px).
-- **Токени лише для `HeroStage`:** `w-portrait-ring`, `w-portrait-photo`, `w-splash-mark`, `max-w-stage`.
+- **Токен лише для заставки першого екрана (`src/app/Intro.tsx`):** `w-splash-mark`.
 - Стандартні палітра, розміри тексту, радіуси й тіні Tailwind скинуто (`--color-*: initial` та інші).
 
 ## Компоненти
@@ -98,4 +87,6 @@
 ## Посилання
 
 - План сайту: `docs/plan.md`
+- Голос марки (тексти, звертання, обіцянки): `docs/brand-voice.md`
+- Тексти головної польською: `docs/teksty-glowna.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `public/storybook` (`/storybook` на сайті). Токени й компоненти дивимось там.

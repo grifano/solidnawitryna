@@ -109,13 +109,9 @@ export function TokensPage() {
       </Section>
 
       <Section title="Тіні">
-        <ul className="flex flex-wrap gap-6">
-          <li className="flex flex-col gap-3">
-            <span className="block size-8 rounded-card bg-surface drop-shadow-scene" />
-            <code className="text-caption-strong">drop-shadow-scene</code>
-            <span className="text-caption text-text-muted italic">вікно в ілюстрації першого екрана</span>
-          </li>
-        </ul>
+        <p className="text-body text-text-muted italic">
+          Тіней у системі немає: стандартні тіні Tailwind скинуто, глибину дають рамки line і заливка surface.
+        </p>
       </Section>
 
       <Section title="Брейкпоінти">
