@@ -69,6 +69,7 @@
 - **TestimonialCard** (клієнтський): відгук клієнта. Пропси `quote`, `name`, `role`, `rating`, `translated` (позначка «(tłumaczenie)»), `original` і `originalLang` (кнопка «Pokaż oryginał» розгортає оригінал на картці), `siteHref`, `siteLabel`, `siteDisabled`, `siteDisabledReason` (живий сайт клієнта), `sourceHref`, `sourceLabel`, `sourceDisabled`, `sourceDisabledReason`, `revealDelay`. Сама картка не натискається; посилання відкриваються в новій вкладці. Hover і focus посилань: лінія під текстом малюється зліва направо (як підкреслення шапки в мобільному меню), значок зсувається на 2 px. Поява при прокрутці (підйом і проявлення, зірки по одній), без анімації при `motion-reduce` і без JS.
 - **RotatingWord** (клієнтський): слово в реченні змінюється (знизу вгору, 300 мс) один раз по списку й зупиняється на останньому. Пропси `words`, `interval` (2500 мс), `suffix` (крапка одразу після слова), `startDelay` (пауза перед першою зміною, на сайті — довжина заставки), `fitWidth` (ширина за поточним словом, плавно; текст після нього їде слідом), `className`. Ширина під найдовше слово, тож став у кінець рядка. Скрінрідер читає всі слова переліком; без JS і при `motion-reduce` стоїть перше слово; hover — пауза.
 - **IconButton:** кругла кнопка зі значком; `label` обов'язковий (`aria-label`), `disabled` через `aria-disabled`, значок `size-6 fill-current`.
+- **ServiceCard:** картка послуги, не інтерактивна (`article`): пропси `title` (`h3`, `text-lead-strong`), `description` (`text-body text-text-muted`), `className`. Заливка `surface`, рамка `line`, `rounded-card`, `p-6`. Станів немає. Кілька — в `ul` > `li` з `flex`, картка `w-full` (однакова висота в ряду).
 - Спільне для інтерактивних: focus — контур 2 px `accent`, відступ 3 px; переходи й анімації станів від 150 до 300 мс (зміна кольору — 150 мс, малювання лінії чи рух — до 300 мс); без анімації при `motion-reduce`.
 
 ## Правила
@@ -93,4 +94,5 @@
 - Голос марки (тексти, звертання, обіцянки): `docs/brand-voice.md`
 - Тексти головної польською: `docs/teksty-glowna.md`
 - Опис головної (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти): `docs/homepage.md`
+- Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `public/storybook` (`/storybook` на сайті). Токени й компоненти дивимось там.

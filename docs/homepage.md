@@ -175,8 +175,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **3. Usługi**
 
-- Компоненти: `Button` (`primary`).
-- Бракує: неінтерактивної картки послуги (`WorkCard` — вся картка посилання). Новий компонент, наприклад `ServiceCard`, з історією й docs.
+- Компоненти: `ServiceCard` ×3, `Button` (`primary`).
 
 **4. Realizacje**
 
