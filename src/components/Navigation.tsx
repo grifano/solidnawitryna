@@ -8,7 +8,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode,
   type RefObject,
 } from "react";
 import { Button } from "./Button";
@@ -54,12 +53,6 @@ export interface NavigationProps {
    * `"max-lg:px-4 md:max-lg:px-16"`.
    */
   panelClassName?: string;
-  /**
-   * Вміст унизу відкритого меню на вузькому екрані (до 1024 px), наприклад фото й підпис
-   * «by …». Виринає разом із пунктами. Від 1024 px не показується. Якщо на частині вузьких
-   * екранів він уже стоїть у шапці, сховай його класом сторінки (`md:hidden`).
-   */
-  panelFooter?: ReactNode;
 }
 
 const itemBase =
@@ -82,17 +75,15 @@ const itemDisabled =
  */
 const wrapperBase =
   "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:overflow-hidden lg:contents";
-const panelBase =
-  "max-lg:flex max-lg:h-full max-lg:flex-col max-lg:overflow-y-auto " +
-  "max-lg:bg-canvas max-lg:pt-8 max-lg:pb-8 lg:contents";
-const listBase = "flex gap-2 max-lg:flex-col";
-// Пункти й нижній вміст панелі, які виринають і зникають по черзі.
-const STAGGER = "li, [data-nav-footer]";
+const listBase =
+  "flex gap-2 " +
+  "max-lg:h-full max-lg:flex-col max-lg:overflow-y-auto " +
+  "max-lg:bg-canvas max-lg:pt-8 max-lg:pb-8";
 // Поля панелі, якщо сторінка не передала свої (panelClassName).
 const panelDefault = "max-lg:px-4";
 
 /*
- * Таймлайн анімації меню той самий, що в заставки першого екрана (src/app/Intro.tsx):
+ * Таймлайн анімації меню той самий, що в заставки першого екрана (HeroStage):
  * панель опускається/піднімається за 600 мс з кривою заставки, а пункти виринають
  * (прозорість і зсув 18 px) за 450 мс із кроком 70 мс.
  */
@@ -135,7 +126,6 @@ export function Navigation({
   closeLabel = "Zamknij",
   className,
   panelClassName = panelDefault,
-  panelFooter,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   // Список видно на вузькому екрані, поки меню відкрите або триває анімація закриття.
@@ -145,19 +135,19 @@ export function Navigation({
   const [edge, setEdge] = useState({ top: 0, left: 0, width: 0 });
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const animations = useRef<Animation[]>([]);
 
   const close = useCallback(() => {
     setOpen(false);
-    const panel = panelRef.current;
-    if (!panel || !isNarrow() || isReduced()) {
+    const list = listRef.current;
+    if (!list || !isNarrow() || isReduced()) {
       setShown(false);
       return;
     }
     cancelAll(animations);
-    panel.querySelectorAll(STAGGER).forEach((item) =>
+    list.querySelectorAll("li").forEach((item) =>
       play(animations, item, [{ opacity: 1 }, { opacity: 0 }], {
         duration: 200,
         easing: "ease-out",
@@ -166,7 +156,7 @@ export function Navigation({
     );
     play(
       animations,
-      panel,
+      list,
       [{ transform: "none" }, { transform: "translateY(-100%)" }],
       { duration: PANEL_MS, delay: 100, easing: LIFT, fill: "forwards" },
     ).onfinish = () => setShown(false);
@@ -186,11 +176,7 @@ export function Navigation({
     } else {
       const box = navRef.current?.closest("header")?.getBoundingClientRect();
       if (box)
-        setEdge({
-          top: Math.max(0, box.bottom),
-          left: box.left,
-          width: box.width,
-        });
+        setEdge({ top: Math.max(0, box.bottom), left: box.left, width: box.width });
       setOpen(true);
       setShown(true);
     }
@@ -198,12 +184,12 @@ export function Navigation({
 
   // Анімація відкриття. Layout-ефект, щоб перший кадр уже був із панеллю сховану під шапкою.
   useLayoutEffect(() => {
-    const panel = panelRef.current;
-    if (!open || !panel || !isNarrow() || isReduced()) return;
+    const list = listRef.current;
+    if (!open || !list || !isNarrow() || isReduced()) return;
     cancelAll(animations);
     play(
       animations,
-      panel,
+      list,
       [{ transform: "translateY(-100%)" }, { transform: "none" }],
       { duration: PANEL_MS, easing: LIFT, fill: "backwards" },
     );
@@ -215,7 +201,7 @@ export function Navigation({
         [{ transform: "scaleX(0)" }, { transform: "none" }],
         { duration: PANEL_MS, easing: LIFT, fill: "backwards" },
       );
-    panel.querySelectorAll(STAGGER).forEach((item, index) =>
+    list.querySelectorAll("li").forEach((item, index) =>
       play(
         animations,
         item,
@@ -307,57 +293,46 @@ export function Navigation({
         style={{ top: edge.top }}
         className={[wrapperBase, shown ? "" : "max-lg:hidden"].join(" ")}
       >
-        <div ref={panelRef} className={`${panelBase} ${panelClassName}`}>
-          <ul id={listId} className={listBase}>
-            {items.map((item, index) => {
-              const active = !item.disabled && item.href === activeHref;
-              if (item.disabled) {
-                const reasonId = `${listId}-reason-${index}`;
-                return (
-                  <li key={item.href}>
-                    <span
-                      role="link"
-                      tabIndex={0}
-                      aria-disabled="true"
-                      aria-describedby={
-                        item.disabledReason ? reasonId : undefined
-                      }
-                      className={[itemBase, itemDisabled].join(" ")}
-                    >
-                      {item.label}
-                      {item.disabledReason && (
-                        <span id={reasonId} className="sr-only">
-                          {item.disabledReason}
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                );
-              }
+        <ul id={listId} ref={listRef} className={`${listBase} ${panelClassName}`}>
+          {items.map((item, index) => {
+            const active = !item.disabled && item.href === activeHref;
+            if (item.disabled) {
+              const reasonId = `${listId}-reason-${index}`;
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={close}
-                    className={[
-                      itemBase,
-                      active ? itemActive : itemDefault,
-                    ].join(" ")}
+                  <span
+                    role="link"
+                    tabIndex={0}
+                    aria-disabled="true"
+                    aria-describedby={item.disabledReason ? reasonId : undefined}
+                    className={[itemBase, itemDisabled].join(" ")}
                   >
                     {item.label}
-                  </Link>
+                    {item.disabledReason && (
+                      <span id={reasonId} className="sr-only">
+                        {item.disabledReason}
+                      </span>
+                    )}
+                  </span>
                 </li>
               );
-            })}
-          </ul>
-          {/* Нижній вміст панелі (фото й підпис): притиснутий до низу екрана, від 1024 px схований. */}
-          {panelFooter && (
-            <div data-nav-footer className="mt-auto pt-8 lg:hidden">
-              {panelFooter}
-            </div>
-          )}
-        </div>
+            }
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={close}
+                  className={[itemBase, active ? itemActive : itemDefault].join(
+                    " ",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
       {/* Підкреслення шапки: лежить рівно на її нижній межі й малюється, поки меню відкрите. */}
       {shown && (

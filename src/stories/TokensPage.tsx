@@ -42,7 +42,7 @@ const breakpoints = [
   { name: "(без префікса)", width: "375 px", note: "телефон, база" },
   { name: "md:", width: "768 px", note: "планшет вертикально" },
   { name: "lg:", width: "1024 px", note: "невеликий ноутбук" },
-  { name: "xl:", width: "1280 px", note: "широкий екран (макет 1440)" },
+  { name: "xl:", width: "1440 px", note: "широкий екран" },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -90,7 +90,7 @@ export function TokensPage() {
               <span className="text-caption text-text-muted">
                 <code>{t.name}</code> · <em>{t.note}</em>
               </span>
-              <span className={t.className}>Strona, o którą nie musisz się martwić</span>
+              <span className={t.className}>Strona, o którą nie trzeba się martwić</span>
             </li>
           ))}
         </ul>
@@ -109,9 +109,13 @@ export function TokensPage() {
       </Section>
 
       <Section title="Тіні">
-        <p className="text-body text-text-muted italic">
-          Тіней у системі немає: стандартні тіні Tailwind скинуто, глибину дають рамки line і заливка surface.
-        </p>
+        <ul className="flex flex-wrap gap-6">
+          <li className="flex flex-col gap-3">
+            <span className="block size-8 rounded-card bg-surface drop-shadow-scene" />
+            <code className="text-caption-strong">drop-shadow-scene</code>
+            <span className="text-caption text-text-muted italic">вікно в ілюстрації першого екрана</span>
+          </li>
+        </ul>
       </Section>
 
       <Section title="Брейкпоінти">
