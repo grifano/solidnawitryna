@@ -144,7 +144,7 @@
 
 ## ✅ Обіцянки, які можна писати
 
-- Відповідаю протягом доби (24 години), і у вихідні теж. Відповідь означає, що я почув клієнта і він може не хвилюватися, а не те, що робота над сайтом уже почалася. На сайті: *«odpisuję w ciągu doby»*.
+- Відповідаю протягом доби (24 години), і у вихідні теж. Відповідь означає, що я почув клієнта і він може не хвилюватися, а не те, що робота над сайтом уже почалася. На сайті: *«odzywam się w ciągu doby»* (у формі — *«Odezwę się w ciągu doby»*).
 - Не зникаю після запуску — є підтримка.
 - Клієнт говорить безпосередньо зі мною.
 
@@ -182,7 +182,7 @@
 
 **Form of address (Polish).** Site copy (texts, self-check, form): informal "ty", lowercase ("ty/twój/cię"). Personal contact (emails, offers, call summaries, brief scripts): default formal "Pan/Pani" — owners may be older and "ty" without consent is impolite. Switch to "ty" only when the client proposes it or agrees to Serhii's proposal; Serhii decides case by case. Once on "ty" in letters, capitalise "Ty/Twój/Cię". Mind gendered verb forms.
 
-**Hard rules.** No criticism or long lists of what's missing — start with a genuine, specific positive, then one problem framed as easy to fix. No invented similarity, flattery, statistics or scarcity. No capacity claims on the site. No prices or payment terms on the site (PDF offer only). Promises allowed: reply within 24 h, any day (a reply means the client was heard, not that work has started; site copy: "odpisuję w ciągu doby"), doesn't disappear after launch, direct contact with Serhii. First-offer packages carry real value; never devalue the work when thanked.
+**Hard rules.** No criticism or long lists of what's missing — start with a genuine, specific positive, then one problem framed as easy to fix. No invented similarity, flattery, statistics or scarcity. No capacity claims on the site. No prices or payment terms on the site (PDF offer only). Promises allowed: reply within 24 h, any day (a reply means the client was heard, not that work has started; site copy: "odzywam się w ciągu doby", form: "Odezwę się w ciągu doby"), doesn't disappear after launch, direct contact with Serhii. First-offer packages carry real value; never devalue the work when thanked.
 
 **Carnegie.** Talk in terms of the client's wants; don't criticise; see from their side; let them talk; let the idea be theirs; dramatise (before/after on phone); appeal to nobler motives (care for their own customers); admit mistakes quickly.
 
