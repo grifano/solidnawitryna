@@ -12,7 +12,7 @@ Dec 20, 2026 (v5: картки Usługi 2–3, Cennik, chips O mnie — черн�
 | 2 | Hero | затверджено, нижче (у коді) |
 | 3 | Usługi | затверджено; картки 2–3 — чернетка 20.12 |
 | 4 | Realizacje | затверджено, нижче |
-| 5 | Opinie | є на сайті |
+| 5 | Opinie | затверджено, нижче (у коді) |
 | 6 | Cennik | чернетка 20.12, нижче |
 | 7 | O mnie | затверджено; chips — чернетка 20.12 |
 | 8 | Formularz | затверджено, нижче |
@@ -69,6 +69,40 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 **Karta 2 — C-Octopus:** Izraelska firma, która dostarcza monitoring wideo dla zakładów produkcyjnych. Przygotowałem kilka propozycji nowej marki, a na tej, którą wybrał klient, zbudowałem stronę.
 
 **Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Przygotowałem identyfikację wizualną z logo i zaprojektowałem stronę z katalogiem produktów.
+
+---
+
+## 5. Opinie
+
+Три відгуки з Upwork (`TestimonialCard`), переклад польською з позначкою «(tłumaczenie)» і оригінал англійською під кнопкою «Pokaż oryginał» («Ukryj oryginał», коли розгорнуто). Оригінали дослівні, з помилками авторів. Пропуски (…) однакові в перекладі й оригіналі. Посилання «Opinia na Upwork» веде на профіль Upwork (блок «Client feedback»), де є — ще й «Zobacz stronę klienta». Eyebrow тут лишаємо: єдиний на сторінці (рішення 6.12.2026). Цифри в chips перевірити на Upwork перед запуском.
+
+**Eyebrow:** Opinie klientów
+
+**H2:** Co mówią ci, którzy już ze mną pracowali
+
+**Lead:** Opinie z platformy Upwork, przetłumaczone na polski. Oryginał każdej opinii można rozwinąć pod tłumaczeniem.
+
+**Chips:** 100% Job Success na Upwork · 39 zrealizowanych projektów
+
+**Opinia 1 — Randy G., Sensei, Fresno Samurai Arts (USA)** · link do strony: fresnosamuraiarts.com
+
+Serhii jest życzliwy, profesjonalny i bardzo łatwo się z nim współpracuje! Przyszedł z pomocą, gdy mój webdeveloper miał problemy zdrowotne, i płynnie przejął jego pracę. Dalej będziemy razem dbać o stronę i ją ulepszać, i cieszę się na kolejne wspólne projekty.
+
+> Oryginał: Serhii is friendly, professional, and so easy to work with! He came to the rescue after my web developer had health issues and picked up the slack seamlessly. We'll continue to work together on website maintenance and improvements and I'm looking forward to working with Serhii on future projects.
+
+**Opinia 2 — Ryan K., Przedsiębiorca, zleca projekty na Upwork od ponad 10 lat** · bez linku do strony (kilka własnych stron)
+
+Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest jednym z najlepszych na świecie! To ekspert od Webflow, a komunikacja z nim jest na najwyższym poziomie. Doceniam jego uczciwość i gotowość, by »dać z siebie więcej«, żeby projekt się udał. Serhii ma moją najwyższą rekomendację. Zatrudnij go, a nie będziesz rozczarowany!
+
+> Oryginał: In over 10 years of hiring freelancers on Upwork, I think Serhii is one of the very best in the world! He is an expert Webflow developer with top notch communication. I appreciated his honesty and willingness to "go the extra mile" to make sure the project was a success. Sehii gets my highest recommendation. Hire him and you won't be disappointed!
+
+**Opinia 3 — Alexey K., C-Octopus, monitoring wideo dla produkcji (Izrael)** · link do strony: c-octopus.co.il
+
+(…) Zatrudniliśmy Serhiiego do nowej strony i odświeżenia marki. Przyniósł bardzo ciekawe pomysły, wybraliśmy jeden i na nim zbudowaliśmy stronę. Uczciwość, profesjonalizm i łatwa komunikacja. Na pewno będziemy dalej współpracować.
+
+> Oryginał: (…) We hired Serhii yo develop new website + rebranding. He brought us very interesting ideas, so we choose one and continue in developing the website. Integrity, professional and easy communication. Definitely will work with him in future.
+
+**Przycisk:** Napisz, czego potrzebujesz
 
 ---
 
