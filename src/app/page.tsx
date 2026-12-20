@@ -10,9 +10,11 @@ import { HeroStage } from "./HeroStage";
 
 /* Секцій з цими id ще немає: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
 const menu = [
-  { label: "Realizacje", href: "#cases" },
   { label: "Usługi", href: "#services" },
+  { label: "Realizacje", href: "#cases" },
+  { label: "Cennik", href: "#pricing" },
   { label: "O mnie", href: "#about" },
+  { label: "Kontakt", href: "#form" },
 ];
 
 /*
@@ -20,20 +22,18 @@ const menu = [
  * конкуренція з роботодавцем.
  */
 const AUDIENCES = [
-  "fryzjerów",
   "mechaników",
+  "fryzjerów",
   "dentystów",
-  "kawiarni",
-  "salonów kosmetycznych",
-  "restauracji",
-  "fizjoterapeutów",
-  "wulkanizacji",
-  "hydraulików",
+  "szkół tańca",
+  "tatuatorów",
+  "lektorów",
+  "szkół jazdy",
 ];
 
-/* Адреса консультації: коли буде Calendly, заміни якір на https://calendly.com/… */
+/* Одна дія на сторінці — форма (docs/plan.md). Calendly поки немає. */
 const FORM_HREF = "#form";
-const CONSULTATION_HREF = "#consultation";
+const CASES_HREF = "#cases";
 
 /*
  * Відгуки з Upwork (листопад 2026). Окремої сторінки для одного відгуку Upwork не має:
@@ -132,25 +132,21 @@ export default function Home() {
           className="mx-auto grid max-w-page items-center gap-8 py-section lg:grid-cols-2"
         >
           <div className="flex flex-col items-start gap-6">
-            <p data-intro="reveal" className="text-label text-accent uppercase">
-              Strony dla małych firm usługowych
-            </p>
-            <h1 className="text-heading md:text-display">
-              Strona, o którą nie trzeba się martwić
-            </h1>
-            {/* Слово, що змінюється, стоїть у кінці окремого рядка: запас під найдовше слово
+            {/* Тексти — docs/teksty-glowna.md, розділ 2. Eyebrow немає (рішення 6.12.2026).
+                Слово, що змінюється, стоїть у кінці окремого рядка: запас під найдовше слово
                 лишається порожнім місцем праворуч, і текст не стрибає. */}
-            <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
+            <h1 className="text-heading uppercase md:text-display">
               <span className="block">
-                Tworzę strony od A do Z dla{" "}
-                <RotatingWord
-                  words={AUDIENCES}
-                  suffix="."
-                  className="text-lead-strong text-text"
-                />
+                Strona dla{" "}
+                <span className="whitespace-nowrap">
+                  [<RotatingWord words={AUDIENCES} className="text-accent" />]
+                </span>
               </span>
-              Nigdzie nie znikam. Ze mną dostajesz stałą opiekę, stały kontakt i szybką
-              pomoc.
+              o którą nie musisz się martwić
+            </h1>
+            <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
+              Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w
+              ciągu doby.
             </p>
             {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
             <div
@@ -158,11 +154,15 @@ export default function Home() {
               className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:flex-wrap"
             >
               <Button size="lg" href={FORM_HREF}>
-                Zamów bezpłatny mini-audyt
+                Napisz, czego potrzebujesz
               </Button>
-              <Button size="lg" variant="secondary" href={CONSULTATION_HREF}>
-                Umów bezpłatną konsultację
-              </Button>
+              {/* Поруч лише текстове посилання, не друга кнопка (docs/plan.md). */}
+              <a
+                href={CASES_HREF}
+                className="self-start rounded-control py-3 text-body-strong text-accent underline-offset-4 outline-accent hover:underline md:self-center focus-visible:outline-2 focus-visible:outline-offset-3"
+              >
+                Zobacz realizacje
+              </a>
             </div>
           </div>
 
@@ -210,7 +210,7 @@ export default function Home() {
 
           <div className="flex w-full flex-col md:w-auto md:flex-row">
             <Button size="lg" href={FORM_HREF}>
-              Napisz do mnie
+              Napisz, czego potrzebujesz
             </Button>
           </div>
         </section>

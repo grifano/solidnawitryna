@@ -4,11 +4,11 @@
 
 ## Проєкт і стек
 
-Маркетинговий сайт solidnawitryna.pl (польською), він же проєкт курсу AI UX/UI Engineer.
+Маркетинговий сайт solidnawitryna.pl (польською) — окремий бізнес: прості сайти з абонементом для малого сервісного бізнесу в Польщі.
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, шрифт DM Sans (`src/app/fonts.ts`, підмножини latin і latin-ext).
 - Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти: `src/components`. Картинки: `src/assets`.
-- Скрипти: `npm run dev` (розробка), `npm run build` (Storybook у `public/storybook`, потім Next), `npm run lint`, `npm run storybook` (порт 6006).
+- Скрипти: `npm run dev` (розробка), `npm run build` (лише сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `storybook-static`, на сайті не публікуємо).
 - Джерело правди — код (`@theme`). Figma DS — орієнтир.
 
 ## Робота з Git
@@ -98,9 +98,10 @@
 ## Посилання
 
 - План сайту: `docs/plan.md`
+- Монетизація (ціни, пакети, умови; ціни на сайті беремо тільки звідси): `docs/monetyzacja.md`
 - Голос марки (тексти, звертання, обіцянки): `docs/brand-voice.md`
 - Тексти головної польською: `docs/teksty-glowna.md`
 - Опис головної (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти): `docs/homepage.md`. Написаний під пізнішу версію коду (заставка Intro, секції в `src/components/sections`); код зараз відкочено до першого екрана зі сценою `HeroStage`, тож назви компонентів і файлів у ньому звіряй із кодом.
 - Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Політика приватності (чернетка): `docs/polityka-prywatnosci.md`
-- Storybook: `npm run storybook` (http://localhost:6006), збірка `public/storybook` (`/storybook` на сайті). Токени й компоненти дивимось там.
+- Storybook: `npm run storybook` (http://localhost:6006), лише локально. Токени й компоненти дивимось там.

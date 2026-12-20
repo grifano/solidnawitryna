@@ -1,21 +1,22 @@
-# Teksty strony głównej — wersja 4
+# Teksty strony głównej — wersja 5
 
-Dec 9, 2026 · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
+Dec 20, 2026 (v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
 
 Тут лише затверджені тексти. Решту секцій пишемо далі по одній і додаємо сюди, коли затвердимо.
 
-Звертаємось до власника на «ty» з малої літери, просто й тепло. Про свою роботу — «я». Одна дія на сторінці: кнопка «Napisz, czego potrzebujesz» веде до форми. Цін на сторінці немає.
+Звертаємось до власника на «ty» з малої літери, просто й тепло. Про свою роботу — «я». Одна дія на сторінці: кнопка «Napisz, czego potrzebujesz» веде до форми. Ціни тільки в секції Cennik, цифри з `docs/monetyzacja.md`; назви пакетів як у договорі: Pakiet Rozszerzony, Pakiet Podstawowy.
 
 | № | Секція | Стан |
 | --- | --- | --- |
-| 1 | Навігація | меню: Usługi, Realizacje, O mnie, Kontakt |
+| 1 | Навігація | меню: Usługi, Realizacje, Cennik, O mnie, Kontakt |
 | 2 | Hero | затверджено, нижче (у коді) |
-| 3 | Usługi | затверджено, нижче |
+| 3 | Usługi | затверджено; картки 2–3 — чернетка 20.12 |
 | 4 | Realizacje | затверджено, нижче |
 | 5 | Opinie | є на сайті |
-| 6 | O mnie | затверджено, нижче |
-| 7 | Formularz | затверджено, нижче |
-| 8 | Stopka | затверджено, нижче (дані JDG і пошта — заглушки) |
+| 6 | Cennik | чернетка 20.12, нижче |
+| 7 | O mnie | затверджено; chips — чернетка 20.12 |
+| 8 | Formularz | затверджено, нижче |
+| 9 | Stopka | затверджено, нижче (дані JDG і пошта — заглушки) |
 
 ---
 
@@ -29,7 +30,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Lead:** Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w ciągu doby.
 
-Про підтримку після запуску в Hero не пишемо: поки немає цінової моделі, це можна прочитати як безкоштовну підтримку (рішення 9.12.2026).
+Цінова модель закрита 20.12.2026, а опіку з цінами пояснює секція Cennik. Тож лід лишаємо коротким, без слова «abonament».
 
 **Przycisk:** Napisz, czego potrzebujesz · **link obok:** Zobacz realizacje
 
@@ -37,7 +38,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 ## 3. Usługi
 
-Три картки, як у плані. Технічне (SEO, оновлення, бекапи, безпека) стоїть у картці «Opieka po starcie», а не окремим рядком. Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема оферта. До 80 слів на весь блок.
+Три картки, як у плані. Технічне (SEO, оновлення, бекапи, безпека) стоїть у картці «Opieka po starcie», а не окремим рядком. Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема послуга. До 80 слів на весь блок.
 
 **H2:** Projektuję i wdrażam stronę twojej firmy, a potem się nią opiekuję
 
@@ -45,11 +46,11 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Karta 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować.
 
-**Karta 2 — Marka dla nowej firmy:** Gdy firma dopiero startuje, zaczynam od logo i identyfikacji wizualnej.
+**Karta 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
 
-**Karta 3 — Opieka po starcie:** Przejmuję aktualizacje i kopie zapasowe, pilnuję też bezpieczeństwa. Dbam, żeby Google poprawnie odczytywał stronę. Pozycjonowanie to osobna usługa.
+**Karta 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też bezpieczeństwa. Pozycjonowanie to osobna usługa.
 
-H2 і картку 3 переписуємо після рішення про цінову модель підтримки.
+Картки 2–3 — чернетка 20.12: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -71,7 +72,31 @@ H2 і картку 3 переписуємо після рішення про ц�
 
 ---
 
-## 6. O mnie
+## 6. Cennik
+
+**Чернетка 20.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір. Пілотів тут немає. До 120 слів без цифр.
+
+**H2:** Ile to kosztuje
+
+**Lead:** Płacisz raz za start, a potem co miesiąc za opiekę. Po 12 miesiącach strona i domena są twoje.
+
+**Karta — Start:** 500 zł netto (615 zł brutto), jednorazowo. Projektuję i wdrażam stronę, a jeśli nie masz logo, przygotuję proste. Domena na pierwszy rok jest w cenie.
+
+**Karta — Pakiet Rozszerzony:** 300 zł netto miesięcznie (369 zł brutto). Trzy zmiany w treści co miesiąc. Widzisz też, ile osób odwiedza stronę.
+
+**Karta — Pakiet Podstawowy:** 150 zł netto miesięcznie (184,50 zł brutto). Jedna zmiana w treści co miesiąc.
+
+**Pod kartami (oba pakiety):** W obu pakietach biorę na siebie hosting i aktualizacje, robię kopie zapasowe i pilnuję, żeby strona działała. Błędy poprawiam bez dopłat.
+
+**Zasady:** Zmiana to jedna prośba o istniejącą treść, na przykład nowe godziny otwarcia albo tekst jednej podstrony. Kolejna zmiana w miesiącu kosztuje 100 zł netto. Umowa jest na 12 miesięcy, a cena przez ten czas się nie zmienia. Możesz zrezygnować w każdej chwili z miesięcznym wypowiedzeniem albo wcześniej wykupić stronę.
+
+**Co wyceniam osobno:** Sklep, rezerwacje online i nowe funkcje wyceniam osobno. Pełnej identyfikacji wizualnej nie robię, bo księgę znaku i materiały drukowane lepiej zrobi studio brandingowe. Proste logo na stronę przygotuję w ramach startu.
+
+**Przycisk:** Napisz, czego potrzebujesz
+
+---
+
+## 7. O mnie
 
 Справжнє фото поруч із текстом. Основний текст до 80 слів; факти про мене й особисте — компонентом `Chip` (два ряди), щоб не розтягувати абзаци.
 
@@ -81,13 +106,13 @@ H2 і картку 3 переписуємо після рішення про ц�
 
 **Akapit 2:** Nie jestem agencją, za to zawsze rozmawiasz bezpośrednio ze mną. Poprawkę w tekście albo nowe zdjęcie wprowadzam w dzień lub dwa. Korzystam z AI, więc nie ograniczają mnie szablony kreatorów stron, a strona robi to, czego potrzebuje twoja firma.
 
-**Chips (o mnie):** Mieszkam w Koszalinie · Urodzony w Ukrainie · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Projektuję od ponad 3 lat · Kurs UX/UI, GoIT · AI UX/UI Engineer
+**Chips (o mnie):** Mieszkam w Koszalinie · Urodzony w Ukrainie · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Projektuję od ponad 3 lat · Product designer
 
 **Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
 
 ---
 
-## 7. Formularz
+## 8. Formularz
 
 **H2:** Napisz, czego potrzebujesz
 
@@ -115,7 +140,7 @@ H2 і картку 3 переписуємо після рішення про ц�
 
 ---
 
-## 8. Stopka
+## 9. Stopka
 
 Посилання на LinkedIn, Behance й Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. Адресу пошти й рік підставити справжні. Дані JDG — дослівно як у CEIDG (ті самі, що в політиці конфіденційності й RODO під формою).
 
