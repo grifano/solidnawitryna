@@ -170,13 +170,13 @@ export default function Home() {
         </section>
 
         <section
-          id="opinie"
-          aria-labelledby="opinie-title"
+          id="reviews"
+          aria-labelledby="reviews-title"
           className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
         >
           <div className="flex flex-col items-start gap-4">
             <p className="text-label text-accent uppercase">Opinie klientów</p>
-            <h2 id="opinie-title" className="text-heading">
+            <h2 id="reviews-title" className="text-heading">
               Co mówią ci, którzy już ze mną pracowali
             </h2>
             <p className="max-w-reading text-lead text-text-muted">
