@@ -91,7 +91,7 @@
 **Правило.** Першою пропоную повний пакет. Якщо відмова — відступаю до того, на що реально розраховував.
 **Умови.** Перша пропозиція реальна; відступ — видима поступка (прибираю щось конкретне, а не просто знижую ціну).
 **Приклад (розмова).** *«Rozumiem. To zacznijmy od pakietu Podstawowego: jedna zmiana w miesiącu zamiast trzech. Zawsze można przejść wyżej.»* Сайту без абонемента не пропоную: старт завжди з пакетом, а забрати сайт можна викупом або після 12 місяців (`docs/monetyzacja.md`).
-**На сайті й у договорі.** Два пакети, Rozszerzona першою як якір. Ціни на сайті відкрито, у секції Cennik (рішення 20.12.2026), цифри тільки з `docs/monetyzacja.md`.
+**На сайті й у договорі.** Два пакети, Rozszerzony першим як якір. Ціни на сайті відкрито, у секції Cennik (рішення 20.12.2026), цифри тільки з `docs/monetyzacja.md`.
 
 ### 4. Втрата — чесно і без докорів
 **Правило.** Показую, що клієнт втрачає зараз, на прикладі його власного сайту. Разом із Карнегі №2: одна проблема, подана як легка до виправлення.
@@ -186,7 +186,7 @@
 
 **Carnegie.** Talk in terms of the client's wants; don't criticise; see from their side; let them talk; let the idea be theirs; dramatise (before/after on phone); appeal to nobler motives (care for their own customers); admit mistakes quickly.
 
-**Cialdini.** Reciprocity (bounded personal gift that really exists in the pricing model, e.g. first-year domain or 30-day free fixes; free mini-audit later); accept thanks without devaluing; rejection-then-retreat (2 packages, Rozszerzona first; retreat to Podstawowa, never to a site without subscription); honest loss framing on the prospect's own site; authority before the meeting (short bio + C-Octopus, Fresno Samurai Arts); admit a small weakness then a benefit; commitment (question-form asks, "OK" summaries, client-written goal quoted in offer, 5-question self-check → mini-audit form); social proof (translated English reviews labelled, Upwork, honest Koszalin pilots); genuine liking (Serhii ran a small café, real photo).
+**Cialdini.** Reciprocity (bounded personal gift that really exists in the pricing model, e.g. first-year domain or 30-day free fixes; free mini-audit later); accept thanks without devaluing; rejection-then-retreat (2 packages, Rozszerzony first; retreat to Podstawowy, never to a site without subscription); honest loss framing on the prospect's own site; authority before the meeting (short bio + C-Octopus, Fresno Samurai Arts); admit a small weakness then a benefit; commitment (question-form asks, "OK" summaries, client-written goal quoted in offer, 5-question self-check → mini-audit form); social proof (translated English reviews labelled, Upwork, honest Koszalin pilots); genuine liking (Serhii ran a small café, real photo).
 
 **Before publishing.** Run the checklist above. Main CTA: the form, the only action on the page (no Calendly for now, decision 06.12.2026).
 

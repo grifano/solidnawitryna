@@ -1,6 +1,6 @@
-# Teksty strony głównej — wersja 5
+# Teksty strony głównej — wersja 5.1
 
-Dec 20, 2026 (v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
+Dec 20, 2026 (v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
 
 Тут лише затверджені тексти. Решту секцій пишемо далі по одній і додаємо сюди, коли затвердимо.
 
@@ -48,7 +48,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Karta 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
 
-**Karta 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też bezpieczeństwa. Pozycjonowanie to osobna usługa.
+**Karta 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa.
 
 Картки 2–3 — чернетка 20.12: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
 
@@ -112,7 +112,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **H2:** Ile to kosztuje
 
-**Lead:** Płacisz raz za start, a potem co miesiąc za opiekę. Po 12 miesiącach strona i domena są twoje.
+**Lead:** Płacisz raz za start, a potem co miesiąc za opiekę. Po 12 opłaconych miesiącach strona i domena są twoje.
 
 **Karta — Start:** 500 zł netto (615 zł brutto), jednorazowo. Projektuję i wdrażam stronę, a jeśli nie masz logo, przygotuję proste. Domena na pierwszy rok jest w cenie.
 
@@ -120,11 +120,11 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Karta — Pakiet Podstawowy:** 150 zł netto miesięcznie (184,50 zł brutto). Jedna zmiana w treści co miesiąc.
 
-**Pod kartami (oba pakiety):** W obu pakietach biorę na siebie hosting i aktualizacje, robię kopie zapasowe i pilnuję, żeby strona działała. Błędy poprawiam bez dopłat.
+**Pod kartami (oba pakiety):** W obu pakietach dbam, żeby strona działała, i robię kopie zapasowe. Błędy poprawiam bez dopłat.
 
-**Zasady:** Zmiana to jedna prośba o istniejącą treść, na przykład nowe godziny otwarcia albo tekst jednej podstrony. Kolejna zmiana w miesiącu kosztuje 100 zł netto. Umowa jest na 12 miesięcy, a cena przez ten czas się nie zmienia. Możesz zrezygnować w każdej chwili z miesięcznym wypowiedzeniem albo wcześniej wykupić stronę.
+**Zasady:** Zmiana to jedna poprawka w tym, co już jest na stronie, na przykład nowe godziny otwarcia. Każda zmiana ponad pakiet kosztuje 100 zł netto (123 zł brutto). Umowa trwa 12 miesięcy i przez ten czas cena się nie zmienia. Możesz zrezygnować w każdej chwili z miesięcznym wypowiedzeniem. Wtedy strona przestaje działać, chyba że wcześniej ją wykupisz.
 
-**Co wyceniam osobno:** Sklep, rezerwacje online i nowe funkcje wyceniam osobno. Pełnej identyfikacji wizualnej nie robię, bo księgę znaku i materiały drukowane lepiej zrobi studio brandingowe. Proste logo na stronę przygotuję w ramach startu.
+**Co wyceniam osobno:** Sklep, rezerwacje online, nowe podstrony i funkcje wyceniam osobno. Pełnej identyfikacji wizualnej w tej ofercie nie robię, to praca dla studia brandingowego.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -136,7 +136,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **H2:** Jestem Serhii, projektuję strony dla firm z całej Polski
 
-**Akapit 1:** Kiedyś sam prowadziłem kawiarnię, więc wiem, że własna firma potrafi zająć cały dzień i na stronę zwykle nie zostaje już czasu. Pracuję ze szkołami, studiami, gabinetami i warsztatami, a także z każdą inną firmą, która potrzebuje pomocy ze stroną.
+**Akapit 1:** Kiedyś sam prowadziłem kawiarnię, więc wiem, że własna firma potrafi zająć cały dzień i na stronę zwykle nie zostaje już czasu. Projektuję dla szkół, studiów, gabinetów i warsztatów, a także dla każdej innej firmy, która potrzebuje pomocy ze stroną.
 
 **Akapit 2:** Nie jestem agencją, za to zawsze rozmawiasz bezpośrednio ze mną. Poprawkę w tekście albo nowe zdjęcie wprowadzam w dzień lub dwa. Korzystam z AI, więc nie ograniczają mnie szablony kreatorów stron, a strona robi to, czego potrzebuje twoja firma.
 
