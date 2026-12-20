@@ -52,7 +52,7 @@ Dec 20, 2026 · дані з treg: видача Google (провайдер crawl4
 
 1. **«dla firm», а не «dla małych firm».** «strony internetowe dla firm» і «strona internetowa dla firmy» разом дають близько 1 070 пошуків при складності 2–8. Ці слова ставимо в `title`, `description` і лід головної або в заголовок «Usługi». «Mała firma» лишається в тексті, де звучить природно.
 2. **«strona wizytówka».** Близько 490 пошуків разом зі «strona internetowa wizytówka», складність 2–3. Якщо пропонуємо простий сайт-візитку, варто назвати його так у картці «Usługi» або окремою сторінкою пізніше.
-3. **Питання про ціну.** «ile kosztuje strona internetowa» і «strona internetowa cena» — 1 880 пошуків, складність 8–13. Конфлікт: за `docs/plan.md` цін на сайті немає. Варіант без цінника — порадник «od czego zależy cena strony» (що впливає на ціну, чому «tania strona» дорожчає потім). Ще не вирішено.
+3. **Питання про ціну.** «ile kosztuje strona internetowa» і «strona internetowa cena» — 1 880 пошуків, складність 8–13. Ціни на сайті є (секція Cennik, `docs/plan.md`, рішення 20.12.2026), тож ці запити лягають саме на неї: слова «ile kosztuje» чи «cena» ставимо в заголовок або лід Cennik і в `description`. Пізніше можна додати порадник «od czego zależy cena strony» (що впливає на ціну, чому «tania strona» дорожчає потім).
 4. **Широкі слова пізніше.** «tworzenie stron internetowych» (4 400) і «strony www» (2 400) найпопулярніші, але найважчі. Цілимо в них, коли сайт матиме вагу.
 5. **«tania strona internetowa»** (720) не беремо: суперечить спокійному голосу марки й позиції «opieka po starcie».
 
