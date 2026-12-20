@@ -61,7 +61,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Lead:** Doświadczenie z tych projektów przenoszę teraz na pracę z lokalnymi firmami w Polsce.
 
-**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Zaprojektowałem i wdrożyłem ją samodzielnie w 2–3 tygodnie.
+**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Klient miał logo i teksty, a ja zaprojektowałem i wdrożyłem całą stronę na Webflow w 2–3 tygodnie.
 
 **Karta 2 — C-Octopus:** Izraelska firma, która dostarcza monitoring wideo dla zakładów produkcyjnych. Przygotowałem kilka propozycji nowej marki, a na tej, którą wybrał klient, zbudowałem stronę.
 

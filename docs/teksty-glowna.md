@@ -64,7 +64,7 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Lead:** Doświadczenie z tych projektów przenoszę teraz na pracę z lokalnymi firmami w Polsce.
 
-**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Zaprojektowałem i wdrożyłem ją samodzielnie w 2–3 tygodnie.
+**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Klient miał logo i teksty, a ja zaprojektowałem i wdrożyłem całą stronę na Webflow w 2–3 tygodnie.
 
 **Karta 2 — C-Octopus:** Izraelska firma, która dostarcza monitoring wideo dla zakładów produkcyjnych. Przygotowałem kilka propozycji nowej marki, a na tej, którą wybrał klient, zbudowałem stronę.
 
@@ -108,7 +108,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Чернетка 20.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір. Пілотів тут немає. До 120 слів без цифр.
+**Чернетка 20.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026).
 
 **H2:** Ile to kosztuje
 
