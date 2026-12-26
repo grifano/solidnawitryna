@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Button } from "./Button";
 import { CursorDot } from "./CursorDot";
 
 const meta = {
@@ -17,6 +18,9 @@ const meta = {
           <div className="rounded-card bg-accent p-8 text-body-strong text-canvas">accent</div>
           <div className="rounded-card bg-surface p-8 text-body-strong text-text">surface</div>
         </div>
+        <div>
+          <Button>Кнопка: рука з пальчиком</Button>
+        </div>
       </div>
     ),
   ],
@@ -32,6 +36,7 @@ _Курсор-крапка 10 px замість стрілки. Біла, на �
 - Ставиться один раз у \`layout.tsx\`, параметрів немає. Шар \`fixed z-50\`, не ловить кліків, \`aria-hidden\`.
 - Колір вибирається з двох: той, що контрастніший до тексту, заливки, ілюстрації чи фото під крапкою. Якщо обидва видно погано (текст \`accent\` на світлому фоні), крапка біла з обідком \`accent\`.
 - Лише для миші (\`hover: hover\` і \`pointer: fine\`). На дотикових екранах і без JS курсор звичайний.
+- Над посиланнями й кнопками замість крапки з'являється рука з пальчиком (системний \`pointer\`).
 - Над полями форми й вимкненими елементами (\`aria-disabled\`) повертається системний курсор.
 - Зміна кольору 150 мс, при \`motion-reduce\` одразу.
 

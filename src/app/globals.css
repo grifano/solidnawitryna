@@ -91,6 +91,7 @@
 
   /* ---------- Тіні ---------- */
   --shadow-*: initial;
+  --shadow-floating: 0 12px 32px -8px color-mix(in srgb, var(--color-scene-ink) 45%, transparent); /* шапка-пігулка під час скролу (shadow-floating) */
   --drop-shadow-*: initial;
   --drop-shadow-scene: 0 9px 7px color-mix(in srgb, var(--color-scene-ink) 35%, transparent); /* вікно в ілюстрації першого екрана (drop-shadow-scene) */
 
@@ -124,6 +125,11 @@
 
 :root {
   color-scheme: dark;
+}
+
+/* Шапка-пігулка лежить поверх сторінки: якорі й фокус зупиняються під нею, а не за нею. */
+main :where([id], a, button, input, textarea, select, [tabindex]) {
+  scroll-margin-top: 5rem;
 }
 
 /* Відстань між секціями на мобільному (менше 768 px): 64 px */
@@ -175,12 +181,21 @@
 
 /*
  * Курсор-крапка (src/components/CursorDot.tsx). Клас ставить компонент, коли рухається миша,
- * тож без JS і на дотикових екранах курсор звичайний. Поля й вимкнені елементи лишають системний.
+ * тож без JS і на дотикових екранах курсор звичайний. Над посиланнями й кнопками — рука з пальчиком,
+ * над полями й вимкненими елементами теж системний курсор. Той самий перелік у CursorDot (NATIVE).
  */
 @media not (forced-colors: active) {
   .has-cursor-dot,
-  .has-cursor-dot *:not(input, textarea, select, [aria-disabled="true"], [aria-disabled="true"] *) {
+  .has-cursor-dot
+    *:not(
+      :is(a, button, summary, label, [role="button"], input, textarea, select, [aria-disabled="true"]),
+      :is(a, button, summary, label, [role="button"], [aria-disabled="true"]) *
+    ) {
     cursor: none !important;
+  }
+
+  .has-cursor-dot :is(a, button, summary, label, [role="button"]):not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 

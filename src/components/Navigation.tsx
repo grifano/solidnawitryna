@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ReactNode,
   type RefObject,
 } from "react";
 import { Button } from "./Button";
@@ -53,13 +54,20 @@ export interface NavigationProps {
    * `"max-lg:px-4 md:max-lg:px-16"`.
    */
   panelClassName?: string;
+  /**
+   * Низ відкритого меню на вузькому екрані: кнопка до форми, пошта, підпис. На широкому екрані
+   * не показується. Клік по посиланню тут закриває меню.
+   */
+  panelFooter?: ReactNode;
 }
 
 const itemBase =
-  "block rounded-control border-2 px-4 py-3 text-heading font-sans lg:py-2 lg:text-body-strong " +
+  "block rounded-control border-2 px-4 py-3 text-heading font-sans md:max-lg:text-display lg:px-3 lg:py-2 lg:text-body-strong lg:whitespace-nowrap xl:px-4 " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition duration-150 ease-out motion-reduce:transition-none " +
-  "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:text-text";
+  "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:text-text " +
+  // Шапка-пігулка сама має заливку surface, тож на ній hover — canvas.
+  "lg:group-data-scrolled/header:not-aria-disabled:hover:bg-canvas";
 
 const itemDefault = "border-transparent text-text-muted";
 const itemActive = "border-accent text-text";
@@ -67,29 +75,26 @@ const itemDisabled =
   "cursor-not-allowed border-line border-dashed text-text-muted";
 
 /*
- * Один список для обох екранів. На широкому (від 1024 px) це звичайний ряд (обгортка лише
- * `contents`). На вузькому відкрите меню лягає поверх сторінки від нижнього краю шапки до низу екрана.
- * Обгортка (fixed, overflow-hidden) обрізає панель по цій межі: панель виїжджає з-під шапки й ніколи
- * не заїжджає на лого та підпис «by …». Верхній край обгортки рахуємо при відкритті за нижнім
- * краєм шапки, тому відступ зверху в панелі — звичайний pt-8.
+ * Один список для обох екранів. На широкому (від 1024 px) це звичайний ряд (обгортки лише
+ * `contents`). На вузькому відкрите меню лежить поверх усієї сторінки й розкривається колом
+ * від кнопки (clip-path). Лого й кнопка стоять над панеллю, тому вміст панелі починається під
+ * шапкою: її нижній край рахуємо при відкритті.
  */
-const wrapperBase =
-  "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:overflow-hidden lg:contents";
-const listBase =
-  "flex gap-2 " +
-  "max-lg:h-full max-lg:flex-col max-lg:overflow-y-auto " +
-  "max-lg:bg-canvas max-lg:pt-8 max-lg:pb-8";
+const panelBase =
+  "max-lg:fixed max-lg:inset-0 max-lg:flex max-lg:flex-col max-lg:bg-canvas lg:contents";
+const scrollerBase =
+  "max-lg:flex max-lg:min-h-0 max-lg:flex-1 max-lg:flex-col max-lg:gap-8 " +
+  "max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:pt-6 max-lg:pb-8 lg:contents";
 // Поля панелі, якщо сторінка не передала свої (panelClassName).
 const panelDefault = "max-lg:px-4";
 
 /*
- * Таймлайн анімації меню той самий, що в заставки першого екрана (HeroStage):
- * панель опускається/піднімається за 600 мс з кривою заставки, а пункти виринають
+ * Коло розкривається за 700 мс із кривою заставки (HeroStage), пункти виринають
  * (прозорість і зсув 18 px) за 450 мс із кроком 70 мс.
  */
 const LIFT = "cubic-bezier(.7,0,.2,1)";
 const EASE = "cubic-bezier(.22,.8,.3,1)";
-const PANEL_MS = 600;
+const PANEL_MS = 700;
 const ITEM_MS = 450;
 const ITEM_STEP_MS = 70;
 const ITEMS_DELAY_MS = 300;
@@ -97,6 +102,21 @@ const ITEMS_DELAY_MS = 300;
 const isNarrow = () => window.matchMedia("(width < 64rem)").matches;
 const isReduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Коло з центром у кнопці: закрите (радіус 0) і відкрите (до найдальшого кута екрана). */
+function circles(button: Element) {
+  const box = button.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+  return {
+    closed: { clipPath: `circle(0px at ${x}px ${y}px)` },
+    opened: { clipPath: `circle(${Math.ceil(radius)}px at ${x}px ${y}px)` },
+  };
+}
 
 function play(
   store: RefObject<Animation[]>,
@@ -116,7 +136,7 @@ function cancelAll(store: RefObject<Animation[]>) {
 
 /**
  * Навігація сайту: пункти меню. На вузькому екрані згортається в кнопку
- * «Menu», відкрите меню опускається на весь екран і закривається клавішею Escape.
+ * «Menu», відкрите меню розкривається колом на весь екран і закривається клавішею Escape.
  */
 export function Navigation({
   items,
@@ -126,47 +146,50 @@ export function Navigation({
   closeLabel = "Zamknij",
   className,
   panelClassName = panelDefault,
+  panelFooter,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   // Список видно на вузькому екрані, поки меню відкрите або триває анімація закриття.
   const [shown, setShown] = useState(false);
-  // Де на вузькому екрані лежить нижній край шапки (px у вікні): звідти починається панель,
+  // Де на вузькому екрані лежить нижній край шапки (px у вікні): звідти починається вміст панелі,
   // а по цій лінії малюється підкреслення.
   const [edge, setEdge] = useState({ top: 0, left: 0, width: 0 });
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const animations = useRef<Animation[]>([]);
 
   const close = useCallback(() => {
     setOpen(false);
-    const list = listRef.current;
-    if (!list || !isNarrow() || isReduced()) {
+    const panel = panelRef.current;
+    const button = navRef.current?.querySelector("button");
+    if (!panel || !button || !isNarrow() || isReduced()) {
       setShown(false);
       return;
     }
     cancelAll(animations);
-    list.querySelectorAll("li").forEach((item) =>
+    panel.querySelectorAll("[data-menu-item]").forEach((item) =>
       play(animations, item, [{ opacity: 1 }, { opacity: 0 }], {
         duration: 200,
         easing: "ease-out",
         fill: "forwards",
       }),
     );
-    play(
-      animations,
-      list,
-      [{ transform: "none" }, { transform: "translateY(-100%)" }],
-      { duration: PANEL_MS, delay: 100, easing: LIFT, fill: "forwards" },
-    ).onfinish = () => setShown(false);
+    // Коло стягується назад у кнопку.
+    const { closed, opened } = circles(button);
+    play(animations, panel, [opened, closed], {
+      duration: PANEL_MS,
+      easing: LIFT,
+      fill: "forwards",
+    }).onfinish = () => setShown(false);
     // Підкреслення стягується справа наліво.
     if (lineRef.current)
       play(
         animations,
         lineRef.current,
         [{ transform: "none" }, { transform: "scaleX(0)" }],
-        { duration: PANEL_MS, delay: 100, easing: LIFT, fill: "forwards" },
+        { duration: 300, easing: LIFT, fill: "forwards" },
       );
   }, []);
 
@@ -174,7 +197,9 @@ export function Navigation({
     if (open) {
       close();
     } else {
-      const box = navRef.current?.closest("header")?.getBoundingClientRect();
+      const nav = navRef.current;
+      const row = nav?.closest("[data-header-row]") ?? nav?.closest("header");
+      const box = row?.getBoundingClientRect();
       if (box)
         setEdge({ top: Math.max(0, box.bottom), left: box.left, width: box.width });
       setOpen(true);
@@ -182,26 +207,27 @@ export function Navigation({
     }
   }
 
-  // Анімація відкриття. Layout-ефект, щоб перший кадр уже був із панеллю сховану під шапкою.
+  // Анімація відкриття. Layout-ефект, щоб перший кадр уже був із закритим колом.
   useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!open || !list || !isNarrow() || isReduced()) return;
+    const panel = panelRef.current;
+    const button = navRef.current?.querySelector("button");
+    if (!open || !panel || !button || !isNarrow() || isReduced()) return;
     cancelAll(animations);
-    play(
-      animations,
-      list,
-      [{ transform: "translateY(-100%)" }, { transform: "none" }],
-      { duration: PANEL_MS, easing: LIFT, fill: "backwards" },
-    );
-    // Підкреслення малюється зліва направо, поки панель виїжджає.
+    const { closed, opened } = circles(button);
+    play(animations, panel, [closed, opened], {
+      duration: PANEL_MS,
+      easing: LIFT,
+      fill: "backwards",
+    });
+    // Підкреслення малюється зліва направо, коли коло вже дійшло до лого.
     if (lineRef.current)
       play(
         animations,
         lineRef.current,
         [{ transform: "scaleX(0)" }, { transform: "none" }],
-        { duration: PANEL_MS, easing: LIFT, fill: "backwards" },
+        { duration: 600, delay: 200, easing: LIFT, fill: "backwards" },
       );
-    list.querySelectorAll("li").forEach((item, index) =>
+    panel.querySelectorAll("[data-menu-item]").forEach((item, index) =>
       play(
         animations,
         item,
@@ -232,6 +258,19 @@ export function Navigation({
     const previousOverflow = document.documentElement.style.overflow;
     if (isNarrow()) document.documentElement.style.overflow = "hidden";
 
+    // Сторінка повністю закрита меню: Tab не має заходити в те, чого не видно.
+    const covered = isNarrow()
+      ? document.querySelectorAll<HTMLElement>("main, body > footer")
+      : [];
+    covered.forEach((el) => (el.inert = true));
+
+    // Екран став широким (поворот планшета): меню-панелі там немає, розблоковуємо сторінку.
+    const wide = window.matchMedia("(width >= 64rem)");
+    function handleWide() {
+      setOpen(false);
+      setShown(false);
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       close();
@@ -245,9 +284,12 @@ export function Navigation({
 
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("pointerdown", handlePointerDown);
+    wide.addEventListener("change", handleWide);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
+      wide.removeEventListener("change", handleWide);
+      covered.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = previousOverflow;
     };
   }, [open, close]);
@@ -272,7 +314,10 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={listId}
         onClick={toggle}
-        className="relative z-10 lg:hidden"
+        className={[
+          "relative z-10 lg:hidden",
+          open ? "" : "group-data-scrolled/header:not-aria-disabled:hover:bg-canvas",
+        ].join(" ")}
       >
         <span className="grid">
           <span
@@ -290,49 +335,64 @@ export function Navigation({
         </span>
       </Button>
       <div
-        style={{ top: edge.top }}
-        className={[wrapperBase, shown ? "" : "max-lg:hidden"].join(" ")}
+        id={listId}
+        ref={panelRef}
+        style={{ paddingTop: edge.top }}
+        className={[panelBase, shown ? "" : "max-lg:hidden"].join(" ")}
       >
-        <ul id={listId} ref={listRef} className={`${listBase} ${panelClassName}`}>
-          {items.map((item, index) => {
-            const active = !item.disabled && item.href === activeHref;
-            if (item.disabled) {
-              const reasonId = `${listId}-reason-${index}`;
+        <div className={`${scrollerBase} ${panelClassName}`}>
+          <ul className="flex gap-2 max-lg:flex-col lg:gap-0 xl:gap-2">
+            {items.map((item, index) => {
+              const active = !item.disabled && item.href === activeHref;
+              if (item.disabled) {
+                const reasonId = `${listId}-reason-${index}`;
+                return (
+                  <li key={item.href} data-menu-item>
+                    <span
+                      role="link"
+                      tabIndex={0}
+                      aria-disabled="true"
+                      aria-describedby={item.disabledReason ? reasonId : undefined}
+                      className={[itemBase, itemDisabled].join(" ")}
+                    >
+                      {item.label}
+                      {item.disabledReason && (
+                        <span id={reasonId} className="sr-only">
+                          {item.disabledReason}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              }
               return (
-                <li key={item.href}>
-                  <span
-                    role="link"
-                    tabIndex={0}
-                    aria-disabled="true"
-                    aria-describedby={item.disabledReason ? reasonId : undefined}
-                    className={[itemBase, itemDisabled].join(" ")}
+                <li key={item.href} data-menu-item>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={close}
+                    className={[itemBase, active ? itemActive : itemDefault].join(
+                      " ",
+                    )}
                   >
                     {item.label}
-                    {item.disabledReason && (
-                      <span id={reasonId} className="sr-only">
-                        {item.disabledReason}
-                      </span>
-                    )}
-                  </span>
+                  </Link>
                 </li>
               );
-            }
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={close}
-                  className={[itemBase, active ? itemActive : itemDefault].join(
-                    " ",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+            })}
+          </ul>
+          {panelFooter && (
+            <div
+              data-menu-item
+              onClick={(event) => {
+                if ((event.target as Element).closest("a")) close();
+              }}
+              className="mt-auto lg:hidden"
+            >
+              {panelFooter}
+            </div>
+          )}
+        </div>
       </div>
       {/* Підкреслення шапки: лежить рівно на її нижній межі й малюється, поки меню відкрите. */}
       {shown && (

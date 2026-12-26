@@ -15,10 +15,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={dmSans.variable} suppressHydrationWarning>
       {/* overflow-x-clip: портрет відкочується вправо з поворотом, його блок не має давати горизонтальний скрол. */}
       <body className="overflow-x-clip bg-canvas font-sans text-body text-text">
-        {/* Без JS інтро не грає: ховаємо заставку й портрет, показуємо готову сцену. */}
+        {/* Без JS інтро не грає: ховаємо заставку й портрет, показуємо готову сцену. Шапка тоді не їде за екраном. */}
         <noscript>
           <style>
-            {`[data-sc="splash"],[data-sc="photo"],[data-sc="rings"],[data-sc="ctrls"]{display:none}[data-sc="scene"],[data-intro="by"]{opacity:1}`}
+            {`[data-sc="splash"],[data-sc="photo"],[data-sc="rings"],[data-sc="ctrls"]{display:none}[data-sc="scene"],[data-intro="by"]{opacity:1}[data-site-header]{position:static}[data-site-header-space]{display:none}`}
           </style>
         </noscript>
         {/* Заставку показуємо раз за сесію: на повторних відкриттях ховаємо її до гідратації. */}

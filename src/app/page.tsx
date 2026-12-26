@@ -4,6 +4,7 @@ import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { RotatingWord } from "@/components/RotatingWord";
+import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import portrait from "@/assets/serhii.jpg";
 import { HeroStage } from "./HeroStage";
@@ -86,14 +87,14 @@ export default function Home() {
         Przejdź do treści
       </a>
 
-      <div className="px-4 md:px-16">
-        <header className="relative z-40 mx-auto flex max-w-page items-center justify-between gap-4 border-b border-line py-4">
-          <div className="flex min-w-0 items-center gap-4">
+      <SiteHeader
+        start={
+          <>
             {/* Лого лежить зверху й має фон: підпис виїжджає з-під нього (див. HeroStage). */}
             <Logo
               href="#top"
               label="solidnawitryna.pl, strona główna"
-              className="relative z-10 bg-canvas pr-2"
+              className="relative z-10 bg-canvas pr-2 group-data-scrolled/header:bg-transparent"
             />
             <div
               data-intro="by"
@@ -105,23 +106,46 @@ export default function Home() {
                 sizes="2rem"
                 className="aspect-portrait size-8 rounded-control object-cover"
               />
-              <span data-intro="by-text" className="text-caption text-text-muted">
+              <span data-intro="by-text" className="text-caption whitespace-nowrap text-text-muted">
                 by{" "}
                 <span className="text-body-strong block text-text md:inline">
                   Serhii Orlenko
                 </span>
               </span>
             </div>
-          </div>
-          {/* Поля панелі меню такі самі, як поля сторінки: пункти стоять на одній лінії з контентом. */}
-          <Navigation
-            items={menu}
-            label="Menu główne"
-            menuLabel="Menu"
-            panelClassName="max-lg:px-4 md:max-lg:px-16"
-          />
-        </header>
-      </div>
+          </>
+        }
+      >
+        {/* Поля панелі меню такі самі, як поля сторінки: пункти стоять на одній лінії з контентом. */}
+        <Navigation
+          items={menu}
+          label="Menu główne"
+          menuLabel="Menu"
+          panelClassName="max-lg:px-4 md:max-lg:px-16"
+          panelFooter={
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col md:flex-row">
+                <Button size="lg" href={FORM_HREF}>
+                  Napisz, czego potrzebujesz
+                </Button>
+              </div>
+              {/* Пошту (mailto:) додати, коли буде справжня адреса: tempmail@mail.com чужа. */}
+              {/* Від 768 px фото й підпис стоять у шапці. */}
+              <p className="flex items-center gap-3 text-caption text-text-muted md:hidden">
+                <Image
+                  src={portrait}
+                  alt=""
+                  sizes="2rem"
+                  className="aspect-portrait size-8 rounded-control object-cover"
+                />
+                <span>
+                  by <span className="text-body-strong text-text">Serhii Orlenko</span>
+                </span>
+              </p>
+            </div>
+          }
+        />
+      </SiteHeader>
 
       {/* overflow-x-clip: портрет у HeroStage відкочується за правий край. На телефоні clip на body
           цього не стримує (сторінка ширшала до 426 px), тому обрізаємо ще й тут. */}
