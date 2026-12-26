@@ -21,7 +21,7 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 | 5a | Велика фраза | `statement` | — | є |
 | 6 | Cennik | `pricing` | Cennik | є |
 | 7 | O mnie | `about` | O mnie | є |
-| 8 | FAQ | `faq` | — | немає |
+| 8 | FAQ | `faq` | — | є |
 | 9 | Formularz | `form` | Kontakt | немає |
 | 10 | Stopka | `footer` | — | є |
 
@@ -234,8 +234,8 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1024:** заголовок і лід ліворуч, питання праворуч.
 - **1440:** те саме, що на 1024.
 
-**Компоненти:** готових немає.
-**Бракує:** акордеона (`<details name>`, працює без JS), компонента текстового посилання.
+**Компоненти:** `Accordion`, `TextLink`.
+**Бракує:** нічого.
 
 ## 9. Formularz · id: `form` (пункт меню «Kontakt»)
 

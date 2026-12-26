@@ -380,3 +380,25 @@ main :has(> [data-pinned]) {
     transform: scaleX(0.5);
   }
 }
+
+/*
+ * Питання, що розгортаються (src/components/Accordion.tsx): висота відповіді змінюється плавно.
+ * Де браузер цього ще не вміє (interpolate-size), відповідь відкривається одразу.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 300ms ease-in-out,
+      content-visibility 300ms allow-discrete;
+  }
+
+  .accordion-item[open]::details-content {
+    height: auto;
+  }
+}

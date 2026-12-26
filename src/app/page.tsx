@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Accordion } from "@/components/Accordion";
 import { BackdropSection } from "@/components/BackdropSection";
 import { Button } from "@/components/Button";
 import { CaptionedPhoto } from "@/components/CaptionedPhoto";
@@ -211,6 +212,54 @@ const plans = [
       },
     ],
     priceNote: "Ceny netto. Brutto: 369\u00a0zł na start i 184,50\u00a0zł miesięcznie.",
+  },
+];
+
+/*
+ * Тексти дослівно з docs/teksty-glowna.md, розділ 8; факти лише з docs/monetyzacja.md.
+ * Ціна зміни понад ліміт стоїть на сайті тільки тут.
+ * \u00a0 і \u2060 — щоб сума, «w Google» і «12-miesięcznej» не розривалися між рядками.
+ */
+const faq = [
+  {
+    question: "Ile trwa przygotowanie strony?",
+    answer:
+      "Zwykle tydzień lub dwa od otrzymania materiałów. Prosta strona może być gotowa nawet w jeden dzień.",
+  },
+  {
+    question: "Co z domeną, którą już mam?",
+    answer:
+      "Domena pozostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie działa bez zmian.",
+  },
+  {
+    question: "Kto jest właścicielem strony?",
+    answer:
+      "Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność. Do tego czasu korzystasz ze strony w ramach abonamentu. Później mogę nadal się nią opiekować.",
+  },
+  {
+    question: "Czy mogę zrezygnować przed upływem roku?",
+    answer:
+      "Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-\u2060miesięcznej umowy.",
+  },
+  {
+    question: "Czy cena może się zmienić?",
+    answer:
+      "Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.",
+  },
+  {
+    question: "Jak zgłosić zmianę na stronie?",
+    answer:
+      "Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.",
+  },
+  {
+    question: "Ile kosztują prace spoza pakietu?",
+    answer:
+      "Każda większa zmiana ponad limit pakietu kosztuje 100\u00a0zł netto (123\u00a0zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.",
+  },
+  {
+    question: "Czy strona będzie na pierwszym miejscu w\u00a0Google?",
+    answer:
+      "Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.",
   },
 ];
 
@@ -540,6 +589,27 @@ export default function Home() {
             </div>
           </div>
         </BackdropSection>
+
+        {/* Залитої кнопки тут немає: до форми веде лише посилання в ліді (docs/homepage.md, розділ 8). */}
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
+        >
+          <div className="flex flex-col items-start gap-4">
+            <h2 id="faq-title" className="text-heading">
+              Pytania o współpracę
+            </h2>
+            <p className="max-w-reading text-lead text-text-muted">
+              Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie,{" "}
+              {/* Крапка не відривається від посилання на новий рядок. */}
+              <span className="whitespace-nowrap">
+                <TextLink href={FORM_HREF}>napisz do mnie w formularzu</TextLink>.
+              </span>
+            </p>
+          </div>
+          <Accordion items={faq} />
+        </section>
       </main>
 
       {/* Окремо від main: відкрите меню робить футер недоступним (Navigation шукає body > footer). */}
