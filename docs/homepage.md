@@ -93,7 +93,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Wiersz 2 — Logo na start:** Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową. · мініатюри: C-Octopus, SimplePrint
 
-**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Pozycjonowanie to osobna usługa. · без мініатюр: проєкту з такою опікою ще немає
+**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem. · без мініатюр: проєкту з такою опікою ще немає
 
 **Przycisk:** Napisz, czego potrzebujesz
 

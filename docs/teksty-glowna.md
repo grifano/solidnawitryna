@@ -40,7 +40,7 @@ Słowa w H1 (друкуються по літері кольором `accent`, �
 
 ## 3. Usługi
 
-Три широкі рядки, як у плані (рішення 26.12.2026). Оновлення, резервні копії й моніторинг стоять у рядку «Opieka po starcie», а не окремо; SEO і безпеку там не називаємо (рішення 26.12.2026). Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема послуга. До 80 слів на весь блок.
+Три широкі рядки, як у плані (рішення 26.12.2026). Оновлення, резервні копії й моніторинг стоять у рядку «Opieka po starcie», а не окремо; SEO і безпеку там не називаємо (рішення 26.12.2026). Позицій у Google не обіцяємо: технічну основу роблю, а позиціонуванням не займаюся (рішення 26.12.2026). До 80 слів на весь блок.
 
 **H2:** Strona internetowa dla firmy wraz ze stałą opieką
 
@@ -50,7 +50,7 @@ Słowa w H1 (друкуються по літері кольором `accent`, �
 
 **Wiersz 2 — Logo na start:** Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową.
 
-**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Pozycjonowanie to osobna usługa.
+**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem.
 
 Рядки 2–3: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
 
@@ -179,7 +179,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Jak zgłosić zmianę na stronie?** Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.
 
-**Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Pozycjonowanie to osobna usługa.
+**Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Nie zajmuję się pozycjonowaniem.
 
 ---
 
