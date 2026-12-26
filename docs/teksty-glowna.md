@@ -120,23 +120,23 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Чернетка 26.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Що вважати «зміною» і чи дрібні правки безкоштовні, Сергій ще вирішує: тут поки чинні умови з `docs/monetyzacja.md`.
+**Чернетка 26.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом. Межа між «drobna funkcja» (зміна) і окремою оцінкою чекає на підтвердження.
 
 **H2:** Ile kosztuje strona internetowa dla firmy?
 
 **Lead:** Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę. Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność.
 
-**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie. Trzy zmiany w treści miesięcznie oraz statystyki odwiedzin strony.
+**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie. Teksty aktualizuję bez limitu. Do tego trzy większe zmiany w miesiącu oraz statystyki odwiedzin strony.
 
-**Karta — Pakiet Podstawowy:** 500 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 184,50 zł miesięcznie. Jedna zmiana w treści miesięcznie.
+**Karta — Pakiet Podstawowy:** 300 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie. Teksty aktualizuję bez limitu. Do tego jedna większa zmiana w miesiącu.
 
 **Pod kartami — Co obejmuje opłata startowa:** Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.
 
 **Pod kartami — Co miesiąc w obu pakietach:** Aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Błędy usuwam bez dodatkowych opłat.
 
-**Zasady:** Zmiana to jedna poprawka w istniejącej treści, na przykład aktualizacja godzin otwarcia. Każda zmiana ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.
+**Zasady:** Wystarczy, że prześlesz nowy tekst, a ja zamieszczę go na stronie. Większa zmiana to na przykład nowa sekcja, wymiana zdjęć lub drobna funkcja. Każda kolejna ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.
 
-**Co wyceniam osobno:** Sklep internetowy, rezerwacje online, nowe podstrony i dodatkowe funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.
+**Co wyceniam osobno:** Sklep internetowy, rezerwacje online, nowe podstrony i rozbudowane funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -174,7 +174,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Czy mogę zrezygnować przed upływem roku?** Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-miesięcznej umowy.
 
-**Jak zgłosić zmianę na stronie?** Napisz, co trzeba zaktualizować, na przykład godziny otwarcia, cenę lub zdjęcie. Zmiany wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych.
+**Jak zgłosić zmianę na stronie?** Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.
 
 **Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Pozycjonowanie to osobna usługa.
 
