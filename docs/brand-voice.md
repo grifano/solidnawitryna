@@ -90,7 +90,7 @@
 ### 3. Відмова, потім відступ
 **Правило.** Першою пропоную повний пакет. Якщо відмова — відступаю до того, на що реально розраховував.
 **Умови.** Перша пропозиція реальна; відступ — видима поступка (прибираю щось конкретне, а не просто знижую ціну).
-**Приклад (розмова).** *«Rozumiem. To zacznijmy od pakietu Podstawowego: na start płaci Pan mniej, a w miesiącu jest jedna większa zmiana zamiast trzech. Zawsze można przejść wyżej.»* Сайту без абонемента не пропоную: старт завжди з пакетом, а забрати сайт можна викупом або після 12 місяців (`docs/monetyzacja.md`).
+**Приклад (розмова).** *«Rozumiem. To zacznijmy od pakietu Podstawowego: na start płaci Pan mniej, a w miesiącu jest jedna większa zmiana zamiast trzech. Zawsze można przejść wyżej.»* Якщо клієнт питає про перехід: у перші 12 місяців він доплачує різницю старту, 200 zł netto, разово (`docs/monetyzacja.md`). Сайту без абонемента не пропоную: старт завжди з пакетом, а забрати сайт можна викупом або після 12 місяців (`docs/monetyzacja.md`).
 **На сайті й у договорі.** Два пакети, Rozszerzony першим як якір. Ціни на сайті відкрито, у секції Cennik (рішення 20.12.2026), цифри тільки з `docs/monetyzacja.md`.
 
 ### 4. Втрата — чесно і без докорів
