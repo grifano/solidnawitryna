@@ -79,6 +79,10 @@
   --text-caption-strong--line-height: 1.3125rem;
   --text-caption-strong--font-weight: 600;
 
+  --text-caption-small: 0.75rem; /* 12 px, назва під мініатюрою кейсу */
+  --text-caption-small--line-height: 1.125rem; /* 18 px */
+  --text-caption-small--font-weight: 400;
+
   --text-label: 0.875rem; /* eyebrow, заголовок смуги; регістр додає клас uppercase */
   --text-label--line-height: 1.3125rem;
   --text-label--letter-spacing: 0.14em;

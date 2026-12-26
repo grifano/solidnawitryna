@@ -4,12 +4,19 @@ import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { RotatingWord } from "@/components/RotatingWord";
+import { ServiceRow } from "@/components/ServiceRow";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import portrait from "@/assets/serhii.jpg";
+import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
 import { HeroStage } from "./HeroStage";
+import {
+  CareIllustration,
+  LogoIllustration,
+  SiteIllustration,
+} from "./ServiceIllustrations";
 
-/* Секцій з цими id ще немає: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
+/* Не всі секції з цими id вже є: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
 const menu = [
   { label: "Usługi", href: "#services" },
   { label: "Realizacje", href: "#cases" },
@@ -34,6 +41,38 @@ const AUDIENCES = [
 /* Одна дія на сторінці — форма (docs/plan.md). Calendly поки немає. */
 const FORM_HREF = "#form";
 const CASES_HREF = "#cases";
+
+/*
+ * Проєкти для мініатюр у Usługi. Сторінок кейсів ще немає, тому ведемо на секцію Realizacje.
+ * Обкладинок Fresno й C-Octopus теж немає: замість них порожній прямокутник.
+ */
+const fresno = { title: "Fresno Samurai Arts", href: CASES_HREF };
+const cOctopus = { title: "C-Octopus", href: CASES_HREF };
+const simplePrint = { title: "SimplePrint", href: CASES_HREF, image: simpleprintCover };
+
+/* Тексти дослівно з docs/homepage.md, розділ 3. */
+const services = [
+  {
+    title: "Strona firmy",
+    description:
+      "Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować.",
+    illustration: <SiteIllustration />,
+    works: [fresno, cOctopus, simplePrint],
+  },
+  {
+    title: "Logo na start",
+    description:
+      "Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową.",
+    illustration: <LogoIllustration />,
+    works: [cOctopus, simplePrint],
+  },
+  {
+    title: "Opieka po starcie",
+    description:
+      "Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.",
+    illustration: <CareIllustration />,
+  },
+];
 
 /*
  * Відгуки з Upwork (листопад 2026). Окремої сторінки для одного відгуку Upwork не має:
@@ -195,6 +234,36 @@ export default function Home() {
           </div>
 
           <HeroStage />
+        </section>
+
+        <section
+          id="services"
+          aria-labelledby="services-title"
+          className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
+        >
+          <div className="flex flex-col items-start gap-4">
+            <h2 id="services-title" className="text-heading">
+              Strona internetowa dla firmy wraz ze stałą opieką
+            </h2>
+            <p className="max-w-reading text-lead text-text-muted">
+              Prosta strona jest zwykle gotowa w jeden dzień, większy projekt zajmuje tydzień
+              lub dwa.
+            </p>
+          </div>
+
+          <ul className="flex flex-col gap-6">
+            {services.map((service) => (
+              <li key={service.title}>
+                <ServiceRow {...service} />
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex w-full flex-col md:w-auto md:flex-row">
+            <Button size="lg" href={FORM_HREF}>
+              Napisz, czego potrzebujesz
+            </Button>
+          </div>
         </section>
 
         <section

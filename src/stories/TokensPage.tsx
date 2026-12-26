@@ -25,6 +25,7 @@ const textSizes = [
   { name: "text-body-strong", className: "text-body-strong", note: "кнопка, пункт меню, посилання" },
   { name: "text-caption", className: "text-caption", note: "підпис, chip" },
   { name: "text-caption-strong", className: "text-caption-strong", note: "мала кнопка, перемикач мови" },
+  { name: "text-caption-small", className: "text-caption-small", note: "назва під мініатюрою кейсу" },
   { name: "text-label + uppercase", className: "text-label uppercase", note: "eyebrow, заголовок смуги" },
 ];
 

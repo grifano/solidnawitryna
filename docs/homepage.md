@@ -15,7 +15,7 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 | --- | --- | --- | --- | --- |
 | 1 | Навігація | `header` | — | є |
 | 2 | Hero | `top` | лого | є |
-| 3 | Usługi | `services` | Usługi | немає |
+| 3 | Usługi | `services` | Usługi | є |
 | 4 | Realizacje | `cases` | Realizacje | немає |
 | 5 | Opinie | `reviews` | — | є |
 | 5a | Велика фраза | `statement` | — | немає |
@@ -102,8 +102,8 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1024:** кожен рядок в одну лінію: ілюстрація, назва з описом, мініатюри праворуч. Кнопка за шириною тексту.
 - **1440:** те саме, що на 1024.
 
-**Компоненти:** `Button` (`primary`, `lg`).
-**Бракує:** рядка послуги, мініатюри-посилання на кейс, трьох ілюстрацій, обкладинок Fresno і C-Octopus.
+**Компоненти:** `ServiceRow` ×3, `CaseThumbnail`, `Button` (`primary`, `lg`). Ілюстрації — `src/app/ServiceIllustrations.tsx` (частина сторінки).
+**Бракує:** обкладинок Fresno і C-Octopus (поки порожні прямокутники), сторінок кейсів (мініатюри ведуть на `#cases`).
 
 ## 4. Realizacje · id: `cases`
 
