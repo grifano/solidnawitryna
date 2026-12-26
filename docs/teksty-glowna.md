@@ -1,10 +1,10 @@
-# Teksty strony głównej — wersja 5.3
+# Teksty strony głównej — wersja 6 (чернетка)
 
-Dec 26, 2026 (v5.3: велика фраза перед Cennik, нова Stopka; v5.2: Usługi рядками, чернетка FAQ; v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
+Dec 26, 2026 (v6: тексти переписано доросліше й професійніше, зміст той самий, чекає на затвердження; v5.3: велика фраза перед Cennik, нова Stopka; v5.2: Usługi рядками, чернетка FAQ; v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
 
 Тут лише затверджені тексти. Решту секцій пишемо далі по одній і додаємо сюди, коли затвердимо.
 
-Звертаємось до власника на «ty» з малої літери, просто й тепло. Про свою роботу — «я». Одна дія на сторінці: кнопка «Napisz, czego potrzebujesz» веде до форми. Ціни тільки в секції Cennik, цифри з `docs/monetyzacja.md`; назви пакетів як у договорі: Pakiet Rozszerzony, Pakiet Podstawowy.
+Звертаємось до власника на «ty» з малої літери, просто, але по-діловому. Про свою роботу — «я». Одна дія на сторінці: кнопка «Napisz, czego potrzebujesz» веде до форми. Ціни тільки в секції Cennik, цифри з `docs/monetyzacja.md`; назви пакетів як у договорі: Pakiet Rozszerzony, Pakiet Podstawowy.
 
 | № | Секція | Стан |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Eyebrow над H1 немає: «małe firmy usługowe» знецінює біз�
 
 Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuatorów, lektorów, szkół jazdy
 
-**Lead:** Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w ciągu doby.
+**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
 
 Цінова модель закрита 20.12.2026, а опіку з цінами пояснює секція Cennik. Тож лід лишаємо коротким, без слова «abonament».
 
@@ -42,15 +42,15 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 Три широкі рядки, як у плані (рішення 26.12.2026). Технічне (SEO, оновлення, бекапи, безпека) стоїть у рядку «Opieka po starcie», а не окремо. Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема послуга. До 80 слів на весь блок.
 
-**H2:** Projektuję i wdrażam stronę twojej firmy, a potem się nią opiekuję
+**H2:** Strona internetowa dla firmy wraz ze stałą opieką
 
-**Lead:** Prostą stronę zwykle oddaję w jeden dzień, większy projekt w tydzień lub dwa.
+**Lead:** Prosta strona jest zwykle gotowa w jeden dzień, większy projekt zajmuje tydzień lub dwa.
 
-**Wiersz 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować.
+**Wiersz 1 — Strona firmy:** Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować.
 
-**Wiersz 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
+**Wiersz 2 — Logo na start:** Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową.
 
-**Wiersz 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa.
+**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Pozycjonowanie to osobna usługa.
 
 Рядки 2–3 — чернетка 20.12: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
 
@@ -64,13 +64,13 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **H2:** Projekty dla firm z USA i Izraela
 
-**Lead:** Doświadczenie z tych projektów przenoszę teraz na pracę z lokalnymi firmami w Polsce.
+**Lead:** Doświadczenie zdobyte przy tych projektach wykorzystuję teraz we współpracy z firmami w Polsce.
 
-**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Klient miał logo i teksty, a ja zaprojektowałem i wdrożyłem całą stronę na Webflow w 2–3 tygodnie.
+**Karta 1 — Fresno Samurai Arts:** Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.
 
-**Karta 2 — C-Octopus:** Izraelska firma, która dostarcza monitoring wideo dla zakładów produkcyjnych. Przygotowałem kilka propozycji nowej marki, a na tej, którą wybrał klient, zbudowałem stronę.
+**Karta 2 — C-Octopus:** Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.
 
-**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Przygotowałem identyfikację wizualną z logo i zaprojektowałem stronę z katalogiem produktów.
+**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.
 
 ---
 
@@ -80,27 +80,27 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Eyebrow:** Opinie klientów
 
-**H2:** Co mówią ci, którzy już ze mną pracowali
+**H2:** Jak klienci oceniają współpracę ze mną
 
-**Lead:** Opinie z platformy Upwork, przetłumaczone na polski. Oryginał każdej opinii można rozwinąć pod tłumaczeniem.
+**Lead:** Opinie pochodzą z platformy Upwork i zostały przetłumaczone na język polski. Oryginał możesz rozwinąć pod każdym tłumaczeniem.
 
 **Chips:** 100% Job Success na Upwork · 39 zrealizowanych projektów
 
 **Opinia 1 — Randy G., Sensei, Fresno Samurai Arts (USA)** · link do strony: fresnosamuraiarts.com
 
-Serhii jest życzliwy, profesjonalny i bardzo łatwo się z nim współpracuje! Przyszedł z pomocą, gdy mój webdeveloper miał problemy zdrowotne, i płynnie przejął jego pracę. Dalej będziemy razem dbać o stronę i ją ulepszać, i cieszę się na kolejne wspólne projekty.
+Serhii jest życzliwy, profesjonalny i bardzo łatwo się z nim współpracuje! Przyszedł z pomocą, gdy mój webdeveloper zmagał się z problemami zdrowotnymi, i płynnie przejął jego pracę. Nadal będziemy wspólnie dbać o stronę i ją rozwijać. Cieszę się na kolejne projekty z Serhiim.
 
 > Oryginał: Serhii is friendly, professional, and so easy to work with! He came to the rescue after my web developer had health issues and picked up the slack seamlessly. We'll continue to work together on website maintenance and improvements and I'm looking forward to working with Serhii on future projects.
 
 **Opinia 2 — Ryan K., Przedsiębiorca, zleca projekty na Upwork od ponad 10 lat** · bez linku do strony (kilka własnych stron)
 
-Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest jednym z najlepszych na świecie! To ekspert od Webflow, a komunikacja z nim jest na najwyższym poziomie. Doceniam jego uczciwość i gotowość, by »dać z siebie więcej«, żeby projekt się udał. Serhii ma moją najwyższą rekomendację. Zatrudnij go, a nie będziesz rozczarowany!
+Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest jednym z najlepszych na świecie! To ekspert Webflow, a komunikacja z nim stoi na najwyższym poziomie. Doceniam jego uczciwość i gotowość, by »dać z siebie więcej« dla powodzenia projektu. Polecam go z pełnym przekonaniem. Zatrudnij go, a się nie rozczarujesz!
 
 > Oryginał: In over 10 years of hiring freelancers on Upwork, I think Serhii is one of the very best in the world! He is an expert Webflow developer with top notch communication. I appreciated his honesty and willingness to "go the extra mile" to make sure the project was a success. Sehii gets my highest recommendation. Hire him and you won't be disappointed!
 
 **Opinia 3 — Alexey K., C-Octopus, monitoring wideo dla produkcji (Izrael)** · link do strony: c-octopus.co.il
 
-(…) Zatrudniliśmy Serhiiego do nowej strony i odświeżenia marki. Przyniósł bardzo ciekawe pomysły, wybraliśmy jeden i na nim zbudowaliśmy stronę. Uczciwość, profesjonalizm i łatwa komunikacja. Na pewno będziemy dalej współpracować.
+(…) Zleciliśmy Serhiiemu nową stronę i odświeżenie marki. Przedstawił nam bardzo ciekawe pomysły, wybraliśmy jeden z nich i na tej podstawie powstała strona. Uczciwość, profesjonalizm i łatwa komunikacja. Na pewno będziemy dalej współpracować.
 
 > Oryginał: (…) We hired Serhii yo develop new website + rebranding. He brought us very interesting ideas, so we choose one and continue in developing the website. Integrity, professional and easy communication. Definitely will work with him in future.
 
@@ -120,23 +120,23 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Чернетка 20.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026).
+**Чернетка 26.12, на затвердження.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Що вважати «зміною» і чи дрібні правки безкоштовні, Сергій ще вирішує: тут поки чинні умови з `docs/monetyzacja.md`.
 
-**H2:** Ile to kosztuje
+**H2:** Ile kosztuje strona internetowa dla firmy?
 
-**Lead:** Płacisz raz za start, a potem co miesiąc za opiekę. Po 12 opłaconych miesiącach strona i domena są twoje.
+**Lead:** Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę. Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność.
 
-**Karta — Start:** 500 zł netto (615 zł brutto), jednorazowo. Projektuję i wdrażam stronę, a jeśli nie masz logo, przygotuję proste. Domena na pierwszy rok jest w cenie.
+**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie. Trzy zmiany w treści miesięcznie oraz statystyki odwiedzin strony.
 
-**Karta — Pakiet Rozszerzony:** 300 zł netto miesięcznie (369 zł brutto). Trzy zmiany w treści co miesiąc. Widzisz też, ile osób odwiedza stronę.
+**Karta — Pakiet Podstawowy:** 500 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 184,50 zł miesięcznie. Jedna zmiana w treści miesięcznie.
 
-**Karta — Pakiet Podstawowy:** 150 zł netto miesięcznie (184,50 zł brutto). Jedna zmiana w treści co miesiąc.
+**Pod kartami — Co obejmuje opłata startowa:** Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.
 
-**Pod kartami (oba pakiety):** W obu pakietach dbam, żeby strona działała, i robię kopie zapasowe. Błędy poprawiam bez dopłat.
+**Pod kartami — Co miesiąc w obu pakietach:** Aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Błędy usuwam bez dodatkowych opłat.
 
-**Zasady:** Zmiana to jedna poprawka w tym, co już jest na stronie, na przykład nowe godziny otwarcia. Każda zmiana ponad pakiet kosztuje 100 zł netto (123 zł brutto). Umowa trwa 12 miesięcy i przez ten czas cena się nie zmienia. Możesz zrezygnować w każdej chwili z miesięcznym wypowiedzeniem. Wtedy strona przestaje działać, chyba że wcześniej ją wykupisz.
+**Zasady:** Zmiana to jedna poprawka w istniejącej treści, na przykład aktualizacja godzin otwarcia. Każda zmiana ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.
 
-**Co wyceniam osobno:** Sklep, rezerwacje online, nowe podstrony i funkcje wyceniam osobno. Pełnej identyfikacji wizualnej w tej ofercie nie robię, to praca dla studia brandingowego.
+**Co wyceniam osobno:** Sklep internetowy, rezerwacje online, nowe podstrony i dodatkowe funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -146,13 +146,13 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 Три справжні фото поруч із текстом (підписи до них напишемо, коли будуть фото). Основний текст до 80 слів; факти про мене й особисте — компонентом `Chip` (два ряди), щоб не розтягувати абзаци.
 
-**H2:** Jestem Serhii, projektuję strony dla firm z całej Polski
+**H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit 1:** Kiedyś sam prowadziłem kawiarnię, więc wiem, że własna firma potrafi zająć cały dzień i na stronę zwykle nie zostaje już czasu. Projektuję dla szkół, studiów, gabinetów i warsztatów, a także dla każdej innej firmy, która potrzebuje pomocy ze stroną.
+**Akapit 1:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
 
-**Akapit 2:** Nie jestem agencją, za to zawsze rozmawiasz bezpośrednio ze mną. Poprawkę w tekście albo nowe zdjęcie wprowadzam w dzień lub dwa. Korzystam z AI, więc nie ograniczają mnie szablony kreatorów stron, a strona robi to, czego potrzebuje twoja firma.
+**Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
 
-**Chips (o mnie):** Mieszkam w Koszalinie · Urodzony w Ukrainie · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Projektuję od ponad 3 lat · Product designer
+**Chips (o mnie):** Mieszkam w Koszalinie · Pochodzę z Ukrainy · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Ponad 3 lata w projektowaniu stron · Product designer
 
 **Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
 
@@ -162,21 +162,21 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Чернетка 26.12, на затвердження.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цифр із цінами не повторюємо: вони в Cennik.
 
-**H2:** Zanim napiszesz
+**H2:** Pytania o współpracę
 
-**Lead:** Tu są odpowiedzi na kilka pytań o współpracę. Jeśli nie ma twojego, [zapytaj w formularzu].
+**Lead:** Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie, [napisz do mnie w formularzu].
 
-**Kiedy strona będzie gotowa?** Zwykle w tydzień lub dwa od chwili, gdy dostanę od ciebie materiały. Prostą stronę potrafię oddać nawet w jeden dzień.
+**Ile trwa przygotowanie strony?** Zwykle tydzień lub dwa od otrzymania materiałów. Prosta strona może być gotowa nawet w jeden dzień.
 
-**Mam już domenę. Co z nią?** Zostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie dalej działa.
+**Co z domeną, którą już mam?** Domena pozostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie działa bez zmian.
 
-**Do kogo należy strona?** Po 12 opłaconych miesiącach strona i domena są twoje. Wcześniej korzystasz ze strony w ramach opieki. Po roku mogę dalej się nią zajmować, jeśli chcesz.
+**Kto jest właścicielem strony?** Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność. Do tego czasu korzystasz ze strony w ramach abonamentu. Później mogę nadal się nią opiekować.
 
-**A jeśli zrezygnuję wcześniej?** Wystarczy, że dasz mi znać miesiąc wcześniej. Strona przestanie wtedy działać, a domenę przekażę tobie. Możesz też zatrzymać stronę, jeśli dopłacisz za miesiące, które zostały do końca 12-miesięcznej umowy.
+**Czy mogę zrezygnować przed upływem roku?** Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-miesięcznej umowy.
 
-**Jak zgłosić zmianę na stronie?** Napisz mi, co poprawić, na przykład godziny otwarcia, cenę albo zdjęcie. Zwykle wprowadzam to w dzień lub dwa.
+**Jak zgłosić zmianę na stronie?** Napisz, co trzeba zaktualizować, na przykład godziny otwarcia, cenę lub zdjęcie. Zmiany wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych.
 
-**Czy strona będzie pierwsza w Google?** Tego nie obiecuję, bo o kolejności decyduje Google. Dbam o to, żeby łatwo było cię tam znaleźć, a pozycjonowanie to osobna usługa.
+**Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Pozycjonowanie to osobna usługa.
 
 ---
 
@@ -184,7 +184,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **H2:** Napisz, czego potrzebujesz
 
-**Lead:** Wystarczy kilka zdań o twojej firmie i o tym, co nowa strona ma dla niej zmienić. Szczegóły ustalimy razem.
+**Lead:** Opisz w kilku zdaniach swoją firmę i to, czego oczekujesz od nowej strony. Szczegóły ustalimy wspólnie.
 
 **Pod przyciskiem (RODO):** Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do odpowiedzi na twoją wiadomość. Więcej w [polityce prywatności].
 
@@ -202,7 +202,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 | Adres e-mail у неправильному форматі | Adres e-mail powinien zawierać znak @ i domenę, np. anna@firma.pl. |
 | Wiadomość порожня | Napisz wiadomość. |
 | Wiadomość довша за 1000 знаків | Wiadomość może mieć do 1000 znaków. Teraz ma {liczba}. |
-| Успішне надсилання | Dziękuję, wiadomość dotarła. Odezwę się na podany adres e-mail w ciągu doby. |
+| Успішне надсилання | Dziękuję za wiadomość. Odezwę się na podany adres e-mail w ciągu doby. |
 | Збій надсилання | Nie udało się wysłać wiadomości. Twój tekst został w formularzu: spróbuj jeszcze raz albo napisz bezpośrednio na tempmail@mail.com. |
 | Кнопка під час надсилання | Wysyłanie… |
 
