@@ -69,7 +69,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Рух слова (рішення 26.12.2026):** слово кольором `accent`, без дужок, друкується по літері з кареткою в темпі ease in-out (починає, коли заставка піднялася), стоїть 1 секунду, стирається, і друкується наступне. Один прохід по списку, на останньому слові зупиняється (WCAG 2.2.2). Кома стоїть одразу за словом. Місце під найдовше слово зарезервоване, тож рядки нижче не стрибають. Скрінрідер читає всі слова переліком; без JS і при `motion-reduce` стоїть перше слово.
 
-**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
+**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach.
 
 **Przycisk:** Napisz, czego potrzebujesz · **link obok:** Zobacz realizacje
 

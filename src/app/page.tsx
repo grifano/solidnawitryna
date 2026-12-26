@@ -174,7 +174,7 @@ export default function Home() {
             </h1>
             <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
               Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty
-              możesz skupić się na klientach. Odzywam się w ciągu doby.
+              możesz skupić się na klientach.
             </p>
             {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
             <div

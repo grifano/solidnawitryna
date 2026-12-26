@@ -30,7 +30,7 @@ Eyebrow над H1 немає: «małe firmy usługowe» знецінює біз�
 
 Słowa w H1 (друкуються по літері кольором `accent`, без дужок): twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
-**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
+**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach.
 
 Цінова модель закрита 20.12.2026, а опіку з цінами пояснює секція Cennik. Тож лід лишаємо коротким, без слова «abonament».
 
