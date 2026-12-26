@@ -4,10 +4,12 @@ import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { PinnedRow } from "@/components/PinnedRow";
+import { PosterText } from "@/components/PosterText";
 import { RotatingWord } from "@/components/RotatingWord";
 import { ServiceRow } from "@/components/ServiceRow";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialCard } from "@/components/TestimonialCard";
+import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
 import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
@@ -108,6 +110,20 @@ const cases = [
  */
 const UPWORK_PROFILE =
   "https://www.upwork.com/freelancers/~018d80f89cc75022e7#portal-feedbacks-section";
+
+/*
+ * Футер. Тексти дослівно з docs/homepage.md, розділ 10. У дужках [ ] заглушки: пошту, адреси профілів
+ * і дані з CEIDG має дати Сергій. Поки адреси немає, посилання вимкнене (без href).
+ */
+const EMAIL = "";
+const PROFILES = [
+  { label: "LinkedIn", href: "" },
+  { label: "Behance", href: "" },
+  { label: "Upwork", href: UPWORK_PROFILE },
+];
+const COMPANY = ["[pełna nazwa firmy z CEIDG]", "NIP [numer]", "[adres firmy z CEIDG]"];
+/* Сторінки політики ще немає: стане "/polityka-prywatnosci". */
+const PRIVACY_HREF = "";
 
 const testimonials = [
   {
@@ -364,6 +380,59 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      {/* Окремо від main: відкрите меню робить футер недоступним (Navigation шукає body > footer). */}
+      <footer id="footer" className="px-4 md:px-16">
+        <div className="mx-auto flex max-w-page flex-col gap-8 border-t border-line pt-section pb-8">
+          <div className="flex flex-col gap-4">
+            <PosterText text="Zaczynamy?" />
+            <p className="text-heading text-text-muted">Dobra strona zaczyna się od rozmowy.</p>
+          </div>
+
+          {/* Контакт у коді перший: на 375 він стоїть над профілями. Від 768 px він праворуч. */}
+          <div className="flex flex-col gap-8 md:flex-row-reverse md:justify-between">
+            <div className="flex flex-col gap-4 md:items-start">
+              <div className="flex flex-col items-start gap-2">
+                <p className="text-lead text-text-muted">Wolisz napisać bezpośrednio?</p>
+                <TextLink size="lg" href={`mailto:${EMAIL}`} disabled={!EMAIL}>
+                  {EMAIL || "[adres e-mail]"}
+                </TextLink>
+              </div>
+              <Button size="lg" href={FORM_HREF}>
+                Napisz, czego potrzebujesz
+              </Button>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-lead text-text-muted">Znajdziesz mnie też na</p>
+              <ul className="flex flex-col items-start gap-2 lg:flex-row lg:gap-8">
+                {PROFILES.map((profile) => (
+                  <li key={profile.label}>
+                    <TextLink size="lg" href={profile.href} disabled={!profile.href}>
+                      {profile.label}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* 375: одне під одним. 768–1439: два рядки. 1440: один рядок, порядок як в описі. */}
+          <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch xl:flex-row xl:justify-between xl:gap-6">
+            <div className="contents md:flex md:justify-between md:gap-6 xl:contents">
+              <p>© 2026 SolidnaWitryna</p>
+              <p className="max-md:order-1 xl:order-1">
+                <TextLink size="sm" href={PRIVACY_HREF} disabled={!PRIVACY_HREF}>
+                  Polityka prywatności
+                </TextLink>
+              </p>
+            </div>
+            <div className="contents md:flex md:justify-between md:gap-6 xl:contents">
+              <p className="md:shrink-0">Projektuję i prowadzę strony firm z całej Polski.</p>
+              <p className="md:text-right">{COMPANY.join(" · ")}</p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }

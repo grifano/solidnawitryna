@@ -26,6 +26,7 @@ const textSizes = [
   { name: "text-caption", className: "text-caption", note: "підпис, chip" },
   { name: "text-caption-strong", className: "text-caption-strong", note: "мала кнопка, перемикач мови" },
   { name: "text-caption-small", className: "text-caption-small", note: "назва під мініатюрою кейсу" },
+  { name: "text-poster", className: "text-poster whitespace-nowrap", sample: "ZACZYNAMY?", note: "великий напис у футері, росте з шириною блока (PosterText)" },
   { name: "text-label + uppercase", className: "text-label uppercase", note: "eyebrow, заголовок смуги" },
 ];
 
@@ -87,11 +88,13 @@ export function TokensPage() {
         </p>
         <ul className="flex flex-col">
           {textSizes.map((t) => (
-            <li key={t.name} className="flex flex-col gap-2 border-t border-line py-4">
+            <li key={t.name} className="@container flex flex-col gap-2 border-t border-line py-4">
               <span className="text-caption text-text-muted">
                 <code>{t.name}</code> · <em>{t.note}</em>
               </span>
-              <span className={t.className}>Strona, o którą nie trzeba się martwić</span>
+              <span className={t.className}>
+                {"sample" in t ? t.sample : "Strona, o którą nie trzeba się martwić"}
+              </span>
             </li>
           ))}
         </ul>
