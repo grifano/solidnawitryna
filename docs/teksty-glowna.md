@@ -1,6 +1,6 @@
-# Teksty strony głównej — wersja 5.2
+# Teksty strony głównej — wersja 5.3
 
-Dec 26, 2026 (v5.2: Usługi рядками, чернетка FAQ; v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
+Dec 26, 2026 (v5.3: велика фраза перед Cennik, нова Stopka; v5.2: Usługi рядками, чернетка FAQ; v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
 
 Тут лише затверджені тексти. Решту секцій пишемо далі по одній і додаємо сюди, коли затвердимо.
 
@@ -13,11 +13,12 @@ Dec 26, 2026 (v5.2: Usługi рядками, чернетка FAQ; v5.1: прав
 | 3 | Usługi | затверджено; рядки 2–3 — чернетка 20.12 |
 | 4 | Realizacje | затверджено, нижче |
 | 5 | Opinie | затверджено, нижче (у коді) |
+| 5a | Велика фраза | затверджено 26.12, нижче |
 | 6 | Cennik | чернетка 20.12, нижче |
 | 7 | O mnie | затверджено; chips — чернетка 20.12 |
 | 8 | FAQ | чернетка 26.12, нижче |
 | 9 | Formularz | затверджено, нижче |
-| 10 | Stopka | затверджено, нижче (дані JDG і пошта — заглушки) |
+| 10 | Stopka | затверджено 26.12, нижче (дані JDG і пошта — заглушки) |
 
 ---
 
@@ -104,6 +105,16 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 > Oryginał: (…) We hired Serhii yo develop new website + rebranding. He brought us very interesting ideas, so we choose one and continue in developing the website. Integrity, professional and easy communication. Definitely will work with him in future.
 
 **Przycisk:** Napisz, czego potrzebujesz
+
+---
+
+## 5a. Велика фраза
+
+Окрема секція перед цінами: лише текст, без кнопки.
+
+**Fraza (wielkimi literami):** Dobrą firmę widać od pierwszego kliknięcia
+
+**Pod nią:** Zanim klient zadzwoni, zagląda na twoją stronę.
 
 ---
 
@@ -201,16 +212,16 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 Посилання на LinkedIn, Behance й Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. Адресу пошти й рік підставити справжні. Дані JDG — дослівно як у CEIDG (ті самі, що в політиці конфіденційності й RODO під формою).
 
-**Tekst obok logo:** Projektuję i prowadzę strony firm z całej Polski.
+**Wielki napis (wielkimi literami):** Zaczynamy?
 
-**E-mail:** Wolisz napisać bezpośrednio? [adres e-mail]
-
-**Przycisk:** Napisz, czego potrzebujesz
+**Pod napisem:** Dobra strona zaczyna się od rozmowy.
 
 **Nad linkami:** Znajdziesz mnie też na
 
 **Linki:** LinkedIn · Behance · Upwork
 
-**Dane firmy (nad dolnym paskiem):** [pełna nazwa firmy z CEIDG] · NIP [numer] · [adres firmy z CEIDG]
+**E-mail:** Wolisz napisać bezpośrednio? [adres e-mail]
 
-**Dolny pasek:** © 2026 [nazwa firmy] · Polityka prywatności
+**Przycisk:** Napisz, czego potrzebujesz
+
+**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · [pełna nazwa firmy z CEIDG] · NIP [numer] · [adres firmy z CEIDG] · Polityka prywatności

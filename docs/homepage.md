@@ -119,6 +119,18 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 - **1024:** три в ряд.
 - **1440:** як на 1024.
 
+## 5a. Велика фраза · id: немає (у меню її немає)
+
+Нова секція між Opinie й Cennik (рішення 26.12.2026): перед цінами нагадує, навіщо фірмі добрий сайт. Лише текст, без кнопки й картинки, фон `canvas`.
+
+**Fraza:** Dobrą firmę widać od pierwszego kliknięcia
+
+**Pod nią:** Zanim klient zadzwoni, zagląda na twoją stronę.
+
+- Фраза капсом у три рядки: «Dobrą firmę widać / od pierwszego / kliknięcia». Найдовший рядок займає всю ширину вмісту, тому розмір росте разом з екраном: близько 38 px на 375, 146 px на 1440. Колір `text`, рядок під нею — `text-heading`, `text-muted`.
+- **375, 768, 1024, 1440:** вигляд однаковий, змінюється лише розмір. Ширше за 1440 фраза не росте.
+- Анімації немає.
+
 ## 6. Cennik · id: `pricing`
 
 Тексти й ціни — `docs/teksty-glowna.md`, розділ 6 (чернетка 20.12), цифри тільки з `docs/monetyzacja.md`. Порядок: заголовок і лід, три картки (Start, Pakiet Rozszerzony, Pakiet Podstawowy), рядок під картками, zasady, «Co wyceniam osobno», кнопка «Napisz, czego potrzebujesz».
@@ -198,24 +210,27 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 ## 10. Stopka · id: `footer`
 
-**Tekst obok logo:** Projektuję i prowadzę strony firm z całej Polski.
+**Вигляд (рішення 26.12.2026, макет у Figma):** великий напис на всю ширину, під ним контакти й профілі, унизу тонка смуга. Фон `canvas`.
 
-**E-mail:** Wolisz napisać bezpośrednio? [adres e-mail]
+**Wielki napis:** Zaczynamy?
 
-**Przycisk:** Napisz, czego potrzebujesz
+**Pod napisem:** Dobra strona zaczyna się od rozmowy.
 
 **Nad linkami:** Znajdziesz mnie też na · **Linki:** LinkedIn · Behance · Upwork
 
-**Dane firmy (nad dolnym paskiem):** [pełna nazwa firmy z CEIDG] · NIP [numer] · [adres firmy z CEIDG]
+**E-mail:** Wolisz napisać bezpośrednio? [adres e-mail]
 
-**Dolny pasek:** © 2026 [nazwa firmy] · Polityka prywatności
+**Przycisk (pod adresem):** Napisz, czego potrzebujesz
 
-Порядок блоків за планом: текст біля лого, пошта, кнопка, посилання на профілі, дані JDG, нижня смуга. Polityka prywatności стоїть у нижній смузі поруч із ©, а не серед посилань на профілі.
+**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · [pełna nazwa firmy z CEIDG] · NIP [numer] · [adres firmy z CEIDG] · Polityka prywatności
 
-- **375:** усе одне під одним у порядку плану: лого з текстом, пошта, кнопка на всю ширину, «Znajdziesz mnie też na» і посилання LinkedIn, Behance, Upwork одне під одним, дані JDG, нижня смуга (© і Polityka prywatności одне під одним).
-- **768:** лого з текстом; пошта й кнопка в рядок; посилання в рядок; дані JDG; нижня смуга в рядок: © ліворуч, Polityka prywatności праворуч.
-- **1024:** верхній ряд: ліворуч лого з текстом, пошта й кнопка; праворуч «Znajdziesz mnie też na» і посилання. Під ним дані JDG, далі нижня смуга, як на 768.
-- **1440:** як на 1024, футер не ширший за сторінку.
+- Напис капсом займає всю ширину вмісту: близько 58 px на 375, 222 px на 1440, ширше не росте. Колір `text`. Рядок під ним — `text-heading`, `text-muted`. Пошта й назви профілів — `text-heading`, `text`.
+- Кнопка стоїть праворуч під написом, щоб після «Zaczynamy?» її можна було одразу натиснути. Сам напис не посилання.
+- **Рух:** коли людина докручує до футера, літери по черзі виринають знизу, один раз (літера до 300 мс, усе слово до 900 мс). Скрінрідер читає слово цілим. При `motion-reduce` і без JS слово просто стоїть.
+- **375:** усе одне під одним: напис, рядок під ним, пошта й кнопка на всю ширину, профілі одне під одним, нижня смуга (©, опис, дані JDG, Polityka prywatności одне під одним).
+- **768:** під написом один ряд: ліворуч профілі, праворуч пошта й кнопка за шириною тексту. Нижня смуга у два рядки: © й Polityka prywatności, під ними опис і дані JDG.
+- **1024:** як на 768, нижня смуга в один рядок, якщо вміщається.
+- **1440:** як на 1024, футер не ширший за сторінку, нижня смуга в один рядок.
 
 ---
 
@@ -272,6 +287,6 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **10. Stopka**
 
-- Компоненти: `Logo`, `Button` (`primary`), `Button variant="link"` (LinkedIn, Behance, Upwork у новій вкладці, `mailto:`, Polityka prywatności).
-- Розкладку дописано за планом (рішення 6.12.2026): таблиця не описувала лого з текстом, дані JDG і нижню смугу, а Polityka prywatności ставила серед посилань на профілі. Рядок футера в таблиці поведінки оновлено так само.
+- Компоненти: великий напис (новий, разом із секцією 5a), `Button` (`primary`), `Button variant="link"` (LinkedIn, Behance, Upwork у новій вкладці, `mailto:`, Polityka prywatności).
+- Великий напис потребує нових розмірів тексту (див. «Типографіка» в `CLAUDE.md`).
 - Немає сторінки: Polityka prywatności. Пошта, рік і дані JDG — заглушки.
