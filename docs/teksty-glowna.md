@@ -28,7 +28,7 @@ Eyebrow над H1 немає: «małe firmy usługowe» знецінює біз�
 
 **H1 (капслоком):** Strona dla [twórców], o którą nie musisz się martwić
 
-Słowa w nawiasie: twórców, lektorów, warsztatów, gabinetów, salonów
+Słowa w nawiasie: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
 
