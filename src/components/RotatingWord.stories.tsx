@@ -27,7 +27,7 @@ _Слово в реченні друкується по літері, стира
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
 | \`words\` | слова по черзі (у потрібному відмінку); перше видно без JS і при \`motion-reduce\` | немає |
-| \`interval\` | скільки готове слово стоїть перед стиранням, мс | \`2000\` |
+| \`interval\` | скільки готове слово стоїть перед стиранням, мс | \`1000\` |
 | \`suffix\` | текст одразу після слова, наприклад кома; колір бере від батька | \`""\` |
 | \`waitFor\` | CSS-селектор: поки такий елемент є на сторінці (заставка), друкування чекає | немає |
 | \`className\` | клас для слова й каретки (колір, жирність) | немає |
@@ -74,12 +74,12 @@ import { RotatingWord } from "@/components/RotatingWord";
   },
   argTypes: {
     words: { control: "object", description: "Слова по черзі" },
-    interval: { control: { type: "number", min: 1000, step: 500 }, description: "Скільки стоїть готове слово, мс" },
+    interval: { control: { type: "number", min: 500, step: 250 }, description: "Скільки стоїть готове слово, мс" },
     suffix: { control: "text", description: "Текст після слова" },
   },
   args: {
     words: ["fryzjerów", "mechaników", "dentystów", "kawiarni", "salonów kosmetycznych"],
-    interval: 2000,
+    interval: 1000,
     suffix: ".",
     className: "text-lead-strong text-accent",
   },

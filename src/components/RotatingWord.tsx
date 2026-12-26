@@ -29,7 +29,7 @@ const ERASE_MS = 45;
  */
 export function RotatingWord({
   words,
-  interval = 2000,
+  interval = 1000,
   suffix = "",
   waitFor,
   className,
