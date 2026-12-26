@@ -52,7 +52,7 @@ const testimonials = [
     name: "Randy G.",
     role: "Sensei, Fresno Samurai Arts (USA)",
     quote:
-      "Serhii jest życzliwy, profesjonalny i bardzo łatwo się z nim współpracuje! Przyszedł z pomocą, gdy mój webdeveloper miał problemy zdrowotne, i płynnie przejął jego pracę. Dalej będziemy razem dbać o stronę i ją ulepszać, i cieszę się na kolejne wspólne projekty.",
+      "Serhii jest życzliwy, profesjonalny i bardzo łatwo się z nim współpracuje! Przyszedł z pomocą, gdy mój webdeveloper zmagał się z problemami zdrowotnymi, i płynnie przejął jego pracę. Nadal będziemy wspólnie dbać o stronę i ją rozwijać. Cieszę się na kolejne projekty z Serhiim.",
     original:
       "Serhii is friendly, professional, and so easy to work with! He came to the rescue after my web developer had health issues and picked up the slack seamlessly. We'll continue to work together on website maintenance and improvements and I'm looking forward to working with Serhii on future projects.",
     siteHref: "https://www.fresnosamuraiarts.com/",
@@ -61,7 +61,7 @@ const testimonials = [
     name: "Ryan K.",
     role: "Przedsiębiorca, zleca projekty na Upwork od ponad 10 lat",
     quote:
-      "Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest jednym z najlepszych na świecie! To ekspert od Webflow, a komunikacja z nim jest na najwyższym poziomie. Doceniam jego uczciwość i gotowość, by »dać z siebie więcej«, żeby projekt się udał. Serhii ma moją najwyższą rekomendację. Zatrudnij go, a nie będziesz rozczarowany!",
+      "Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest jednym z najlepszych na świecie! To ekspert Webflow, a komunikacja z nim stoi na najwyższym poziomie. Doceniam jego uczciwość i gotowość, by »dać z siebie więcej« dla powodzenia projektu. Polecam go z pełnym przekonaniem. Zatrudnij go, a się nie rozczarujesz!",
     original:
       'In over 10 years of hiring freelancers on Upwork, I think Serhii is one of the very best in the world! He is an expert Webflow developer with top notch communication. I appreciated his honesty and willingness to "go the extra mile" to make sure the project was a success. Sehii gets my highest recommendation. Hire him and you won\'t be disappointed!',
   },
@@ -69,7 +69,7 @@ const testimonials = [
     name: "Alexey K.",
     role: "C-Octopus, monitoring wideo dla produkcji (Izrael)",
     quote:
-      "(…) Zatrudniliśmy Serhiiego do nowej strony i odświeżenia marki. Przyniósł bardzo ciekawe pomysły, wybraliśmy jeden i na nim zbudowaliśmy stronę. Uczciwość, profesjonalizm i łatwa komunikacja. Na pewno będziemy dalej współpracować.",
+      "(…) Zleciliśmy Serhiiemu nową stronę i odświeżenie marki. Przedstawił nam bardzo ciekawe pomysły, wybraliśmy jeden z nich i na tej podstawie powstała strona. Uczciwość, profesjonalizm i łatwa komunikacja. Na pewno będziemy dalej współpracować.",
     original:
       "(…) We hired Serhii yo develop new website + rebranding. He brought us very interesting ideas, so we choose one and continue in developing the website. Integrity, professional and easy communication. Definitely will work with him in future.",
     siteHref: "https://www.c-octopus.co.il/",
@@ -149,8 +149,8 @@ export default function Home() {
               o którą nie musisz się martwić
             </h1>
             <p data-intro="reveal" className="max-w-reading text-lead text-text-muted">
-              Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w
-              ciągu doby.
+              Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty
+              możesz skupić się na klientach. Odzywam się w ciągu doby.
             </p>
             {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
             <div
@@ -181,11 +181,11 @@ export default function Home() {
           <div className="flex flex-col items-start gap-4">
             <p className="text-label text-accent uppercase">Opinie klientów</p>
             <h2 id="reviews-title" className="text-heading">
-              Co mówią ci, którzy już ze mną pracowali
+              Jak klienci oceniają współpracę ze mną
             </h2>
             <p className="max-w-reading text-lead text-text-muted">
-              Opinie z platformy Upwork, przetłumaczone na polski. Oryginał każdej
-              opinii można rozwinąć pod tłumaczeniem.
+              Opinie pochodzą z platformy Upwork i zostały przetłumaczone na język polski.
+              Oryginał możesz rozwinąć pod każdym tłumaczeniem.
             </p>
             <ul className="flex flex-wrap gap-3">
               <li>
