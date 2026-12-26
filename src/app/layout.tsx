@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="splash-seen" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem('sw-splash-seen')==='1')document.documentElement.classList.add('no-splash')}catch(e){}`}
         </Script>
-        {/* Фонова сітка на весь сайт: лінії line на 40 %, слід миші світлішає до 100 % (рішення 26.12.2026). */}
+        {/* Фонова сітка на весь сайт: лінії text-muted на 10 %, слід миші світлішає до 50 % (рішення 26.12.2026). */}
         <BackgroundGrid />
         {children}
         {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}

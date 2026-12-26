@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * Фонова сітка на весь сайт (рішення 26.12.2026, референс 001 у project-files `references/`).
  *
- * Лінії кольору `text-muted` стоять на 20 % (тихий фон, не тягне уваги). Там, де пройшла миша, лінії світліють до 100 %
+ * Лінії кольору `text-muted` стоять на 10 % (тихий фон, не тягне уваги). Там, де пройшла миша, лінії світліють до 50 %
  * і за ~1,2 с гаснуть назад («слід»). Лінії товсті й округлі, як знак логотипу на заставці.
  *
  * Шар нерухомий (fixed), позаду контенту, не ловить кліків і прихований від скрінрідерів.
@@ -15,7 +15,8 @@ import { useEffect, useRef } from "react";
 
 const STEP = 120; // крок сітки, px (12 колонок на 1440, як у референсі)
 const LINE = 2; // товщина ліній, px
-const BASE = 0.2; // прозорість сітки без курсора
+const BASE = 0.1; // непрозорість сітки без курсора
+const PEAK = 0.5; // непрозорість ліній під курсором
 const RADIUS = 140; // радіус плями біля курсора, px
 const FADE_MS = 1200; // за скільки слід гасне повністю
 
@@ -86,6 +87,8 @@ export function BackgroundGrid({ className = "" }: BackgroundGridProps) {
       lctx.drawImage(grid, 0, 0);
       lctx.globalCompositeOperation = "destination-in";
       lctx.drawImage(trail, 0, 0);
+      // Слід лежить поверх тихої сітки: разом вони дають рівно PEAK.
+      ctx.globalAlpha = (PEAK - BASE) / (1 - BASE);
       ctx.drawImage(lit, 0, 0);
     };
 
