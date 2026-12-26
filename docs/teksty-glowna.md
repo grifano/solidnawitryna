@@ -120,15 +120,22 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом.
+**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Що входить у пакет, показуємо списком із SVG-галочками. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом.
 
 **H2:** Ile kosztuje strona internetowa dla firmy?
 
 **Lead:** Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę. Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność.
 
-**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie. Teksty aktualizuję bez limitu. Do tego trzy większe zmiany w miesiącu oraz statystyki odwiedzin strony.
+**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie.
 
-**Karta — Pakiet Podstawowy:** 300 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie. Teksty aktualizuję bez limitu. Do tego jedna większa zmiana w miesiącu.
+- Aktualizacja tekstów bez limitu
+- 3 większe zmiany w miesiącu
+- Statystyki odwiedzin strony
+
+**Karta — Pakiet Podstawowy:** 300 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie.
+
+- Aktualizacja tekstów bez limitu
+- 1 większa zmiana w miesiącu
 
 **Pod kartami — Co obejmuje opłata startowa:** Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.
 
