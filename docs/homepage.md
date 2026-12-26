@@ -225,7 +225,9 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Lead:** Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie, [napisz do mnie w formularzu]. (веде на `#form`)
 
-**Питання:** Ile trwa przygotowanie strony? · Co z domeną, którą już mam? · Kto jest właścicielem strony? · Czy mogę zrezygnować przed upływem roku? · Czy cena może się zmienić? · Jak zgłosić zmianę na stronie? · Ile kosztują prace spoza pakietu? · Czy strona będzie na pierwszym miejscu w Google?
+**Питання:** Ile trwa przygotowanie strony? · Jakie materiały muszę przygotować? · Ile kosztuje utrzymanie strony internetowej? · Czy cena może się zmienić? · Ile kosztują prace spoza pakietu? · Czy otrzymam fakturę VAT? · Jak zgłosić zmianę na stronie? · Czy mogę samodzielnie edytować stronę? · Co z domeną, którą już mam? · Kto jest właścicielem strony? · Czy mogę zrezygnować przed upływem roku? · Czy potrzebuję strony, skoro mam profil na Facebooku? · Czy strona będzie na pierwszym miejscu w Google?
+
+**Ілюстрація (рішення 26.12.2026):** конверт із питанням, ліворуч під лідом, лише від 1024 px (`FaqIllustration`).
 
 **Поведінка:** відкрите лише одне питання, перше відкрите одразу. Натискається весь рядок питання; плюс праворуч перетворюється на хрестик. Між питаннями лінія `line`. Залитої кнопки немає, лише посилання на форму в ліді.
 

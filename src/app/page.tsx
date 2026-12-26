@@ -23,6 +23,7 @@ import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
+import { FaqIllustration } from "./FaqIllustration";
 import { HeroStage } from "./HeroStage";
 import { EditIllustration, StatsIllustration } from "./PricingIllustrations";
 import { ReviewsIllustration } from "./ReviewsIllustration";
@@ -227,6 +228,41 @@ const faq = [
       "Zwykle tydzień lub dwa od otrzymania materiałów. Prosta strona może być gotowa nawet w jeden dzień.",
   },
   {
+    question: "Jakie materiały muszę przygotować?",
+    answer:
+      "Potrzebuję tekstów o twojej firmie, zdjęć, danych kontaktowych, godzin otwarcia i cennika usług. Jeśli masz logo, prześlij je razem z resztą. Gdy czegoś zabraknie, dam ci znać.",
+  },
+  {
+    question: "Ile kosztuje utrzymanie strony internetowej?",
+    answer:
+      "Płacisz stały miesięczny abonament, którego cenę znajdziesz w sekcji Cennik. Opieka nad stroną obejmuje hosting, aktualizacje, kopie zapasowe, monitoring i usuwanie błędów. Domenę na pierwszy rok pokrywa opłata startowa, a od drugiego roku opłacasz ją samodzielnie.",
+  },
+  {
+    question: "Czy cena może się zmienić?",
+    answer:
+      "Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.",
+  },
+  {
+    question: "Ile kosztują prace spoza pakietu?",
+    answer:
+      "Każda większa zmiana ponad limit pakietu kosztuje 100\u00a0zł netto (123\u00a0zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.",
+  },
+  {
+    question: "Czy otrzymam fakturę VAT?",
+    answer:
+      "Tak, fakturę VAT otrzymasz za opłatę startową i za każdy abonament. Wystawiam ją w KSeF, a kopię w PDF wysyłam e-mailem.",
+  },
+  {
+    question: "Jak zgłosić zmianę na stronie?",
+    answer:
+      "Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.",
+  },
+  {
+    question: "Czy mogę samodzielnie edytować stronę?",
+    answer:
+      "Strona nie ma panelu do edycji, ponieważ zmiany wprowadzam za ciebie. Wystarczy, że prześlesz nowy tekst, a podmienię go bez dodatkowych opłat. Jeśli potrzebujesz własnego panelu, wycenię go osobno.",
+  },
+  {
     question: "Co z domeną, którą już mam?",
     answer:
       "Domena pozostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie działa bez zmian.",
@@ -242,19 +278,9 @@ const faq = [
       "Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-\u2060miesięcznej umowy.",
   },
   {
-    question: "Czy cena może się zmienić?",
+    question: "Czy potrzebuję strony, skoro mam profil na Facebooku?",
     answer:
-      "Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.",
-  },
-  {
-    question: "Jak zgłosić zmianę na stronie?",
-    answer:
-      "Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.",
-  },
-  {
-    question: "Ile kosztują prace spoza pakietu?",
-    answer:
-      "Każda większa zmiana ponad limit pakietu kosztuje 100\u00a0zł netto (123\u00a0zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.",
+      "Profil w mediach społecznościowych dobrze pokazuje, co dzieje się w firmie na bieżąco. Na stronie klient od razu znajduje ofertę, ceny i kontakt, także wtedy, gdy nie ma konta na Facebooku. Jedno dobrze uzupełnia drugie.",
   },
   {
     question: "Czy strona będzie na pierwszym miejscu w\u00a0Google?",
@@ -596,17 +622,23 @@ export default function Home() {
           aria-labelledby="faq-title"
           className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
         >
-          <div className="flex flex-col items-start gap-4">
-            <h2 id="faq-title" className="text-heading">
-              Pytania o współpracę
-            </h2>
-            <p className="max-w-reading text-lead text-text-muted">
-              Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie,{" "}
-              {/* Крапка не відривається від посилання на новий рядок. */}
-              <span className="whitespace-nowrap">
-                <TextLink href={FORM_HREF}>napisz do mnie w formularzu</TextLink>.
-              </span>
-            </p>
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col items-start gap-4">
+              <h2 id="faq-title" className="text-heading">
+                Pytania o współpracę
+              </h2>
+              <p className="max-w-reading text-lead text-text-muted">
+                Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie,{" "}
+                {/* Крапка не відривається від посилання на новий рядок. */}
+                <span className="whitespace-nowrap">
+                  <TextLink href={FORM_HREF}>napisz do mnie w formularzu</TextLink>.
+                </span>
+              </p>
+            </div>
+            {/* Лише від 1024 px: на вужчих екранах відсувала б питання вниз. */}
+            <div className="hidden w-3/4 lg:block">
+              <FaqIllustration />
+            </div>
           </div>
           <Accordion items={faq} />
         </section>

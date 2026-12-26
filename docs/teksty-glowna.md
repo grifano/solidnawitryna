@@ -184,7 +184,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 8. FAQ
 
-**Затверджено 26.12.2026.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цін пакетів не повторюємо: вони в Cennik. Ціна зміни понад ліміт стоїть лише тут (рішення 26.12.2026).
+**Затверджено 26.12.2026.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цін пакетів не повторюємо: вони в Cennik. Ціна зміни понад ліміт стоїть лише тут (рішення 26.12.2026). П'ять питань додано того ж дня за запитами в Google і FAQ конкурентів: матеріали, утримання сайту, faktura VAT, самостійне редагування, Facebook.
 
 **H2:** Pytania o współpracę
 
@@ -192,17 +192,27 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Ile trwa przygotowanie strony?** Zwykle tydzień lub dwa od otrzymania materiałów. Prosta strona może być gotowa nawet w jeden dzień.
 
+**Jakie materiały muszę przygotować?** Potrzebuję tekstów o twojej firmie, zdjęć, danych kontaktowych, godzin otwarcia i cennika usług. Jeśli masz logo, prześlij je razem z resztą. Gdy czegoś zabraknie, dam ci znać.
+
+**Ile kosztuje utrzymanie strony internetowej?** Płacisz stały miesięczny abonament, którego cenę znajdziesz w sekcji Cennik. Opieka nad stroną obejmuje hosting, aktualizacje, kopie zapasowe, monitoring i usuwanie błędów. Domenę na pierwszy rok pokrywa opłata startowa, a od drugiego roku opłacasz ją samodzielnie.
+
+**Czy cena może się zmienić?** Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.
+
+**Ile kosztują prace spoza pakietu?** Każda większa zmiana ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.
+
+**Czy otrzymam fakturę VAT?** Tak, fakturę VAT otrzymasz za opłatę startową i za każdy abonament. Wystawiam ją w KSeF, a kopię w PDF wysyłam e-mailem.
+
+**Jak zgłosić zmianę na stronie?** Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.
+
+**Czy mogę samodzielnie edytować stronę?** Strona nie ma panelu do edycji, ponieważ zmiany wprowadzam za ciebie. Wystarczy, że prześlesz nowy tekst, a podmienię go bez dodatkowych opłat. Jeśli potrzebujesz własnego panelu, wycenię go osobno.
+
 **Co z domeną, którą już mam?** Domena pozostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie działa bez zmian.
 
 **Kto jest właścicielem strony?** Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność. Do tego czasu korzystasz ze strony w ramach abonamentu. Później mogę nadal się nią opiekować.
 
 **Czy mogę zrezygnować przed upływem roku?** Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-miesięcznej umowy.
 
-**Czy cena może się zmienić?** Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.
-
-**Jak zgłosić zmianę na stronie?** Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.
-
-**Ile kosztują prace spoza pakietu?** Każda większa zmiana ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.
+**Czy potrzebuję strony, skoro mam profil na Facebooku?** Profil w mediach społecznościowych dobrze pokazuje, co dzieje się w firmie na bieżąco. Na stronie klient od razu znajduje ofertę, ceny i kontakt, także wtedy, gdy nie ma konta na Facebooku. Jedno dobrze uzupełnia drugie.
 
 **Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.
 
