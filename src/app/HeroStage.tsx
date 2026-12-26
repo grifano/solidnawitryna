@@ -15,6 +15,8 @@ import portrait from "@/assets/serhii.jpg";
  * в шапці виїжджає з-під лого. Решту елементів сторінки знаходимо за атрибутами
  * data-intro="by | by-text | reveal" (див. page.tsx).
  *
+ * До 768 px портрета й сцени немає, лишається тільки заставка (рішення 26.12.2026).
+ *
  * Базові стилі сцени — ГОТОВИЙ стан; анімація (Web Animations API) веде до нього.
  * Заставка показується раз за сесію. При prefers-reduced-motion анімації немає:
  * одразу готовий стан. Без JS заставка й портрет сховані (noscript у layout.tsx).
@@ -68,6 +70,7 @@ export function HeroStage() {
       Array.from(document.querySelectorAll<HTMLElement>(sel));
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = window.matchMedia("(width >= 48rem)"); // сцена є лише від md
     const splash = one('[data-sc="splash"]');
     const photo = one('[data-sc="photo"]');
     const rings = one('[data-sc="rings"]');
@@ -125,7 +128,7 @@ export function HeroStage() {
 
     const playScene = () => {
       stopScene();
-      if (isPaused || !sceneOn) return;
+      if (isPaused || !sceneOn || !wide.matches) return;
       const q = (sel: string) => root.querySelector(sel)!;
       S(
         q("#sc-stage"),
@@ -441,15 +444,18 @@ export function HeroStage() {
       },
     };
 
+    /* Телефон повернули чи вікно змінили: сцена починає грати або зупиняється. */
+    wide.addEventListener("change", playScene);
     intro();
     return () => {
+      wide.removeEventListener("change", playScene);
       resetAll();
       apiRef.current = null;
     };
   }, []);
 
   return (
-    <div ref={rootRef} className="relative mx-auto w-full max-w-stage">
+    <div ref={rootRef} className="relative mx-auto w-full max-w-stage max-md:contents">
       {/* ---------- Заставка ---------- */}
       <div
         data-sc="splash"
@@ -501,8 +507,8 @@ export function HeroStage() {
         </div>
       </div>
 
-      {/* Кільце, портрет і сцена лежать в одному блоці: портрет центруємо по ньому, а не по кнопках нижче. */}
-      <div className="relative">
+      {/* Кільце, портрет і сцена лежать в одному блоці: портрет центруємо по ньому, а не по кнопках нижче. До 768 px їх немає. */}
+      <div className="relative max-md:hidden">
         {/* ---------- Портрет з кільцем (відкочується) ---------- */}
         <div
           data-sc="rings"
@@ -513,7 +519,7 @@ export function HeroStage() {
           src={portrait}
           alt="Portret Serhii Orlenko"
           preload
-          sizes="(min-width: 64rem) 28rem, 70vw"
+          sizes="(min-width: 64rem) 28rem, (min-width: 48rem) 70vw, 8rem"
           className="absolute inset-0 z-20 m-auto aspect-portrait w-portrait-photo rounded-control object-cover"
         />
 
@@ -1040,7 +1046,7 @@ export function HeroStage() {
       </div>
 
       {/* ---------- Керування анімацією ---------- */}
-      <div data-sc="ctrls" className="mt-4 flex">
+      <div data-sc="ctrls" className="mt-4 flex max-md:hidden">
         <IconButton
           label={paused ? "Wznów animację" : "Zatrzymaj animację"}
           onClick={() => {
