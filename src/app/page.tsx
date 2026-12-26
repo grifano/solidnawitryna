@@ -7,6 +7,8 @@ import { RotatingWord } from "@/components/RotatingWord";
 import { ServiceRow } from "@/components/ServiceRow";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialCard } from "@/components/TestimonialCard";
+import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
+import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
 import { HeroStage } from "./HeroStage";
@@ -44,10 +46,9 @@ const CASES_HREF = "#cases";
 
 /*
  * Проєкти для мініатюр у Usługi. Сторінок кейсів ще немає, тому ведемо на секцію Realizacje.
- * Обкладинок Fresno й C-Octopus теж немає: замість них порожній прямокутник.
  */
-const fresno = { title: "Fresno Samurai Arts", href: CASES_HREF };
-const cOctopus = { title: "C-Octopus", href: CASES_HREF };
+const fresno = { title: "Fresno Samurai Arts", href: CASES_HREF, image: fresnoCover };
+const cOctopus = { title: "C-Octopus", href: CASES_HREF, image: cOctopusCover };
 const simplePrint = { title: "SimplePrint", href: CASES_HREF, image: simpleprintCover };
 
 /* Тексти дослівно з docs/homepage.md, розділ 3. */

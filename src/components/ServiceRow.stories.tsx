@@ -4,6 +4,8 @@ import {
   LogoIllustration,
   SiteIllustration,
 } from "@/app/ServiceIllustrations";
+import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
+import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import cover from "@/assets/simpleprint-cover.jpeg";
 import { ServiceRow } from "./ServiceRow";
 
@@ -98,8 +100,8 @@ import { ServiceRow } from "@/components/ServiceRow";
       "Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować.",
     illustration: "Strona firmy",
     works: [
-      { title: "Fresno Samurai Arts", href: "#" },
-      { title: "C-Octopus", href: "#" },
+      { title: "Fresno Samurai Arts", image: fresnoCover, href: "#" },
+      { title: "C-Octopus", image: cOctopusCover, href: "#" },
       { title: "SimplePrint", image: cover, href: "#" },
     ],
   },

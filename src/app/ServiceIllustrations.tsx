@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /*
  * Ілюстрації секції Usługi. Частина сторінки, як HeroStage, а не компоненти системи.
- * Манера рівна, як у нинішній сцені HeroStage (Сергій вибрав макет «Section - Uslugi A», 26.12.2026).
+ * Рівні пласкі форми, як у сцені HeroStage (CLAUDE.md, «Візуальний стиль»).
  * Кольори лише scene-*, однакові в Dark і Light. Прикраса: скрінрідер їх пропускає.
  */
 function Illustration({ children }: { children: ReactNode }) {
