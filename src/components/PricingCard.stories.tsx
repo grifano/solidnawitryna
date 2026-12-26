@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { EditIllustration, StatsIllustration } from "@/app/PricingIllustrations";
 import { PricingCard } from "./PricingCard";
 
 const meta = {
@@ -17,31 +18,31 @@ const meta = {
     docs: {
       description: {
         component: `
-_Картка пакета в Cennik: назва, ціна великими рядками, під нею netto й brutto, далі список того, що входить. Сама картка не натискається, кнопки в ній немає._
+_Картка пакета в Cennik: назва, ціна за старт і місячна ціна, під кожною список того, що в неї входить, унизу netto й brutto. Сама картка не натискається, кнопки в ній немає._
 
 ## Параметри
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
 | \`title\` | назва пакета, \`h3\` (обов'язковий) | немає |
-| \`prices\` | рядки ціни: \`amount\` (сума) і \`unit\` (за що) (обов'язковий) | немає |
-| \`footnote\` | зірочка після останньої ціни, веде до примітки під картками | \`false\` |
-| \`priceNote\` | дрібний рядок із netto й brutto (обов'язковий) | немає |
-| \`features\` | що входить, список із галочками (обов'язковий) | немає |
+| \`illustration\` | SVG, \`aspect-cover\`, \`aria-hidden\`: до 1024 над назвою, далі праворуч від неї | немає |
+| \`prices\` | ціни: \`amount\` (сума), \`unit\` (за що), \`features\` (що входить, список із галочками) (обов'язковий) | немає |
+| \`priceNote\` | netto й brutto, рядок із зірочкою внизу картки (обов'язковий) | немає |
 | \`className\` | клас для зовнішнього елемента | немає |
 
 ## Поведінка
 
 - Сума не переноситься посередині. У тексті між числом і «zł» став нерозривний пробіл.
-- Картка заповнює висоту батька: в одному ряді сітки картки однаково високі.
+- Зірочки біля цін і в нижньому рядку картка ставить сама. Дві зірочки (примітка під картками) пиши в тексті пункту.
+- Картка заповнює висоту батька: в одному ряді сітки картки однаково високі, рядок netto й brutto притиснутий донизу.
 - Станів немає: картка не інтерактивна. Галочки й зірочку скрінрідер пропускає.
 
 ## Токени
 
-- Кольори: \`surface\`, \`line\`, \`text\`, \`text-muted\`, \`accent\` (галочки).
-- Текст: \`text-lead-strong\` (назва), \`text-heading\` (сума), \`text-lead\` (за що), \`text-caption\` (netto й brutto), \`text-body\` (список).
+- Кольори: \`surface\`, \`line\` (рамка й лінії над цінами), \`text\`, \`text-muted\`, \`accent\` (галочки).
+- Текст: \`text-heading\` (назва й сума), \`text-lead\` (за що), \`text-caption\` (netto й brutto), \`text-body\` (список).
 - Радіус: \`rounded-card\`.
-- Відступи: \`p-4\`, від 768 \`p-6\`, від 1024 \`p-8\`; між частинами \`gap-6\`, у списку \`gap-3\`.
+- Відступи: \`p-4\`, від 768 \`p-6\`, від 1024 \`p-8\`; між частинами \`gap-6\`, під ціною \`gap-4\`, у списку \`gap-3\`.
 
 ## Коли використовувати
 
@@ -56,13 +57,12 @@ import { PricingCard } from "@/components/PricingCard";
 
 <PricingCard
   title="Pakiet Podstawowy"
+  illustration={<EditIllustration />}
   prices={[
-    { amount: "300\\u00a0zł", unit: "na start" },
-    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie" },
+    { amount: "300\\u00a0zł", unit: "na start", features: ["Projekt i wdrożenie strony"] },
+    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie", features: ["1 większa zmiana w miesiącu**"] },
   ]}
-  footnote
   priceNote="Ceny netto. Brutto: …"
-  features={["Aktualizacja tekstów bez limitu", "1 większa zmiana w miesiącu"]}
 />
 \`\`\`
 `,
@@ -71,25 +71,46 @@ import { PricingCard } from "@/components/PricingCard";
   },
   argTypes: {
     title: { control: "text", description: "Назва пакета (заголовок h3)" },
-    prices: { control: "object", description: "Рядки ціни: сума й за що вона" },
-    footnote: { control: "boolean", description: "Зірочка після останньої ціни" },
-    priceNote: { control: "text", description: "Рядок із netto й brutto" },
-    features: { control: "object", description: "Що входить у пакет" },
+    illustration: {
+      control: "select",
+      options: ["Rozszerzony", "Podstawowy", "—"],
+      mapping: {
+        Rozszerzony: <StatsIllustration />,
+        Podstawowy: <EditIllustration />,
+        "—": undefined,
+      },
+      description: "Ілюстрація (SVG)",
+    },
+    prices: { control: "object", description: "Ціни: сума, за що вона і що в неї входить" },
+    priceNote: { control: "text", description: "Netto й brutto, рядок унизу картки" },
     className: { control: false },
   },
   args: {
     title: "Pakiet Rozszerzony",
+    illustration: "Rozszerzony",
     prices: [
-      { amount: "500\u00a0zł", unit: "na start" },
-      { amount: "+\u00a0300\u00a0zł", unit: "miesięcznie" },
+      {
+        amount: "500\u00a0zł",
+        unit: "na start",
+        features: [
+          "Projekt i wdrożenie strony",
+          "Domena na pierwszy rok",
+          "Proste logo dla firm, które go nie mają",
+        ],
+      },
+      {
+        amount: "+\u00a0300\u00a0zł",
+        unit: "miesięcznie",
+        features: [
+          "Aktualizacja tekstów bez limitu",
+          "3 większe zmiany w miesiącu**",
+          "Kopie zapasowe i monitoring strony",
+          "Usuwanie błędów bez dodatkowych opłat",
+          "Statystyki odwiedzin strony",
+        ],
+      },
     ],
-    footnote: true,
     priceNote: "Ceny netto. Brutto: 615\u00a0zł na start i 369\u00a0zł miesięcznie.",
-    features: [
-      "Aktualizacja tekstów bez limitu",
-      "3 większe zmiany w miesiącu",
-      "Statystyki odwiedzin strony",
-    ],
   },
 } satisfies Meta<typeof PricingCard>;
 

@@ -18,6 +18,7 @@ import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
 import { HeroStage } from "./HeroStage";
+import { EditIllustration, StatsIllustration } from "./PricingIllustrations";
 import { ReviewsIllustration } from "./ReviewsIllustration";
 import {
   CareIllustration,
@@ -161,50 +162,49 @@ const testimonials = [
  * Тексти дослівно з docs/teksty-glowna.md, розділ 6; цифри лише з docs/monetyzacja.md.
  * \u00a0 — нерозривний пробіл: сума не розривається між рядками.
  */
+const START_FEATURES = [
+  "Projekt i wdrożenie strony",
+  "Domena na pierwszy rok",
+  "Proste logo dla firm, które go nie mają",
+];
+
 const plans = [
   {
     title: "Pakiet Rozszerzony",
+    illustration: <StatsIllustration />,
     prices: [
-      { amount: "500\u00a0zł", unit: "na start" },
-      { amount: "+\u00a0300\u00a0zł", unit: "miesięcznie" },
+      { amount: "500\u00a0zł", unit: "na start", features: START_FEATURES },
+      {
+        amount: "+\u00a0300\u00a0zł",
+        unit: "miesięcznie",
+        features: [
+          "Aktualizacja tekstów bez limitu",
+          "3 większe zmiany w miesiącu**",
+          "Kopie zapasowe i monitoring strony",
+          "Usuwanie błędów bez dodatkowych opłat",
+          "Statystyki odwiedzin strony",
+        ],
+      },
     ],
     priceNote: "Ceny netto. Brutto: 615\u00a0zł na start i 369\u00a0zł miesięcznie.",
-    features: [
-      "Aktualizacja tekstów bez limitu",
-      "3 większe zmiany w miesiącu",
-      "Statystyki odwiedzin strony",
-    ],
   },
   {
     title: "Pakiet Podstawowy",
+    illustration: <EditIllustration />,
     prices: [
-      { amount: "300\u00a0zł", unit: "na start" },
-      { amount: "+\u00a0150\u00a0zł", unit: "miesięcznie" },
+      { amount: "300\u00a0zł", unit: "na start", features: START_FEATURES },
+      {
+        amount: "+\u00a0150\u00a0zł",
+        unit: "miesięcznie",
+        features: [
+          "Aktualizacja tekstów bez limitu",
+          "1 większa zmiana w miesiącu**",
+          "Kopie zapasowe i monitoring strony",
+          "Usuwanie błędów bez dodatkowych opłat",
+        ],
+      },
     ],
     priceNote: "Ceny netto. Brutto: 369\u00a0zł na start i 184,50\u00a0zł miesięcznie.",
-    features: ["Aktualizacja tekstów bez limitu", "1 większa zmiana w miesiącu"],
-  },
-];
-
-const planNotes = [
-  {
-    title: "Co obejmuje opłata startowa",
-    text: "Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.",
-  },
-  {
-    title: "Co miesiąc w obu pakietach",
-    text: "Aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Błędy usuwam bez dodatkowych opłat.",
-  },
-];
-
-const terms = [
-  {
-    title: "Zasady",
-    text: "Wystarczy, że prześlesz nowy tekst, a ja zamieszczę go na stronie. Większa zmiana to na przykład nowa sekcja, wymiana zdjęć lub drobna funkcja. Każda kolejna ponad limit pakietu kosztuje 100\u00a0zł netto (123\u00a0zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.",
-  },
-  {
-    title: "Co wyceniam osobno",
-    text: "Sklep internetowy, rezerwacje online, nowe podstrony i rozbudowane funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.",
   },
 ];
 
@@ -470,34 +470,18 @@ export default function Home() {
           <ul className="grid gap-6 md:grid-cols-2">
             {plans.map((plan) => (
               <li key={plan.title}>
-                <PricingCard {...plan} footnote />
+                <PricingCard {...plan} />
               </li>
             ))}
           </ul>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {planNotes.map((note) => (
-              <div key={note.title} className="flex flex-col gap-2">
-                <h3 className="text-body-strong">{note.title}</h3>
-                <p className="text-body text-text-muted">{note.text}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Примітка до зірочки біля цін. Не дрібніша за text-body: тут строк договору й вихід із нього. */}
-          <div className="flex max-w-reading gap-2 text-text-muted">
-            <span aria-hidden="true" className="text-body">
-              *
-            </span>
-            <div className="flex flex-col gap-4">
-              {terms.map((term) => (
-                <div key={term.title} className="flex flex-col gap-2">
-                  <h3 className="text-body-strong">{term.title}</h3>
-                  <p className="text-body">{term.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Дві зірочки: примітка до «większe zmiany» в картках. Решту умов пояснює FAQ. */}
+          <p className="flex max-w-reading gap-2 text-body text-text-muted">
+            <span aria-hidden="true">**</span>
+            Każda kolejna większa zmiana kosztuje 100&nbsp;zł netto (123&nbsp;zł brutto). Umowa
+            obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Sklep internetowy,
+            rezerwacje online i nowe podstrony wyceniam indywidualnie.
+          </p>
 
           <div className="flex w-full flex-col md:w-auto md:flex-row">
             <Button size="lg" href={FORM_HREF}>

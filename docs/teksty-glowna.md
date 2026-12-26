@@ -122,30 +122,48 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Що входить у пакет, показуємо списком із SVG-галочками. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом.
+**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Що входить у пакет, показуємо списком із SVG-галочками. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом. Правки Сергія 26.12 після перегляду: що входить, стоїть списком під кожною ціною; netto й brutto внизу картки; довгі «Zasady» і «Co wyceniam osobno» замінила коротка примітка, решту умов пояснює FAQ і розмова.
 
 **H2:** Ile kosztuje strona internetowa dla firmy?
 
 **Lead:** Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę. Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność.
 
-**Karta — Pakiet Rozszerzony:** 500 zł na start + 300 zł miesięcznie. Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie.
+**Karta — Pakiet Rozszerzony**
+
+500 zł na start*
+
+- Projekt i wdrożenie strony
+- Domena na pierwszy rok
+- Proste logo dla firm, które go nie mają
+
++ 300 zł miesięcznie*
 
 - Aktualizacja tekstów bez limitu
-- 3 większe zmiany w miesiącu
+- 3 większe zmiany w miesiącu**
+- Kopie zapasowe i monitoring strony
+- Usuwanie błędów bez dodatkowych opłat
 - Statystyki odwiedzin strony
 
-**Karta — Pakiet Podstawowy:** 300 zł na start + 150 zł miesięcznie. Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie.
+\* Ceny netto. Brutto: 615 zł na start i 369 zł miesięcznie.
+
+**Karta — Pakiet Podstawowy**
+
+300 zł na start*
+
+- Projekt i wdrożenie strony
+- Domena na pierwszy rok
+- Proste logo dla firm, które go nie mają
+
++ 150 zł miesięcznie*
 
 - Aktualizacja tekstów bez limitu
-- 1 większa zmiana w miesiącu
+- 1 większa zmiana w miesiącu**
+- Kopie zapasowe i monitoring strony
+- Usuwanie błędów bez dodatkowych opłat
 
-**Pod kartami — Co obejmuje opłata startowa:** Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.
+\* Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie.
 
-**Pod kartami — Co miesiąc w obu pakietach:** Aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Błędy usuwam bez dodatkowych opłat.
-
-**Zasady:** Wystarczy, że prześlesz nowy tekst, a ja zamieszczę go na stronie. Większa zmiana to na przykład nowa sekcja, wymiana zdjęć lub drobna funkcja. Każda kolejna ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.
-
-**Co wyceniam osobno:** Sklep internetowy, rezerwacje online, nowe podstrony i rozbudowane funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.
+**Pod kartami:** \*\* Każda kolejna większa zmiana kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
