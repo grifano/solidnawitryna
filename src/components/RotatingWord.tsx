@@ -9,6 +9,8 @@ export type RotatingWordProps = {
   interval?: number;
   /** Текст одразу після слова (кома, крапка). Колір бере від батька, а не з className. */
   suffix?: string;
+  /** CSS-селектор: поки на сторінці є такий елемент (наприклад заставка), друкування чекає. */
+  waitFor?: string;
   /** Клас для слова й каретки (колір, жирність). */
   className?: string;
 };
@@ -29,19 +31,29 @@ export function RotatingWord({
   words,
   interval = 2000,
   suffix = "",
+  waitFor,
   className,
 }: RotatingWordProps) {
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(words[0]?.length ?? 0);
   const [erasing, setErasing] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(!waitFor);
 
   const word = words[index] ?? "";
   /* Один прохід: на останньому слові зупиняємось (WCAG 2.2.2 — рух не має тривати без кінця). */
   const done = index >= words.length - 1 && !erasing && length >= word.length;
 
   useEffect(() => {
-    if (done || paused) return;
+    if (ready || !waitFor) return;
+    const id = window.setInterval(() => {
+      if (!document.querySelector(waitFor)) setReady(true);
+    }, 200);
+    return () => window.clearInterval(id);
+  }, [ready, waitFor]);
+
+  useEffect(() => {
+    if (!ready || done || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const typed = length >= word.length;
@@ -63,7 +75,7 @@ export function RotatingWord({
       if (!document.hidden) step();
     }, delay);
     return () => window.clearInterval(id);
-  }, [done, erasing, index, interval, length, paused, word]);
+  }, [done, erasing, index, interval, length, paused, ready, word]);
 
   return (
     <span

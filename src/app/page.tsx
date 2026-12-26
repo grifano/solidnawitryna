@@ -138,7 +138,12 @@ export default function Home() {
               <span className="block">
                 Strona dla{" "}
                 <span className="whitespace-nowrap">
-                  <RotatingWord words={AUDIENCES} suffix="," className="text-accent" />
+                  <RotatingWord
+                    words={AUDIENCES}
+                    suffix=","
+                    waitFor='[data-sc="splash"]:not([hidden])'
+                    className="text-accent"
+                  />
                 </span>
               </span>
               o którą nie musisz się martwić
