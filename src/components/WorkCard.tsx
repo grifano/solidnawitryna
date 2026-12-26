@@ -17,6 +17,11 @@ export interface WorkCardProps {
   /** Адреса, куди веде вся картка. */
   href: string;
   /**
+   * Напис зі стрілкою внизу картки («Zobacz projekt»): показує, що картку можна натиснути.
+   * Це не друге посилання, натискається вся картка. На вимкненій картці його немає.
+   */
+  linkLabel?: string;
+  /**
    * Ширина картинки на різних екранах, для вибору розміру файлу (атрибут `sizes`).
    * Підлаштуй під сітку, де стоїть картка.
    */
@@ -50,6 +55,7 @@ export function WorkCard({
   image,
   imageAlt = "",
   href,
+  linkLabel,
   sizes = "(min-width: 64rem) 33vw, 100vw",
   disabled = false,
   disabledReason,
@@ -69,7 +75,7 @@ export function WorkCard({
           className="object-cover group-aria-disabled:grayscale"
         />
       </span>
-      <span className="flex flex-col gap-2 p-6">
+      <span className="flex flex-1 flex-col gap-2 p-6">
         <h3
           className={
             "text-lead-strong text-text transition-colors duration-150 ease-out " +
@@ -83,6 +89,36 @@ export function WorkCard({
         {showReason && (
           <span id={reasonId} className="text-caption text-text-muted">
             {disabledReason}
+          </span>
+        )}
+        {linkLabel && !disabled && (
+          /* mt-auto: у ряду карток однакової висоти написи стоять на одній лінії. */
+          <span className="mt-auto inline-flex items-center gap-2 self-start pt-2 text-body-strong text-accent">
+            <span className="relative">
+              {linkLabel}
+              <span
+                aria-hidden="true"
+                className={
+                  "absolute inset-x-0 top-full h-px origin-left scale-x-0 bg-current " +
+                  "transition-transform duration-300 ease-in-out motion-reduce:transition-none " +
+                  "group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                }
+              />
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={
+                "size-4 stroke-current transition-transform duration-150 ease-out motion-reduce:transition-none " +
+                "motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              }
+            >
+              <path d="M4 12h16M13 5l7 7-7 7" />
+            </svg>
           </span>
         )}
       </span>
@@ -107,7 +143,7 @@ export function WorkCard({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} data-cursor="view" className={classes}>
       {content}
     </Link>
   );

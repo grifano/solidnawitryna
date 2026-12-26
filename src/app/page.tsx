@@ -3,10 +3,12 @@ import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
+import { PinnedRow } from "@/components/PinnedRow";
 import { RotatingWord } from "@/components/RotatingWord";
 import { ServiceRow } from "@/components/ServiceRow";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialCard } from "@/components/TestimonialCard";
+import { WorkCard } from "@/components/WorkCard";
 import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
@@ -72,6 +74,25 @@ const services = [
     description:
       "Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.",
     illustration: <CareIllustration />,
+  },
+];
+
+/* Тексти дослівно з docs/homepage.md, розділ 4. */
+const cases = [
+  {
+    ...fresno,
+    description:
+      "Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.",
+  },
+  {
+    ...cOctopus,
+    description:
+      "Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.",
+  },
+  {
+    ...simplePrint,
+    description:
+      "Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.",
   },
 ];
 
@@ -265,6 +286,36 @@ export default function Home() {
               Napisz, czego potrzebujesz
             </Button>
           </div>
+        </section>
+
+        <section
+          id="cases"
+          aria-labelledby="cases-title"
+          className="mx-auto max-w-page border-t border-line py-section has-data-pinned:py-0"
+        >
+          <PinnedRow
+            intro={
+              <div className="flex flex-col items-start gap-4">
+                <h2 id="cases-title" className="text-heading">
+                  Projekty dla firm z USA i Izraela
+                </h2>
+                <p className="max-w-reading text-lead text-text-muted">
+                  Doświadczenie zdobyte przy tych projektach wykorzystuję teraz we współpracy z
+                  firmami w Polsce.
+                </p>
+              </div>
+            }
+          >
+            {cases.map((item) => (
+              <WorkCard
+                key={item.title}
+                {...item}
+                linkLabel="Zobacz projekt"
+                sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 50vw, (min-width: 48rem) 60vw, 92vw"
+                className="w-full"
+              />
+            ))}
+          </PinnedRow>
         </section>
 
         <section

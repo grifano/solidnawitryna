@@ -10,6 +10,9 @@ import { useEffect, useRef } from "react";
  * контрастніший до всього під крапкою. Якщо обидва видно погано (текст `accent` на світлому
  * фоні), крапка біла з обідком `accent`.
  *
+ * Над карткою кейсу чи мініатюрою (`data-cursor="view"`) крапка виростає в коло «Zobacz», пульсує
+ * тричі й стоїть; нова картка — пульсація знову. При `motion-reduce` коло без росту й пульсації.
+ *
  * Лише для миші. Над посиланнями й кнопками замість крапки системна рука з пальчиком, над полями
  * форми й вимкненими елементами теж системний курсор: він показує, що можна натиснути, де писати
  * і що недоступне. Без JS і на дотикових екранах усе як звичайно.
@@ -21,7 +24,11 @@ type Tone = "white" | "accent" | "ring";
 /** Над цими елементами показуємо системний курсор (той самий перелік у globals.css). */
 const NATIVE =
   "a, button, summary, label, [role='button'], input, textarea, select, [aria-disabled='true']";
+/** Над цими посиланнями крапка стає колом «Zobacz» (той самий атрибут у globals.css). */
+const VIEW = '[data-cursor="view"]';
+const GROW_MS = 300;
 const MIN_CONTRAST = 2; // менше — додаємо обідок
+const REFRESH_MS = 200; // як часто під час руху ховаємо системну стрілку заново (globals.css)
 const RECHECK_MS = 250; // тло могло змінитись під нерухомою мишею (анімація сцени)
 
 const luminance = (rgb: Rgb) => {
@@ -52,14 +59,16 @@ function textColorAt(el: Element, x: number, y: number): string | null {
 
 export function CursorDot() {
   const ref = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dot = ref.current;
+    const view = viewRef.current;
     const probe = document.createElement("canvas");
     probe.width = 1;
     probe.height = 1;
     const ctx = probe.getContext("2d", { willReadFrequently: true });
-    if (!dot || !ctx) return;
+    if (!dot || !view || !ctx) return;
 
     const root = document.documentElement;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -68,6 +77,24 @@ export function CursorDot() {
     let y = 0;
     let raf = 0;
     let timer = 0;
+    let refreshed = 0;
+    let viewed: Element | null = null;
+    let pulse: Animation | undefined;
+
+    /** Коло «Zobacz» над карткою; null — сховати. */
+    const showView = (card: Element | null) => {
+      if (card === viewed) return;
+      viewed = card;
+      pulse?.cancel();
+      view.toggleAttribute("data-on", card !== null);
+      if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      pulse = view.animate([{ scale: 1 }, { scale: 1.1 }, { scale: 1 }], {
+        duration: 600,
+        delay: GROW_MS,
+        iterations: 3,
+        easing: "ease-in-out",
+      });
+    };
 
     /** Будь-який CSS-колір у RGB; null — прозорий. */
     const toRgb = (css: string): Rgb | null => {
@@ -126,6 +153,8 @@ export function CursorDot() {
     const update = () => {
       raf = 0;
       const stack = document.elementsFromPoint(x, y);
+      const card = stack[0]?.closest(VIEW) ?? null;
+      showView(card);
       const native = !stack.length || stack[0].closest(NATIVE) !== null;
       dot.style.opacity = native ? "0" : "1";
       if (native) return;
@@ -148,8 +177,9 @@ export function CursorDot() {
     };
 
     const hide = () => {
-      root.classList.remove("has-cursor-dot");
+      root.classList.remove("has-cursor-dot", "cursor-refresh");
       dot.style.opacity = "0";
+      showView(null);
       window.clearInterval(timer);
       timer = 0;
       cancelAnimationFrame(raf);
@@ -161,9 +191,14 @@ export function CursorDot() {
       x = e.clientX;
       y = e.clientY;
       dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      view.style.translate = `calc(${x}px - 50%) calc(${y}px - 50%)`;
       if (!timer) {
         root.classList.add("has-cursor-dot");
         timer = window.setInterval(schedule, RECHECK_MS);
+      }
+      if (e.timeStamp - refreshed > REFRESH_MS) {
+        refreshed = e.timeStamp;
+        root.classList.toggle("cursor-refresh");
       }
       schedule();
     };
@@ -183,11 +218,29 @@ export function CursorDot() {
   }, []);
 
   return (
-    <div
-      ref={ref}
-      data-tone="white"
-      aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-50 size-2.5 rounded-control bg-scene-paper opacity-0 outline-accent transition-colors duration-150 data-[tone=accent]:bg-accent data-[tone=ring]:outline-2 motion-reduce:transition-none forced-colors:hidden"
-    />
+    <>
+      <div
+        ref={ref}
+        data-tone="white"
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-50 size-2.5 rounded-control bg-scene-paper opacity-0 outline-accent transition-colors duration-150 data-[tone=accent]:bg-accent data-[tone=ring]:outline-2 motion-reduce:transition-none forced-colors:hidden"
+      />
+      {/* Позицію задає translate, пульсацію scale, ріст — scale внутрішнього кола: вони не заважають одне одному. */}
+      <div
+        ref={viewRef}
+        aria-hidden="true"
+        className="group/view pointer-events-none fixed top-0 left-0 z-50 forced-colors:hidden"
+      >
+        <span
+          className={
+            "grid size-20 scale-0 place-items-center rounded-control bg-accent text-caption-strong text-canvas opacity-0 " +
+            "transition-all duration-300 ease-out motion-reduce:transition-none " +
+            "group-data-on/view:scale-100 group-data-on/view:opacity-100"
+          }
+        >
+          Zobacz
+        </span>
+      </div>
+    </>
   );
 }

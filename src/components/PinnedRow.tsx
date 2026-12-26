@@ -1,0 +1,224 @@
+"use client";
+
+import { Children, useEffect, useRef, type ReactNode } from "react";
+
+export interface PinnedRowProps {
+  /** Заголовок і лід, стоять над рядом. */
+  intro: ReactNode;
+  /** Картки. Кожна дитина стає пунктом списку, ширину їй задає ряд. */
+  children: ReactNode;
+  /** Клас для зовнішнього елемента. */
+  className?: string;
+}
+
+const CARD_SHARE = 0.5; // найбільша ширина картки: половина ряду
+const CARD_SHARE_ALONE = 0.6; // те саме, коли заголовок поїхав угору й місця більше
+const CARD_SHARE_WITH_INTRO = 0.36; // вужча, і картки дрібні, а ряду майже нікуди їхати: заголовок їде вгору
+const CARD_MIN = 320; // вужчу картку не робимо: тоді ряд не закріплюється
+
+const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
+
+/**
+ * Ряд карток, що їде вбік (рішення 26.12.2026).
+ *
+ * До 1024 px ряд гортають пальцем: звичайна прокрутка вбік, вертикальної не чіпаємо.
+ * Від 1024 px ряд закріплюється на екрані й їде вбік разом зі скролом сторінки, піксель у піксель.
+ * Заголовок стоїть над картками, картка звужується, доки все не вміститься у висоту екрана.
+ * На низькому екрані заголовок спершу їде вгору, а закріплюються самі картки. Якщо не вміщається
+ * й найвужча картка, при `motion-reduce` і без JS лишається звичайна прокрутка вбік.
+ *
+ * Стан лежить в атрибуті `data-pinned` (`group/row`). На предках не можна ставити overflow
+ * hidden чи auto: sticky перестане працювати. Зайве праворуч обрізає сторінка (`overflow-x-clip`).
+ */
+export function PinnedRow({ intro, children, className }: PinnedRowProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const stage = stageRef.current;
+    const head = introRef.current;
+    const list = listRef.current;
+    const bar = barRef.current;
+    const fill = fillRef.current;
+    if (!root || !stage || !head || !list || !bar || !fill) return;
+
+    const wide = window.matchMedia("(width >= 64rem)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const items = Array.from(list.children) as HTMLElement[];
+    let pinned = false;
+    let distance = 0; // скільки px ряд має проїхати вбік
+    let lead = 0; // на скільки px заголовок їде вгору, перш ніж ряд закріпиться
+
+    const offset = () => clamp(-root.getBoundingClientRect().top - lead, distance);
+
+    /** Рух ряду й смужка: яку частину ряду вже видно. */
+    const update = () => {
+      let shown: number;
+      if (pinned) {
+        const x = offset();
+        list.style.transform = `translateX(${-x}px)`;
+        // Заголовок уже під шапкою: ховаємо, щоб рядок тексту не визирав над пігулкою.
+        head.style.opacity = lead && -root.getBoundingClientRect().top >= lead ? "0" : "";
+        shown = (stage.clientWidth + x) / (stage.clientWidth + distance);
+      } else {
+        shown = (list.scrollLeft + list.clientWidth) / list.scrollWidth;
+      }
+      fill.style.transform = `translateX(${(clamp(shown, 1) - 1) * 100}%)`;
+    };
+
+    const unpin = () => {
+      pinned = false;
+      distance = 0;
+      lead = 0;
+      root.removeAttribute("data-pinned");
+      root.style.height = "";
+      stage.style.height = "";
+      stage.style.top = "";
+      stage.style.justifyContent = "";
+      list.style.transform = "";
+      head.style.opacity = "";
+      items.forEach((item) => (item.style.width = ""));
+    };
+
+    /** Найширша картка від low, з якою секція вміщається у висоту room. Повертає false, якщо такої немає. */
+    const fit = (low: number, share: number, room: number) => {
+      const setWidth = (width: number) => items.forEach((item) => (item.style.width = `${width}px`));
+      const fits = (width: number) => {
+        setWidth(width);
+        return stage.offsetHeight <= room;
+      };
+      let high = Math.round(stage.clientWidth * share);
+      if (fits(high)) return true;
+      if (!fits(low)) return false;
+      while (high - low > 4) {
+        const middle = Math.round((low + high) / 2);
+        if (fits(middle)) low = middle;
+        else high = middle;
+      }
+      setWidth(low);
+      return true;
+    };
+
+    /** Закріпити ряд. Повертає false, якщо картки не вміщаються й без заголовка. */
+    const pin = () => {
+      root.setAttribute("data-pinned", "");
+      const screen = stage.offsetHeight; // h-svh
+      stage.style.height = "auto"; // міряємо висоту вмісту
+      if (!fit(Math.round(stage.clientWidth * CARD_SHARE_WITH_INTRO), CARD_SHARE, screen)) {
+        lead = head.offsetHeight;
+        if (!fit(CARD_MIN, CARD_SHARE_ALONE, screen + lead)) return false;
+        stage.style.justifyContent = "flex-start"; // картки одразу під шапкою, заголовок схований повністю
+      }
+      stage.style.height = `${screen + lead}px`;
+      stage.style.top = `${-lead}px`;
+      distance = Math.max(list.offsetWidth - stage.clientWidth, 0);
+      root.style.height = `${screen + lead + distance}px`;
+      pinned = true;
+      return true;
+    };
+
+    const layout = () => {
+      const page = document.documentElement;
+      const isAbove = root.getBoundingClientRect().bottom < window.innerHeight / 2;
+      const heightBefore = page.scrollHeight;
+      const scrollBefore = window.scrollY;
+      unpin();
+      if (wide.matches && !calm.matches && !pin()) unpin();
+      // Читач уже нижче ряду (відкрив якір, повернув планшет): лишаємо його на тому самому місці.
+      const top = scrollBefore + (isAbove ? page.scrollHeight - heightBefore : 0);
+      if (top !== window.scrollY) window.scrollTo({ top, behavior: "instant" });
+      update();
+    };
+
+    /** Tab: картка у фокусі заїжджає в екран. */
+    const onFocus = (e: FocusEvent) => {
+      const target = e.target as HTMLElement;
+      const item = items.find((el) => el.contains(target));
+      if (!item || !target.matches(":focus-visible")) return;
+      // Наступний кадр: спершу браузер сам прокрутить сторінку до елемента.
+      requestAnimationFrame(() => {
+        const behavior = calm.matches ? "instant" : "smooth";
+        if (!pinned) {
+          // Сам браузер задовольняється видимим краєм картки, а прилипання повертає ряд назад.
+          item.scrollIntoView({ inline: "start", block: "nearest", behavior });
+          return;
+        }
+        const left = item.offsetLeft - items[0].offsetLeft;
+        const right = left + item.offsetWidth - stage.clientWidth;
+        const x = clamp(Math.min(Math.max(offset(), right), left), distance);
+        window.scrollTo({
+          top: window.scrollY + root.getBoundingClientRect().top + lead + x,
+          behavior,
+        });
+      });
+    };
+
+    let alive = true;
+    layout();
+    bar.removeAttribute("data-idle");
+    document.fonts.ready.then(() => alive && layout()); // інший шрифт — інша висота картки
+    window.addEventListener("resize", layout);
+    wide.addEventListener("change", layout);
+    calm.addEventListener("change", layout);
+    window.addEventListener("scroll", update, { passive: true });
+    list.addEventListener("scroll", update, { passive: true });
+    list.addEventListener("focusin", onFocus);
+    return () => {
+      alive = false;
+      window.removeEventListener("resize", layout);
+      wide.removeEventListener("change", layout);
+      calm.removeEventListener("change", layout);
+      window.removeEventListener("scroll", update);
+      list.removeEventListener("scroll", update);
+      list.removeEventListener("focusin", onFocus);
+      unpin();
+    };
+  }, [children]);
+
+  return (
+    <div ref={rootRef} className={["group/row", className].filter(Boolean).join(" ")}>
+      <div
+        ref={stageRef}
+        className={
+          "flex flex-col gap-6 group-data-pinned/row:sticky group-data-pinned/row:top-0 group-data-pinned/row:h-svh " +
+          "group-data-pinned/row:justify-center group-data-pinned/row:gap-0 group-data-pinned/row:pb-4"
+        }
+      >
+        {/* Місце під шапку сайту: вона лежить поверх закріпленого ряду. */}
+        <div aria-hidden="true" className="hidden h-19 shrink-0 group-data-pinned/row:block" />
+        <div ref={introRef} className="shrink-0 group-data-pinned/row:pt-4 group-data-pinned/row:pb-6">
+          {intro}
+        </div>
+        {/* Ряд виходить за поля сторінки: видно край наступної картки. py-2 — місце під
+            фокус-кільце, яке інакше обрізає прокрутка. */}
+        <ul
+          ref={listRef}
+          className={
+            "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-2 " +
+            "md:-mx-16 md:scroll-px-16 md:gap-6 md:px-16 " +
+            "group-data-pinned/row:mx-0 group-data-pinned/row:w-max group-data-pinned/row:shrink-0 " +
+            "group-data-pinned/row:snap-none group-data-pinned/row:overflow-visible group-data-pinned/row:p-0"
+          }
+        >
+          {Children.map(children, (child) => (
+            <li className="flex w-11/12 shrink-0 snap-start md:w-3/5 lg:w-1/2">{child}</li>
+          ))}
+        </ul>
+        {/* Смужка прогресу. Без JS її не видно. */}
+        <div
+          ref={barRef}
+          data-idle=""
+          aria-hidden="true"
+          className="h-1 shrink-0 overflow-hidden rounded-control bg-line group-data-pinned/row:mt-4 data-idle:invisible"
+        >
+          <div ref={fillRef} className="h-full rounded-control bg-accent" />
+        </div>
+      </div>
+    </div>
+  );
+}

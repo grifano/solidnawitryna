@@ -136,6 +136,11 @@ main :where([id], a, button, input, textarea, select, [tabindex]) {
   scroll-margin-top: 5rem;
 }
 
+/* Секція із закріпленим рядом (PinnedRow) сама лишає місце під шапку: якір ставить її на весь екран. */
+main :has(> [data-pinned]) {
+  scroll-margin-top: 0;
+}
+
 /* Відстань між секціями на мобільному (менше 768 px): 64 px */
 @media (width < 48rem) {
   :root {
@@ -186,20 +191,39 @@ main :where([id], a, button, input, textarea, select, [tabindex]) {
 /*
  * Курсор-крапка (src/components/CursorDot.tsx). Клас ставить компонент, коли рухається миша,
  * тож без JS і на дотикових екранах курсор звичайний. Над посиланнями й кнопками — рука з пальчиком,
- * над полями й вимкненими елементами теж системний курсор. Той самий перелік у CursorDot (NATIVE).
+ * над полями й вимкненими елементами теж системний курсор, над карткою кейсу — коло «Zobacz». Той самий перелік у CursorDot (NATIVE).
  */
 @media not (forced-colors: active) {
+  /*
+   * Два способи сховати курсор: none і прозора картинка. Браузер на macOS передає курсор системі
+   * лише тоді, коли він змінився; якщо система тим часом повернула стрілку, вона лишається поруч
+   * із крапкою. CursorDot перемикає cursor-refresh під час руху, і стрілка ховається знову.
+   */
+  .has-cursor-dot {
+    --cursor-hidden: none;
+  }
+
+  .has-cursor-dot.cursor-refresh {
+    --cursor-hidden: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR42mNgGAWjYBSMAggAAAQQAAGvRYgsAAAAAElFTkSuQmCC") 0 0, none;
+  }
+
   .has-cursor-dot,
   .has-cursor-dot
     *:not(
       :is(a, button, summary, label, [role="button"], input, textarea, select, [aria-disabled="true"]),
       :is(a, button, summary, label, [role="button"], [aria-disabled="true"]) *
     ) {
-    cursor: none !important;
+    cursor: var(--cursor-hidden) !important;
   }
 
   .has-cursor-dot :is(a, button, summary, label, [role="button"]):not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+
+  /* Картка кейсу й мініатюра: замість руки коло «Zobacz». */
+  .has-cursor-dot [data-cursor="view"],
+  .has-cursor-dot [data-cursor="view"] * {
+    cursor: var(--cursor-hidden) !important;
   }
 }
 

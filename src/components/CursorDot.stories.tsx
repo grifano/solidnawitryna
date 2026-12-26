@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import cover from "@/assets/simpleprint-cover.jpeg";
 import { Button } from "./Button";
+import { CaseThumbnail } from "./CaseThumbnail";
 import { CursorDot } from "./CursorDot";
 
 const meta = {
@@ -21,6 +23,10 @@ const meta = {
         <div>
           <Button>Кнопка: рука з пальчиком</Button>
         </div>
+        <div className="grid grid-cols-3 gap-6">
+          <CaseThumbnail title="Коло «Zobacz»" image={cover} href="#" />
+          <CaseThumbnail title="Вимкнена: системний курсор" image={cover} href="#" disabled />
+        </div>
       </div>
     ),
   ],
@@ -37,12 +43,14 @@ _Курсор-крапка 10 px замість стрілки. Біла, на �
 - Колір вибирається з двох: той, що контрастніший до тексту, заливки, ілюстрації чи фото під крапкою. Якщо обидва видно погано (текст \`accent\` на світлому фоні), крапка біла з обідком \`accent\`.
 - Лише для миші (\`hover: hover\` і \`pointer: fine\`). На дотикових екранах і без JS курсор звичайний.
 - Над посиланнями й кнопками замість крапки з'являється рука з пальчиком (системний \`pointer\`).
+- Над активною карткою кейсу й мініатюрою (\`WorkCard\`, \`CaseThumbnail\`, атрибут \`data-cursor="view"\`) крапка виростає в коло «Zobacz» 80 px (300 мс), пульсує тричі й стоїть. Нова картка — пульсація знову. При \`motion-reduce\` без росту й пульсації.
 - Над полями форми й вимкненими елементами (\`aria-disabled\`) повертається системний курсор.
 - Зміна кольору 150 мс, при \`motion-reduce\` одразу.
 
 ## Токени
 
 - Колір: \`scene-paper\` (білий, однаковий у Dark і Light; виняток із правила «лише для ілюстрацій») і \`accent\`.
+- Коло «Zobacz»: заливка \`accent\`, текст \`canvas\`, \`text-caption-strong\`.
 - Форма: \`rounded-control\`.
 
 ## Як брати в код

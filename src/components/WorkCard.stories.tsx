@@ -33,6 +33,7 @@ _Картка однієї реалізації: обкладинка, назв�
 | \`image\` | обкладинка, імпортована з \`src/assets\` (обов'язковий) | немає |
 | \`imageAlt\` | опис картинки для скрінрідера | порожній рядок (картинка декоративна) |
 | \`href\` | адреса, куди веде картка (обов'язковий) | немає |
+| \`linkLabel\` | напис зі стрілкою внизу картки; на вимкненій картці його немає | немає |
 | \`sizes\` | ширина картинки на екранах, для вибору розміру файлу | \`(min-width: 64rem) 33vw, 100vw\` |
 | \`disabled\` | вимкнена картка (кейс ще не готовий) | \`false\` |
 | \`disabledReason\` | пояснення, чому картка вимкнена; показується під описом | немає |
@@ -43,7 +44,8 @@ _Картка однієї реалізації: обкладинка, назв�
 Варіантів і розмірів немає: картка одна. Стани показані справжні, наведи мишу й пройди клавішею Tab.
 
 - Default: заливка \`surface\`, рамка \`line\` 1 px, назва \`text\`, опис \`text-muted\`.
-- Hover: рамка стає \`accent\`, назва теж \`accent\`. Колір змінюється плавно за 150 мс.
+- Hover: рамка стає \`accent\`, назва теж \`accent\`. Колір змінюється плавно за 150 мс. Під \`linkLabel\` лінія малюється зліва направо (300 мс), стрілка зсувається на 2 px; у фокусі так само.
+- Курсор: на сайті над активною карткою \`CursorDot\` виростає в коло «Zobacz» (атрибут \`data-cursor="view"\`).
 - Focus (Tab на клавіатурі): контур 2 px кольору \`accent\` з відступом 3 px навколо всієї картки. Контраст контуру до фону сторінки не менше 3:1 (у Dark 6,32:1, у Light 6,36:1). Показується лише при навігації з клавіатури.
 - Disabled: робиться через \`aria-disabled\`, без адреси (\`role="link"\`, \`tabIndex=0\`). Картка лишається у фокусі й нікуди не веде. Hover-ефекту немає: рамка лишається \`line\`. Обкладинка сіра (\`grayscale\`), назва \`text-muted\`, курсор \`not-allowed\`. Під описом \`disabledReason\` (\`text-caption\`, \`text-muted\`), його читає скрінрідер через \`aria-describedby\`.
 - Анімація: якщо в системі ввімкнено «зменшити рух», перехід кольору вимкнено (\`motion-reduce:transition-none\`).
@@ -52,7 +54,7 @@ _Картка однієї реалізації: обкладинка, назв�
 ## Токени
 
 - Кольори: \`surface\`, \`line\`, \`accent\`, \`text\`, \`text-muted\`.
-- Текст: \`text-lead-strong\` (назва), \`text-body\` (опис), \`text-caption\` (пояснення в disabled).
+- Текст: \`text-lead-strong\` (назва), \`text-body\` (опис), \`text-body-strong\` (напис зі стрілкою), \`text-caption\` (пояснення в disabled).
 - Радіус: \`rounded-card\`.
 - Пропорція: \`aspect-cover\`.
 - Відступи: \`p-6\` (всередині під обкладинкою), \`gap-2\` (між назвою й описом).
@@ -78,6 +80,7 @@ import { WorkCard } from "@/components/WorkCard";
   image={cover}
   imageAlt="Logo SimplePrint i kolaż zdjęć produktów z nadrukiem"
   href="/prace/simpleprint"
+  linkLabel="Zobacz projekt"
 />
 
 <WorkCard
@@ -105,6 +108,10 @@ import { WorkCard } from "@/components/WorkCard";
       description: "Опис картинки для скрінрідера; порожній — картинка декоративна",
     },
     href: { control: "text", description: "Адреса, куди веде вся картка" },
+    linkLabel: {
+      control: "text",
+      description: "Напис зі стрілкою внизу картки (на вимкненій не показується)",
+    },
     sizes: {
       control: "text",
       description: "Ширина картинки на екранах, для вибору розміру файлу",
@@ -126,6 +133,7 @@ import { WorkCard } from "@/components/WorkCard";
     image: cover,
     imageAlt: "Logo SimplePrint i kolaż zdjęć produktów z nadrukiem",
     href: "#",
+    linkLabel: "Zobacz projekt",
     disabled: false,
     disabledReason: "Studium przypadku w przygotowaniu",
   },

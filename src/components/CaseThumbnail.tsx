@@ -98,7 +98,7 @@ export function CaseThumbnail({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} data-cursor="view" className={classes}>
       {content}
     </Link>
   );
