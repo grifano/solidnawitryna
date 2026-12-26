@@ -172,3 +172,38 @@
 .no-splash [data-sc="splash"] {
   display: none;
 }
+
+/*
+ * Глобус (src/components/Globe.tsx): меридіани стискаються й розтискаються по черзі,
+ * так куля ніби повільно обертається. Один оберт — 12 с. При motion-reduce стоїть.
+ */
+.globe-meridian {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-turn 12s linear infinite;
+}
+
+@keyframes globe-turn {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.02);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(-0.02);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-meridian {
+    animation: none;
+    transform: scaleX(0.5);
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { BackgroundGrid } from "@/components/BackgroundGrid";
 import { dmSans } from "./fonts";
 import "./globals.css";
 
@@ -23,6 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="splash-seen" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem('sw-splash-seen')==='1')document.documentElement.classList.add('no-splash')}catch(e){}`}
         </Script>
+        {/* Фонова сітка на весь сайт: лінії line на 40 %, слід миші світлішає до 100 % (рішення 26.12.2026). */}
+        <BackgroundGrid />
         {children}
       </body>
     </html>
