@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { BackgroundGrid } from "@/components/BackgroundGrid";
+import { CursorDot } from "@/components/CursorDot";
 import { dmSans } from "./fonts";
 import "./globals.css";
 
@@ -27,6 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Фонова сітка на весь сайт: лінії line на 40 %, слід миші світлішає до 100 % (рішення 26.12.2026). */}
         <BackgroundGrid />
         {children}
+        {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
+        <CursorDot />
       </body>
     </html>
   );
