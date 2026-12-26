@@ -19,7 +19,7 @@
 
 ## Кольори
 
-Імена з `@theme` (`--color-*`). Dark за замовчуванням; тема йде за системною (`prefers-color-scheme`), а `data-theme="light"` чи `"dark"` на `<html>` примусово її вмикає. Класи: `bg-canvas`, `text-text-muted`, `border-line`, `fill-scene-warm`.
+Імена з `@theme` (`--color-*`). Dark за замовчуванням; тема йде за системною (`prefers-color-scheme`), а `data-theme="light"` чи `"dark"` на `<html>` примусово її вмикає. `data-theme="dark"` можна поставити й на окрему секцію (O mnie). Класи: `bg-canvas`, `text-text-muted`, `border-line`, `fill-scene-warm`.
 
 - `canvas` — фон сторінки; текст на заливці accent (`text-canvas`).
 - `surface` — картки, смуга реалізацій, ореол фото, hover кнопок без заливки.

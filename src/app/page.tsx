@@ -13,6 +13,9 @@ import { StatementText } from "@/components/StatementText";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
+import aboutApron from "@/assets/about-apron.jpg";
+import aboutBike from "@/assets/about-bike.jpg";
+import aboutPortrait from "@/assets/about-portrait.jpg";
 import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
@@ -480,6 +483,58 @@ export default function Home() {
             <Button size="lg" href={FORM_HREF}>
               Napisz, czego potrzebujesz
             </Button>
+          </div>
+        </section>
+
+        {/* Тексти дослівно з docs/homepage.md, розділ 7. Секція темна в обох темах, фон на всю ширину
+            екрана: від'ємні поля гасять поля main. Весь текст кольором text, без text-muted. */}
+        <section
+          id="about"
+          aria-labelledby="about-title"
+          data-theme="dark"
+          className="-mx-4 flex min-h-dvh flex-col justify-center bg-surface px-4 py-section text-text md:-mx-16 md:px-16"
+        >
+          <div className="mx-auto grid w-full max-w-page gap-8 lg:grid-cols-2">
+            <div className="flex max-w-reading flex-col gap-6">
+              <h2 id="about-title" className="text-heading">
+                Nazywam się Serhii i projektuję strony dla firm z całej Polski
+              </h2>
+              <p className="text-lead">
+                Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna
+                firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla
+                szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z
+                innych branż.
+              </p>
+              <p className="text-lead">
+                Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w
+                tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni
+                roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów,
+                więc dopasowuję stronę do potrzeb twojej firmy.
+              </p>
+            </div>
+
+            {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде.
+                Усі три квадратні: велике на дві колонки рівне двом малим із проміжком. */}
+            <div className="order-first grid max-w-reading grid-cols-3 gap-3 self-start md:gap-4 lg:sticky lg:top-section lg:order-none lg:w-full lg:max-w-none">
+              <Image
+                src={aboutPortrait}
+                alt="Serhii Orlenko w okularach i niebieskiej bandanie"
+                sizes="(min-width: 90rem) 27rem, (min-width: 64rem) 30vw, (min-width: 48rem) 24rem, 64vw"
+                className="col-span-2 row-span-2 aspect-portrait w-full rounded-card object-cover"
+              />
+              <Image
+                src={aboutApron}
+                alt="Serhii w żółtym fartuchu je deser przy drewnianym stoliku"
+                sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
+                className="aspect-portrait w-full rounded-card object-cover"
+              />
+              <Image
+                src={aboutBike}
+                alt="Serhii w kasku rowerowym na pomoście nad wodą"
+                sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
+                className="aspect-portrait w-full rounded-card object-cover"
+              />
+            </div>
           </div>
         </section>
       </main>
