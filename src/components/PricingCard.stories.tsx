@@ -33,7 +33,7 @@ _Картка пакета в Cennik: назва, ціна за старт і м
 ## Поведінка
 
 - Сума не переноситься посередині. У тексті між числом і «zł» став нерозривний пробіл.
-- Зірочки біля цін і в нижньому рядку картка ставить сама. Дві зірочки (примітка під картками) пиши в тексті пункту.
+- Зірочки біля цін і в нижньому рядку картка ставить сама.
 - Картка заповнює висоту батька: в одному ряді сітки картки однаково високі, рядок netto й brutto притиснутий донизу.
 - Станів немає: картка не інтерактивна. Галочки й зірочку скрінрідер пропускає.
 
@@ -60,7 +60,7 @@ import { PricingCard } from "@/components/PricingCard";
   illustration={<EditIllustration />}
   prices={[
     { amount: "300\\u00a0zł", unit: "na start", features: ["Projekt i wdrożenie strony"] },
-    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie", features: ["1 większa zmiana w miesiącu**"] },
+    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie", features: ["1 większa zmiana w miesiącu"] },
   ]}
   priceNote="Ceny netto. Brutto: …"
 />
@@ -103,7 +103,7 @@ import { PricingCard } from "@/components/PricingCard";
         unit: "miesięcznie",
         features: [
           "Aktualizacja tekstów bez limitu",
-          "3 większe zmiany w miesiącu**",
+          "3 większe zmiany w miesiącu",
           "Kopie zapasowe i monitoring strony",
           "Usuwanie błędów bez dodatkowych opłat",
           "Statystyki odwiedzin strony",

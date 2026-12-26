@@ -122,7 +122,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 6. Cennik
 
-**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Що входить у пакет, показуємо списком із SVG-галочками. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом. Правки Сергія 26.12 після перегляду: що входить, стоїть списком під кожною ціною; netto й brutto внизу картки; довгі «Zasady» і «Co wyceniam osobno» замінила коротка примітка, решту умов пояснює FAQ і розмова.
+**Затверджено 26.12.2026.** Цифри — з `docs/monetyzacja.md` і zał. 1 до договору; змінюються лише разом. Rozszerzony першим як якір, старт стоїть у ціні кожної картки. Що входить у пакет, показуємо списком із SVG-галочками. Пілотів тут немає. До 160 слів без цифр (рішення 20.12.2026). Умови від Сергія 26.12: заміна текстів без ліміту в обох пакетах, старт у Podstawowy 300 zł; `docs/monetyzacja.md` оновлюється разом. Правки Сергія 26.12 після перегляду: що входить, стоїть списком під кожною ціною; netto й brutto внизу картки; «Zasady» і «Co wyceniam osobno» прибрано зовсім, щоб не відлякували: умови пояснює FAQ і розмова.
 
 **H2:** Ile kosztuje strona internetowa dla firmy?
 
@@ -139,7 +139,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 + 300 zł miesięcznie*
 
 - Aktualizacja tekstów bez limitu
-- 3 większe zmiany w miesiącu**
+- 3 większe zmiany w miesiącu
 - Kopie zapasowe i monitoring strony
 - Usuwanie błędów bez dodatkowych opłat
 - Statystyki odwiedzin strony
@@ -157,13 +157,11 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 + 150 zł miesięcznie*
 
 - Aktualizacja tekstów bez limitu
-- 1 większa zmiana w miesiącu**
+- 1 większa zmiana w miesiącu
 - Kopie zapasowe i monitoring strony
 - Usuwanie błędów bez dodatkowych opłat
 
 \* Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie.
-
-**Pod kartami:** \*\* Każda kolejna większa zmiana kosztuje 100 zł netto (123 zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -183,7 +181,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 8. FAQ
 
-**Затверджено 26.12.2026.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цифр із цінами не повторюємо: вони в Cennik.
+**Затверджено 26.12.2026.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цін пакетів не повторюємо: вони в Cennik. Ціна зміни понад ліміт стоїть лише тут (рішення 26.12.2026).
 
 **H2:** Pytania o współpracę
 
@@ -197,7 +195,11 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Czy mogę zrezygnować przed upływem roku?** Tak, z miesięcznym okresem wypowiedzenia. Po jego zakończeniu strona przestaje działać, a domenę przekazuję tobie. Możesz też zachować stronę, jeśli opłacisz abonament za miesiące pozostałe do końca 12-miesięcznej umowy.
 
+**Czy cena może się zmienić?** Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Później o każdej zmianie ceny uprzedzam z miesięcznym wyprzedzeniem.
+
 **Jak zgłosić zmianę na stronie?** Napisz do mnie i prześlij nowy tekst lub zdjęcia. Teksty aktualizuję bez limitu, a większe zmiany, takie jak nowa sekcja, w ramach pakietu. Wprowadzam je zwykle w ciągu jednego lub dwóch dni roboczych.
+
+**Ile kosztują prace spoza pakietu?** Każda większa zmiana ponad limit pakietu kosztuje 100 zł netto (123 zł brutto). Sklep internetowy, rezerwacje online i nowe podstrony wyceniam indywidualnie.
 
 **Czy strona będzie na pierwszym miejscu w Google?** Tego nie mogę zagwarantować, ponieważ o kolejności wyników decyduje Google. Przygotowuję stronę tak, aby wyszukiwarka mogła ją poprawnie odczytać. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.
 

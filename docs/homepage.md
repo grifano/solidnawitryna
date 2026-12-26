@@ -181,13 +181,13 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 ## 6. Cennik · id: `pricing`
 
-Тексти й ціни — `docs/teksty-glowna.md`, розділ 6, цифри тільки з `docs/monetyzacja.md`. Порядок: заголовок і лід, дві картки (Pakiet Rozszerzony, Pakiet Podstawowy), коротка примітка, кнопка «Napisz, czego potrzebujesz».
+Тексти й ціни — `docs/teksty-glowna.md`, розділ 6, цифри тільки з `docs/monetyzacja.md`. Порядок: заголовок і лід, дві картки (Pakiet Rozszerzony, Pakiet Podstawowy), кнопка «Napisz, czego potrzebujesz».
 
 **Картка (рішення 26.12.2026, після перегляду):** велика назва пакета (`text-heading`), ціна за старт і під нею список того, що входить у старт, потім місячна ціна і свій список. Над кожною ціною лінія `line`. У самому низу картки netto й brutto дрібним, як пояснення із зірочкою; зірочка стоїть біля обох цін. Списки із SVG-галочками. Окремої картки Start немає.
 
 **Ілюстрації в картках (рішення 26.12.2026):** те саме вікно сайту: у Rozszerzony графік відвідувань під лупою, у Podstawowy олівець виправляє рядок тексту. До 1024 px над назвою на всю ширину картки, від 1024 праворуч від назви. Код — `src/app/PricingIllustrations.tsx` (частина сторінки).
 
-**Примітка під картками:** дві зірочки, такі самі біля «większe zmiany». Лише строк договору, ціна додаткової зміни й що оцінюється окремо. Не ширша за 576 px (`max-w-reading`), `text-body`, `text-muted`. Довгих «Zasady» немає: вихід із договору й решту пояснює FAQ і розмова.
+**Під картками одразу кнопка.** Примітки з умовами немає (рішення 26.12.2026): вона може відлякати. Строк договору, ціна додаткової зміни й що оцінюється окремо — у FAQ.
 
 - **375:** картки одна під одною. Ціна не переноситься посередині. Кнопка на всю ширину.
 - **768:** дві картки поруч, однакової висоти. Кнопка за шириною тексту.
@@ -223,7 +223,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Lead:** Jeśli nie znajdziesz tu odpowiedzi na swoje pytanie, [napisz do mnie w formularzu]. (веде на `#form`)
 
-**Питання:** Ile trwa przygotowanie strony? · Co z domeną, którą już mam? · Kto jest właścicielem strony? · Czy mogę zrezygnować przed upływem roku? · Jak zgłosić zmianę na stronie? · Czy strona będzie na pierwszym miejscu w Google?
+**Питання:** Ile trwa przygotowanie strony? · Co z domeną, którą już mam? · Kto jest właścicielem strony? · Czy mogę zrezygnować przed upływem roku? · Czy cena może się zmienić? · Jak zgłosić zmianę na stronie? · Ile kosztują prace spoza pakietu? · Czy strona będzie na pierwszym miejscu w Google?
 
 **Поведінка:** відкрите лише одне питання, перше відкрите одразу. Натискається весь рядок питання; плюс праворуч перетворюється на хрестик. Між питаннями лінія `line`. Залитої кнопки немає, лише посилання на форму в ліді.
 

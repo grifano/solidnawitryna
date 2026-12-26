@@ -179,7 +179,7 @@ const plans = [
         unit: "miesięcznie",
         features: [
           "Aktualizacja tekstów bez limitu",
-          "3 większe zmiany w miesiącu**",
+          "3 większe zmiany w miesiącu",
           "Kopie zapasowe i monitoring strony",
           "Usuwanie błędów bez dodatkowych opłat",
           "Statystyki odwiedzin strony",
@@ -198,7 +198,7 @@ const plans = [
         unit: "miesięcznie",
         features: [
           "Aktualizacja tekstów bez limitu",
-          "1 większa zmiana w miesiącu**",
+          "1 większa zmiana w miesiącu",
           "Kopie zapasowe i monitoring strony",
           "Usuwanie błędów bez dodatkowych opłat",
         ],
@@ -474,14 +474,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-
-          {/* Дві зірочки: примітка до «większe zmiany» в картках. Решту умов пояснює FAQ. */}
-          <p className="flex max-w-reading gap-2 text-body text-text-muted">
-            <span aria-hidden="true">**</span>
-            Każda kolejna większa zmiana kosztuje 100&nbsp;zł netto (123&nbsp;zł brutto). Umowa
-            obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Sklep internetowy,
-            rezerwacje online i nowe podstrony wyceniam indywidualnie.
-          </p>
 
           <div className="flex w-full flex-col md:w-auto md:flex-row">
             <Button size="lg" href={FORM_HREF}>
