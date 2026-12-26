@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { PinnedRow } from "@/components/PinnedRow";
 import { PosterText } from "@/components/PosterText";
+import { PricingCard } from "@/components/PricingCard";
 import { RotatingWord } from "@/components/RotatingWord";
 import { ServiceRow } from "@/components/ServiceRow";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -153,6 +154,57 @@ const testimonials = [
     original:
       "(…) We hired Serhii yo develop new website + rebranding. He brought us very interesting ideas, so we choose one and continue in developing the website. Integrity, professional and easy communication. Definitely will work with him in future.",
     siteHref: "https://www.c-octopus.co.il/",
+  },
+];
+
+/*
+ * Тексти дослівно з docs/teksty-glowna.md, розділ 6; цифри лише з docs/monetyzacja.md.
+ * \u00a0 — нерозривний пробіл: сума не розривається між рядками.
+ */
+const plans = [
+  {
+    title: "Pakiet Rozszerzony",
+    prices: [
+      { amount: "500\u00a0zł", unit: "na start" },
+      { amount: "+\u00a0300\u00a0zł", unit: "miesięcznie" },
+    ],
+    priceNote: "Ceny netto. Brutto: 615\u00a0zł na start i 369\u00a0zł miesięcznie.",
+    features: [
+      "Aktualizacja tekstów bez limitu",
+      "3 większe zmiany w miesiącu",
+      "Statystyki odwiedzin strony",
+    ],
+  },
+  {
+    title: "Pakiet Podstawowy",
+    prices: [
+      { amount: "300\u00a0zł", unit: "na start" },
+      { amount: "+\u00a0150\u00a0zł", unit: "miesięcznie" },
+    ],
+    priceNote: "Ceny netto. Brutto: 369\u00a0zł na start i 184,50\u00a0zł miesięcznie.",
+    features: ["Aktualizacja tekstów bez limitu", "1 większa zmiana w miesiącu"],
+  },
+];
+
+const planNotes = [
+  {
+    title: "Co obejmuje opłata startowa",
+    text: "Projekt i wdrożenie strony, domenę na pierwszy rok oraz proste logo dla firm, które go nie mają.",
+  },
+  {
+    title: "Co miesiąc w obu pakietach",
+    text: "Aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Błędy usuwam bez dodatkowych opłat.",
+  },
+];
+
+const terms = [
+  {
+    title: "Zasady",
+    text: "Wystarczy, że prześlesz nowy tekst, a ja zamieszczę go na stronie. Większa zmiana to na przykład nowa sekcja, wymiana zdjęć lub drobna funkcja. Każda kolejna ponad limit pakietu kosztuje 100\u00a0zł netto (123\u00a0zł brutto). Umowa obowiązuje 12 miesięcy i w tym czasie cena pozostaje stała. Możesz ją wypowiedzieć w dowolnym momencie, z miesięcznym okresem wypowiedzenia. Strona przestaje wtedy działać, chyba że wcześniej ją wykupisz.",
+  },
+  {
+    title: "Co wyceniam osobno",
+    text: "Sklep internetowy, rezerwacje online, nowe podstrony i rozbudowane funkcje wyceniam indywidualnie. Pełna identyfikacja wizualna nie wchodzi w zakres tej oferty, takie zlecenie najlepiej powierzyć studiu brandingowemu.",
   },
 ];
 
@@ -398,6 +450,60 @@ export default function Home() {
           <p className="text-heading text-text-muted">
             Zanim klient zadzwoni, zagląda na twoją stronę.
           </p>
+        </section>
+
+        <section
+          id="pricing"
+          aria-labelledby="pricing-title"
+          className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
+        >
+          <div className="flex flex-col items-start gap-4">
+            <h2 id="pricing-title" className="text-heading">
+              Ile kosztuje strona internetowa dla firmy?
+            </h2>
+            <p className="max-w-reading text-lead text-text-muted">
+              Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę.
+              Po 12 opłaconych miesiącach strona i domena przechodzą na twoją własność.
+            </p>
+          </div>
+
+          <ul className="grid gap-6 md:grid-cols-2">
+            {plans.map((plan) => (
+              <li key={plan.title}>
+                <PricingCard {...plan} footnote />
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {planNotes.map((note) => (
+              <div key={note.title} className="flex flex-col gap-2">
+                <h3 className="text-body-strong">{note.title}</h3>
+                <p className="text-body text-text-muted">{note.text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Примітка до зірочки біля цін. Не дрібніша за text-body: тут строк договору й вихід із нього. */}
+          <div className="flex max-w-reading gap-2 text-text-muted">
+            <span aria-hidden="true" className="text-body">
+              *
+            </span>
+            <div className="flex flex-col gap-4">
+              {terms.map((term) => (
+                <div key={term.title} className="flex flex-col gap-2">
+                  <h3 className="text-body-strong">{term.title}</h3>
+                  <p className="text-body">{term.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex w-full flex-col md:w-auto md:flex-row">
+            <Button size="lg" href={FORM_HREF}>
+              Napisz, czego potrzebujesz
+            </Button>
+          </div>
         </section>
       </main>
 

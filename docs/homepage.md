@@ -19,7 +19,7 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 | 4 | Realizacje | `cases` | Realizacje | є |
 | 5 | Opinie | `reviews` | — | є |
 | 5a | Велика фраза | `statement` | — | є |
-| 6 | Cennik | `pricing` | Cennik | немає |
+| 6 | Cennik | `pricing` | Cennik | є |
 | 7 | O mnie | `about` | O mnie | немає |
 | 8 | FAQ | `faq` | — | немає |
 | 9 | Formularz | `form` | Kontakt | немає |
@@ -194,8 +194,8 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Дисклеймер (рішення 26.12.2026):** «Zasady» й «Co wyceniam osobno» стоять під картками й поясненнями як примітка із зірочкою; така сама зірочка стоїть біля цін у картках. Однаково на всіх ширинах: одне під одним, не ширше за 576 px (`max-w-reading`), `text-body`, `text-muted`. Дрібнішим не робимо: там строк договору й умови виходу. Під ними кнопка.
 
-**Компоненти:** `Button` (`primary`, `lg`).
-**Бракує:** картки пакета, списку з галочками, розміру тексту для ціни ⚠ 6.1.
+**Компоненти:** `PricingCard` ×2, `Button` (`primary`, `lg`).
+**Бракує:** нічого.
 
 ## 7. O mnie · id: `about`
 
@@ -323,7 +323,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **6. Cennik**
 
-- 6.1. Для ціни «двома великими рядками» не названо розмір тексту з токенів.
+- 6.1. Розмір ціни: сума `text-heading`, «na start» і «miesięcznie» поруч `text-lead`. Увесь рядок у `text-heading` не вміщається в картку на 768.
 
 **7. O mnie**
 
