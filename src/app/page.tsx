@@ -16,6 +16,7 @@ import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
 import { HeroStage } from "./HeroStage";
+import { ReviewsIllustration } from "./ReviewsIllustration";
 import {
   CareIllustration,
   LogoIllustration,
@@ -339,23 +340,29 @@ export default function Home() {
           aria-labelledby="reviews-title"
           className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
         >
-          <div className="flex flex-col items-start gap-4">
-            <p className="text-label text-accent uppercase">Opinie klientów</p>
-            <h2 id="reviews-title" className="text-heading">
-              Jak klienci oceniają współpracę ze mną
-            </h2>
-            <p className="max-w-reading text-lead text-text-muted">
-              Opinie pochodzą z platformy Upwork i zostały przetłumaczone na język polski.
-              Oryginał możesz rozwinąć pod każdym tłumaczeniem.
-            </p>
-            <ul className="flex flex-wrap gap-3">
-              <li>
-                <Chip>100% Job Success na Upwork</Chip>
-              </li>
-              <li>
-                <Chip>39 zrealizowanych projektów</Chip>
-              </li>
-            </ul>
+          {/* Ілюстрація лише від 1024 px: на вужчих екранах вона відсувала б відгуки вниз. */}
+          <div className="flex items-center justify-between gap-8">
+            <div className="flex flex-col items-start gap-4">
+              <p className="text-label text-accent uppercase">Opinie klientów</p>
+              <h2 id="reviews-title" className="text-heading">
+                Jak klienci oceniają współpracę ze mną
+              </h2>
+              <p className="max-w-reading text-lead text-text-muted">
+                Opinie pochodzą z platformy Upwork i zostały przetłumaczone na język polski.
+                Oryginał możesz rozwinąć pod każdym tłumaczeniem.
+              </p>
+              <ul className="flex flex-wrap gap-3">
+                <li>
+                  <Chip>100% Job Success na Upwork</Chip>
+                </li>
+                <li>
+                  <Chip>39 zrealizowanych projektów</Chip>
+                </li>
+              </ul>
+            </div>
+            <div className="hidden w-1/4 shrink-0 lg:block">
+              <ReviewsIllustration />
+            </div>
           </div>
 
           {/* items-start: кожна картка своєї висоти, розгорнутий оригінал не розтягує сусідні. */}

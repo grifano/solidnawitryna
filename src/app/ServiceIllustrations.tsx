@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * Рівні пласкі форми, як у сцені HeroStage (CLAUDE.md, «Візуальний стиль»).
  * Кольори лише scene-*, однакові в Dark і Light. Прикраса: скрінрідер їх пропускає.
  */
-function Illustration({ children }: { children: ReactNode }) {
+export function Illustration({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 320 240"
