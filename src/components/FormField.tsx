@@ -1,33 +1,60 @@
 import { useId, type ComponentPropsWithoutRef } from "react";
 
-export interface FormFieldProps
-  extends Omit<ComponentPropsWithoutRef<"input">, "className"> {
+interface FormFieldBaseProps {
   /** Підпис поля. Завжди стоїть над полем і прив'язаний до нього (`<label for>`). */
   label: string;
   /**
    * Текст помилки. Якщо передати непорожній рядок, поле переходить у стан помилки:
    * межа кольору `danger`, під полем з'являється іконка й цей текст.
    * Текст зв'язаний з полем через `aria-describedby`, а саме поле позначене `aria-invalid`.
+   * Слово «Błąd:» перед текстом компонент додає сам, його чує лише скрінрідер.
    */
   error?: string;
   /** Клас для зовнішньої обгортки (відступи від сусідніх елементів тощо). */
   className?: string;
   /** Вимкнене поле: його не можна змінити, воно пропускається клавішею Tab. */
   disabled?: boolean;
+  /**
+   * Ідентифікатор поля. Передавай власний, коли на поле веде посилання (`href="#email"`)
+   * зі зведення помилок. Без нього створюється сам.
+   */
+  id?: string;
+  /** Що браузер може підставити сам: `name`, `email`, `tel`, `off` тощо. */
+  autoComplete?: ComponentPropsWithoutRef<"input">["autoComplete"];
 }
 
-const inputBase =
-  "w-full rounded-control border-2 bg-transparent px-6 py-3 font-sans text-body text-text " +
+type SingleLineProps = FormFieldBaseProps &
+  Omit<ComponentPropsWithoutRef<"input">, keyof FormFieldBaseProps> & {
+    /** Багаторядкове поле (`<textarea>`) для довгого тексту, наприклад повідомлення. */
+    multiline?: false;
+  };
+
+type MultilineProps = FormFieldBaseProps &
+  Omit<ComponentPropsWithoutRef<"textarea">, keyof FormFieldBaseProps> & {
+    /** Багаторядкове поле (`<textarea>`) для довгого тексту, наприклад повідомлення. */
+    multiline: true;
+  };
+
+/** Атрибути `<input>`, а з `multiline` — атрибути `<textarea>` (зокрема `rows`). */
+export type FormFieldProps = SingleLineProps | MultilineProps;
+
+const controlBase =
+  "w-full border-2 bg-transparent px-6 py-3 font-sans text-body text-text " +
   "placeholder:text-text-muted outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition duration-150 ease-out motion-reduce:transition-none enabled:hover:bg-surface " +
   "disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-text-muted";
 
-const inputDefault = "border-text-muted enabled:hover:border-text";
-// Hover у будь-якому стані дає легку заливку surface (у inputBase). Межа з помилкою лишається danger.
-const inputError = "border-danger";
+const inputShape = "rounded-control";
+// rounded-control на високому полі зрізав би кути тексту, тому тут радіус картки.
+const textareaShape = "rounded-card resize-y disabled:resize-none";
+
+const controlDefault = "border-text-muted enabled:hover:border-text";
+// Hover у будь-якому стані дає легку заливку surface (у controlBase). Межа з помилкою лишається danger.
+const controlError = "border-danger";
 
 /**
  * Поле форми: текстове поле з підписом над ним і місцем для помилки під ним.
+ * Однорядкове або, з `multiline`, багаторядкове.
  */
 export function FormField({
   label,
@@ -35,7 +62,7 @@ export function FormField({
   className,
   disabled = false,
   id,
-  type = "text",
+  multiline = false,
   "aria-describedby": describedBy,
   ...rest
 }: FormFieldProps) {
@@ -46,6 +73,18 @@ export function FormField({
   const describedByIds =
     [describedBy, hasError ? errorId : undefined].filter(Boolean).join(" ") ||
     undefined;
+
+  const controlProps = {
+    id: inputId,
+    disabled,
+    "aria-invalid": hasError || undefined,
+    "aria-describedby": describedByIds,
+    className: [
+      controlBase,
+      multiline ? textareaShape : inputShape,
+      hasError ? controlError : controlDefault,
+    ].join(" "),
+  };
 
   return (
     <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
@@ -58,15 +97,19 @@ export function FormField({
       >
         {label}
       </label>
-      <input
-        {...rest}
-        id={inputId}
-        type={type}
-        disabled={disabled}
-        aria-invalid={hasError || undefined}
-        aria-describedby={describedByIds}
-        className={[inputBase, hasError ? inputError : inputDefault].join(" ")}
-      />
+      {multiline ? (
+        <textarea
+          rows={5}
+          {...(rest as ComponentPropsWithoutRef<"textarea">)}
+          {...controlProps}
+        />
+      ) : (
+        <input
+          type="text"
+          {...(rest as ComponentPropsWithoutRef<"input">)}
+          {...controlProps}
+        />
+      )}
       {hasError && (
         <p
           id={errorId}
@@ -85,7 +128,10 @@ export function FormField({
             <path d="M8 4.5v4" />
             <path d="M8 11.25v.01" />
           </svg>
-          <span>{error}</span>
+          <span>
+            <span className="sr-only">Błąd: </span>
+            {error}
+          </span>
         </p>
       )}
     </div>
