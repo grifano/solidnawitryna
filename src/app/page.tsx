@@ -22,13 +22,12 @@ const menu = [
  * конкуренція з роботодавцем.
  */
 const AUDIENCES = [
-  "mechaników",
-  "fryzjerów",
-  "dentystów",
-  "szkół tańca",
-  "tatuatorów",
+  "twórców",
   "lektorów",
-  "szkół jazdy",
+  "szkół",
+  "warsztatów",
+  "gabinetów",
+  "salonów",
 ];
 
 /* Одна дія на сторінці — форма (docs/plan.md). Calendly поки немає. */
@@ -139,7 +138,7 @@ export default function Home() {
               <span className="block">
                 Strona dla{" "}
                 <span className="whitespace-nowrap">
-                  [<RotatingWord words={AUDIENCES} className="text-accent" />],
+                  <RotatingWord words={AUDIENCES} suffix="," className="text-accent" />
                 </span>
               </span>
               o którą nie musisz się martwić

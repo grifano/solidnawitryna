@@ -26,9 +26,9 @@ Dec 26, 2026 (v6: тексти переписано доросліше й про
 
 Eyebrow над H1 немає: «małe firmy usługowe» знецінює бізнес власника (рішення 6.12.2026).
 
-**H1 (капслоком):** Strona dla [twórców], o którą nie musisz się martwić
+**H1 (капслоком):** Strona dla twórców, o którą nie musisz się martwić
 
-Słowa w nawiasie: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
+Słowa w H1 (друкуються по літері кольором `accent`, без дужок): twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
 

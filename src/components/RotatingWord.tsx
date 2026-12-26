@@ -5,71 +5,94 @@ import { useEffect, useState } from "react";
 export type RotatingWordProps = {
   /** Слова по черзі; перше видно без JS і при motion-reduce. */
   words: string[];
-  /** Пауза між змінами, мс. */
+  /** Скільки готове слово стоїть перед стиранням, мс. */
   interval?: number;
-  /** Текст одразу після слова (наприклад крапка), щоб між ними не було проміжку. */
+  /** Текст одразу після слова (кома, крапка). Колір бере від батька, а не з className. */
   suffix?: string;
+  /** Клас для слова й каретки (колір, жирність). */
   className?: string;
 };
 
+/* Темп друку, мс на літеру: стирання швидше за набір. */
+const TYPE_MS = 90;
+const ERASE_MS = 45;
+
 /**
- * RotatingWord: слово в реченні змінюється на наступне (знизу вгору) один раз по списку
- * і зупиняється на останньому.
- * Ширина дорівнює найдовшому слову, тож текст навколо не стрибає. Став його в кінець рядка:
- * тоді запас ширини — це просто порожнє місце праворуч.
- * Скрінрідер читає всі слова одним переліком; анімовані копії приховані (aria-hidden).
+ * RotatingWord: слово в реченні друкується по літері, стоїть, стирається, і друкується
+ * наступне. Один прохід по списку, на останньому слові рух зупиняється й каретка зникає.
+ * Місце під найдовше слово зарезервоване, тож текст навколо не стрибає. Став його в кінець
+ * рядка: тоді запас ширини — це просто порожнє місце праворуч.
+ * Скрінрідер читає всі слова одним переліком; анімована копія прихована (aria-hidden).
  * Без JS і при prefers-reduced-motion стоїть перше слово. Наведення курсора ставить на паузу.
  */
 export function RotatingWord({
   words,
-  interval = 2500,
+  interval = 2000,
   suffix = "",
   className,
 }: RotatingWordProps) {
   const [index, setIndex] = useState(0);
+  const [length, setLength] = useState(words[0]?.length ?? 0);
+  const [erasing, setErasing] = useState(false);
   const [paused, setPaused] = useState(false);
-  const count = words.length;
-  const current = Math.min(index, Math.max(count - 1, 0));
-  const previous = (current - 1 + count) % count;
+
+  const word = words[index] ?? "";
   /* Один прохід: на останньому слові зупиняємось (WCAG 2.2.2 — рух не має тривати без кінця). */
-  const atEnd = current >= count - 1;
+  const done = index >= words.length - 1 && !erasing && length >= word.length;
 
   useEffect(() => {
-    if (atEnd || paused) return;
+    if (done || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const typed = length >= word.length;
+    const step = () => {
+      if (erasing && length === 0) {
+        setErasing(false);
+        setIndex(index + 1);
+      } else if (erasing) {
+        setLength(length - 1);
+      } else if (typed) {
+        setErasing(true);
+      } else {
+        setLength(length + 1);
+      }
+    };
+    const delay = erasing ? ERASE_MS : typed ? interval : TYPE_MS;
+    /* setInterval, а не setTimeout: у прихованій вкладці крок пропускаємо й пробуємо знову. */
     const id = window.setInterval(() => {
-      if (!document.hidden) setIndex((n) => n + 1);
-    }, interval);
+      if (!document.hidden) step();
+    }, delay);
     return () => window.clearInterval(id);
-  }, [atEnd, interval, paused]);
+  }, [done, erasing, index, interval, length, paused, word]);
 
   return (
     <span
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={["relative inline-grid overflow-hidden", className].filter(Boolean).join(" ")}
+      className="relative inline-grid"
     >
       <span className="sr-only">
         {words.join(", ")}
         {suffix}
       </span>
-      {words.map((word, n) => (
+      {/* Невидимі копії тримають ширину найдовшого слова. */}
+      {words.map((w) => (
         <span
-          key={word}
+          key={w}
           aria-hidden="true"
-          className={[
-            "col-start-1 row-start-1 whitespace-nowrap transition duration-300 ease-out motion-reduce:transition-none",
-            n === current
-              ? "translate-y-0 opacity-100"
-              : n === previous
-                ? "-translate-y-full opacity-0"
-                : "translate-y-full opacity-0",
-          ].join(" ")}
+          className="invisible col-start-1 row-start-1 whitespace-nowrap"
         >
-          {word}
+          <span className={className}>{w}</span>
           {suffix}
         </span>
       ))}
+      <span aria-hidden="true" className="col-start-1 row-start-1 whitespace-nowrap">
+        <span className={className}>
+          {word.slice(0, length)}
+          {!done && <span className="border-r-2 border-current motion-reduce:hidden" />}
+        </span>
+        {suffix}
+      </span>
     </span>
   );
 }
