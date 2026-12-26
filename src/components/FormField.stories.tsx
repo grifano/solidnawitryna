@@ -3,7 +3,11 @@ import { FormField, type FormFieldProps } from "./FormField";
 
 // Аргументи історії: пропси поля плюс перемикач hasError (у самого компонента його немає:
 // стан помилки там задається наявністю тексту в error).
-type StoryArgs = FormFieldProps & { hasError: boolean };
+// multiline тут звичайний перемикач, а rows діє лише разом із ним.
+type StoryArgs = Pick<
+  FormFieldProps,
+  "label" | "error" | "disabled" | "id" | "autoComplete" | "placeholder"
+> & { defaultValue: string; hasError: boolean; multiline: boolean; rows: number };
 
 const meta = {
   title: "Components/FormField",
@@ -22,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component: `
-_Текстове поле з підписом для форм: контактна форма, підписка, пошук. Підпис завжди стоїть над полем і прив'язаний до нього, тож клік по підпису ставить курсор у поле, а скрінрідер читає підпис разом із полем. Помилка показується під полем і не лише кольором: є іконка й текст._
+_Текстове поле з підписом для форм: контактна форма, підписка, пошук. Однорядкове або багаторядкове (\`multiline\`). Підпис завжди стоїть над полем і прив'язаний до нього, тож клік по підпису ставить курсор у поле, а скрінрідер читає підпис разом із полем. Помилка показується під полем і не лише кольором: є іконка й текст._
 
 ## Параметри
 
@@ -31,22 +35,30 @@ _Текстове поле з підписом для форм: контактн
 | \`label\` | підпис над полем (обов'язковий) | немає |
 | \`error\` | текст помилки; порожній або без значення — помилки немає | немає |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`multiline\` | \`true\` — багаторядкове поле (\`<textarea>\`), \`false\` — однорядкове | \`false\` |
+| \`rows\` | висота багаторядкового поля в рядках, лише з \`multiline\` | \`5\` |
+| \`autoComplete\` | що браузер може підставити сам: \`name\`, \`email\`, \`tel\`, \`off\` | немає |
 | \`defaultValue\` / \`value\` | значення поля (звичайне або кероване) | порожнє |
 | \`placeholder\` | підказка всередині порожнього поля | немає |
-| \`type\` | \`text\`, \`email\`, \`tel\` та інші типи \`<input>\` | \`text\` |
-| \`id\` | ідентифікатор поля; якщо не передати, створюється сам | авто |
+| \`type\` | \`text\`, \`email\`, \`tel\` та інші типи \`<input>\`; з \`multiline\` не діє | \`text\` |
+| \`id\` | власний ідентифікатор, щоб на поле вело посилання зі зведення помилок (\`href="#email"\`); якщо не передати, створюється сам | авто |
 | \`className\` | клас для зовнішньої обгортки | немає |
-| \`name\`, \`onChange\`, \`required\` та решта атрибутів \`<input>\` | як у звичайного поля | немає |
+| \`name\`, \`onChange\`, \`required\` та решта атрибутів \`<input>\` чи \`<textarea>\` | як у звичайного поля | немає |
 
 ## Варіанти й стани
 
-Варіантів вигляду в поля немає, є лише стани.
+Варіантів два, стани в них однакові.
+
+- Однорядкове (за замовчуванням): \`rounded-control\`.
+- Багаторядкове (\`multiline\`): \`rounded-card\`, бо \`rounded-control\` на високому полі зрізав би кути тексту. Висоту задає \`rows\`, людина може розтягнути поле вниз за куток. Вимкнене поле не розтягується.
+
+Стани:
 
 - Default: межа \`text-muted\` (контраст до фону не менше 3:1), текст \`text\`, підказка \`text-muted\`.
 - Hover: поле в будь-якому стані (порожнє, заповнене, у фокусі, з помилкою) отримує легку заливку \`surface\`. Звичайна межа ще й стає кольору \`text\`, межа з помилкою лишається \`danger\`. Вимкнене поле на hover не змінюється.
 - Focus: контур 2 px кольору \`accent\` з відступом 3 px, контраст до фону не менше 3:1. Межа не змінюється, тож у стані помилки видно і контур, і межу \`danger\`.
 - Заповнене: у полі є значення, воно набране кольором \`text\`, а не кольором підказки. Перемикається в Controls через \`defaultValue\`.
-- Помилка: межа \`danger\`, під полем іконка й текст кольору \`danger\`. Поле отримує \`aria-invalid\`, а текст помилки зв'язується з ним через \`aria-describedby\`: скрінрідер читає його разом із полем.
+- Помилка: межа \`danger\`, під полем іконка й текст кольору \`danger\`. Поле отримує \`aria-invalid\`, а текст помилки зв'язується з ним через \`aria-describedby\`: скрінрідер читає його разом із полем. Перед текстом стоїть візуально приховане «Błąd: », його компонент додає сам, тож у \`error\` це слово не пиши.
 - Disabled: заливка \`surface\`, межа \`line\`, текст і підпис \`text-muted\`, курсор «заборонено». Це справжній атрибут \`disabled\`: поле не змінюється й пропускається клавішею Tab.
 - Перехід: колір межі й заливки змінюється плавно за 150 мс. Якщо в системі ввімкнено «зменшити рух», анімація вимкнена (\`motion-reduce:transition-none\`).
 
@@ -54,30 +66,35 @@ _Текстове поле з підписом для форм: контактн
 
 - Кольори: \`text\`, \`text-muted\`, \`accent\`, \`danger\`, \`surface\`, \`line\`.
 - Текст: \`text-caption-strong\` (підпис), \`text-body\` (значення й підказка), \`text-caption\` (помилка).
-- Радіус: \`rounded-control\`.
+- Радіус: \`rounded-control\`, у багаторядкового поля \`rounded-card\`.
 - Відступи: \`px-6 py-3\` (всередині поля), \`gap-2\` (між підписом, полем і помилкою та між іконкою й текстом), \`size-4\` (іконка).
 - Шрифт: \`font-sans\`.
 
 ## Коли використовувати
 
-- Для короткого однорядкового тексту: ім'я, e-mail, телефон, тема.
+- Для короткого тексту (ім'я, e-mail, телефон, тема) — однорядкове, для повідомлення — з \`multiline\`.
+- Для даних про саму людину додавай \`autoComplete\` (\`name\`, \`email\`, \`tel\`): браузер підставить їх сам.
+- Якщо у формі є зведення помилок, дай полю власний \`id\`: посилання \`href="#email"\` поставить фокус одразу в поле. На сторінці \`id\` не повторюється.
 - Підпис пиши завжди й не заміняй його підказкою всередині поля: підказка зникає, коли користувач починає писати.
 - Текст помилки пиши конкретно: що не так і що зробити («Wpisz adres e-mail w formacie imie@domena.pl»), а не просто «Błąd».
-- Вимкнене поле лишай, лише коли значення справді не можна змінити. Для багаторядкового тексту (повідомлення) цей компонент не підходить.
+- Вимкнене поле лишай, лише коли значення справді не можна змінити.
 
 ## Як брати в код
 
 \`\`\`tsx
 import { FormField } from "@/components/FormField";
 
-<FormField label="Imię" name="name" placeholder="Jan Kowalski" />
+<FormField label="Imię" name="name" autoComplete="name" />
 <FormField
+  id="email"
   label="E-mail"
   type="email"
   name="email"
+  autoComplete="email"
   defaultValue="jan@"
   error="Wpisz adres e-mail w formacie imie@domena.pl"
 />
+<FormField multiline label="Wiadomość" name="message" rows={6} />
 <FormField label="Temat" disabled defaultValue="Wycena strony" />
 \`\`\`
 `,
@@ -99,7 +116,35 @@ import { FormField } from "@/components/FormField";
       description: "Показати стан помилки (у коді це наявність тексту в error)",
     },
     error: { control: "text", description: "Текст помилки під полем" },
-    disabled: { control: "boolean", description: "Вимкнене поле" },
+    // type вказуємо самі: FormFieldProps — об'єднання двох наборів, і Storybook типу не виводить.
+    disabled: {
+      type: "boolean",
+      table: { type: { summary: "boolean" } },
+      control: "boolean",
+      description: "Вимкнене поле",
+    },
+    multiline: {
+      type: "boolean",
+      table: { type: { summary: "boolean" } },
+      control: "boolean",
+      description: "Багаторядкове поле для довгого тексту",
+    },
+    rows: {
+      type: "number",
+      table: { type: { summary: "number" } },
+      control: { type: "number", min: 2, max: 12 },
+      description: "Висота багаторядкового поля в рядках",
+      if: { arg: "multiline" },
+    },
+    autoComplete: {
+      control: "select",
+      options: ["name", "email", "tel", "off"],
+      description: "Що браузер може підставити сам",
+    },
+    id: {
+      control: "text",
+      description: "Власний ідентифікатор для посилань на поле",
+    },
   },
   args: {
     label: "E-mail",
@@ -108,16 +153,21 @@ import { FormField } from "@/components/FormField";
     hasError: false,
     error: "Wpisz adres e-mail w formacie imie@domena.pl",
     disabled: false,
+    multiline: false,
+    rows: 5,
+    autoComplete: "email",
+    id: "email",
   },
   // key змушує поле перемальовуватись, коли в Controls змінюється значення:
   // саме по собі defaultValue поле, що вже показане, не оновлює.
-  render: ({ hasError, error, ...args }) => (
-    <FormField
-      key={String(args.defaultValue)}
-      {...args}
-      error={hasError ? error : undefined}
-    />
-  ),
+  render: ({ hasError, error, multiline, rows, ...args }) => {
+    const props = { ...args, error: hasError ? error : undefined };
+    return multiline ? (
+      <FormField key={args.defaultValue} {...props} multiline rows={rows} />
+    ) : (
+      <FormField key={args.defaultValue} {...props} />
+    );
+  },
 } satisfies Meta<StoryArgs>;
 
 export default meta;
