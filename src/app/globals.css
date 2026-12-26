@@ -97,6 +97,15 @@
   --text-poster--letter-spacing: -0.03em;
   --text-poster--font-weight: 600;
 
+  /*
+   * Велика фраза перед Cennik (text-statement). Росте з шириною блока-контейнера (@container у StatementText):
+   * найдовший рядок «DOBRĄ FIRMĘ WIDAĆ» займає всю ширину вмісту, 35 px на 375 і 136 px на 1440, далі не росте.
+   */
+  --text-statement: min(10.35cqi, 8.4875rem);
+  --text-statement--line-height: 1;
+  --text-statement--letter-spacing: -0.03em;
+  --text-statement--font-weight: 600;
+
   /* ---------- Радіуси ---------- */
   --radius-*: initial;
   --radius-control: 999px; /* кнопки, поля, chips, перемикач, портрет (на квадраті дає коло) */

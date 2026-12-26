@@ -26,6 +26,7 @@ const textSizes = [
   { name: "text-caption", className: "text-caption", note: "підпис, chip" },
   { name: "text-caption-strong", className: "text-caption-strong", note: "мала кнопка, перемикач мови" },
   { name: "text-caption-small", className: "text-caption-small", note: "назва під мініатюрою кейсу" },
+  { name: "text-statement", className: "text-statement whitespace-nowrap", sample: "DOBRĄ FIRMĘ WIDAĆ", note: "велика фраза перед Cennik, росте з шириною блока (StatementText)" },
   { name: "text-poster", className: "text-poster whitespace-nowrap", sample: "ZACZYNAMY?", note: "великий напис у футері, росте з шириною блока (PosterText)" },
   { name: "text-label + uppercase", className: "text-label uppercase", note: "eyebrow, заголовок смуги" },
 ];
