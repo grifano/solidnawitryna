@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { BackdropSection } from "@/components/BackdropSection";
 import { Button } from "@/components/Button";
+import { CaptionedPhoto } from "@/components/CaptionedPhoto";
 import { Chip } from "@/components/Chip";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
@@ -486,13 +488,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Тексти дослівно з docs/homepage.md, розділ 7. Секція темна в обох темах, фон на всю ширину
-            екрана: від'ємні поля гасять поля main. Весь текст кольором text, без text-muted. */}
-        <section
+        {/* Тексти дослівно з docs/homepage.md, розділ 7. Фон усієї сторінки тут темно-синій в обох
+            темах. Від'ємні поля гасять поля main: без JS свій фон секції йде на всю ширину екрана.
+            Весь текст кольором text, без text-muted. */}
+        <BackdropSection
           id="about"
           aria-labelledby="about-title"
-          data-theme="dark"
-          className="-mx-4 flex min-h-dvh flex-col justify-center bg-surface px-4 py-section text-text md:-mx-16 md:px-16"
+          className="-mx-4 flex min-h-dvh flex-col justify-center px-4 py-section md:-mx-16 md:px-16"
         >
           <div className="mx-auto grid w-full max-w-page gap-8 lg:grid-cols-2">
             <div className="flex max-w-reading flex-col gap-6">
@@ -516,27 +518,28 @@ export default function Home() {
             {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде.
                 Усі три квадратні: велике на дві колонки рівне двом малим із проміжком. */}
             <div className="order-first grid max-w-reading grid-cols-3 gap-3 self-start md:gap-4 lg:sticky lg:top-section lg:order-none lg:w-full lg:max-w-none">
-              <Image
-                src={aboutPortrait}
+              <CaptionedPhoto
+                image={aboutPortrait}
                 alt="Serhii Orlenko w okularach i niebieskiej bandanie"
+                caption="Serhii Orlenko"
                 sizes="(min-width: 90rem) 27rem, (min-width: 64rem) 30vw, (min-width: 48rem) 24rem, 64vw"
-                className="col-span-2 row-span-2 aspect-portrait w-full rounded-card object-cover"
+                className="col-span-2 row-span-2"
               />
-              <Image
-                src={aboutApron}
+              <CaptionedPhoto
+                image={aboutApron}
                 alt="Serhii w żółtym fartuchu je deser przy drewnianym stoliku"
+                caption="W kawiarni"
                 sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
-                className="aspect-portrait w-full rounded-card object-cover"
               />
-              <Image
-                src={aboutBike}
+              <CaptionedPhoto
+                image={aboutBike}
                 alt="Serhii w kasku rowerowym na pomoście nad wodą"
+                caption="Na rowerze"
                 sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
-                className="aspect-portrait w-full rounded-card object-cover"
               />
             </div>
           </div>
-        </section>
+        </BackdropSection>
       </main>
 
       {/* Окремо від main: відкрите меню робить футер недоступним (Navigation шукає body > footer). */}
