@@ -7,6 +7,8 @@ export interface PricingCardPrice {
   unit: string;
   /** Що входить у цю суму: список із галочками під нею. */
   features: string[];
+  /** Чого тут немає, хоча є в іншому пакеті: хрестик і приглушений текст, у кінці списку. */
+  missing?: string[];
 }
 
 export interface PricingCardProps {
@@ -23,6 +25,29 @@ export interface PricingCardProps {
   priceNote: string;
   /** Клас для зовнішнього елемента. */
   className?: string;
+}
+
+/** Пункт списку: галочка, якщо входить, або хрестик, якщо ні. */
+function Feature({ missing = false, children }: { missing?: boolean; children: string }) {
+  return (
+    <li className={`flex gap-3 text-body ${missing ? "text-text-muted" : "text-text"}`}>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={`size-6 shrink-0 ${missing ? "stroke-text-muted" : "stroke-accent"}`}
+      >
+        <path d={missing ? "M7 7l10 10M17 7L7 17" : "M5 13l5 5L19 7"} />
+      </svg>
+      <span>
+        {missing && <span className="sr-only">Nie obejmuje: </span>}
+        {children}
+      </span>
+    </li>
+  );
 }
 
 /**
@@ -51,7 +76,7 @@ export function PricingCard({
         <h3 className="text-heading text-text">{title}</h3>
         {illustration && <div className="w-full lg:w-2/5 lg:shrink-0">{illustration}</div>}
       </div>
-      {prices.map(({ amount, unit, features }) => (
+      {prices.map(({ amount, unit, features, missing = [] }) => (
         <div key={unit} className="flex flex-col gap-4 border-t border-line pt-6">
           <p className="text-text">
             <span className="text-heading whitespace-nowrap">{amount}</span>{" "}
@@ -62,20 +87,12 @@ export function PricingCard({
           </p>
           <ul className="flex flex-col gap-3">
             {features.map((feature) => (
-              <li key={feature} className="flex gap-3 text-body text-text">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="size-6 shrink-0 stroke-accent"
-                >
-                  <path d="M5 13l5 5L19 7" />
-                </svg>
+              <Feature key={feature}>{feature}</Feature>
+            ))}
+            {missing.map((feature) => (
+              <Feature key={feature} missing>
                 {feature}
-              </li>
+              </Feature>
             ))}
           </ul>
         </div>

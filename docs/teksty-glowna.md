@@ -160,6 +160,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 - 1 większa zmiana w miesiącu
 - Kopie zapasowe i monitoring strony
 - Usuwanie błędów bez dodatkowych opłat
+- ✕ Statystyki odwiedzin strony
 
 \* Ceny netto. Brutto: 369 zł na start i 184,50 zł miesięcznie.
 

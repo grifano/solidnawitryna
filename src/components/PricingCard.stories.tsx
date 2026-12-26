@@ -26,7 +26,7 @@ _Картка пакета в Cennik: назва, ціна за старт і м
 | --- | --- | --- |
 | \`title\` | назва пакета, \`h3\` (обов'язковий) | немає |
 | \`illustration\` | SVG, \`aspect-cover\`, \`aria-hidden\`: до 1024 над назвою, далі праворуч від неї | немає |
-| \`prices\` | ціни: \`amount\` (сума), \`unit\` (за що), \`features\` (що входить, список із галочками) (обов'язковий) | немає |
+| \`prices\` | ціни: \`amount\` (сума), \`unit\` (за що), \`features\` (що входить, список із галочками), \`missing\` (чого немає, хоча є в іншому пакеті: хрестик і приглушений текст, необов'язковий) (обов'язковий) | немає |
 | \`priceNote\` | netto й brutto, рядок із зірочкою внизу картки (обов'язковий) | немає |
 | \`className\` | клас для зовнішнього елемента | немає |
 
@@ -35,11 +35,11 @@ _Картка пакета в Cennik: назва, ціна за старт і м
 - Сума не переноситься посередині. У тексті між числом і «zł» став нерозривний пробіл.
 - Зірочки біля цін і в нижньому рядку картка ставить сама.
 - Картка заповнює висоту батька: в одному ряді сітки картки однаково високі, рядок netto й brutto притиснутий донизу.
-- Станів немає: картка не інтерактивна. Галочки й зірочку скрінрідер пропускає.
+- Станів немає: картка не інтерактивна. Галочки й зірочки скрінрідер пропускає, а перед пунктом із хрестиком читає «Nie obejmuje».
 
 ## Токени
 
-- Кольори: \`surface\`, \`line\` (рамка й лінії над цінами), \`text\`, \`text-muted\`, \`accent\` (галочки).
+- Кольори: \`surface\`, \`line\` (рамка й лінії над цінами), \`text\`, \`text-muted\`, \`accent\` (галочки); хрестик і його текст \`text-muted\`.
 - Текст: \`text-heading\` (назва й сума), \`text-lead\` (за що), \`text-caption\` (netto й brutto), \`text-body\` (список).
 - Радіус: \`rounded-card\`.
 - Відступи: \`p-4\`, від 768 \`p-6\`, від 1024 \`p-8\`; між частинами \`gap-6\`, під ціною \`gap-4\`, у списку \`gap-3\`.
@@ -60,7 +60,7 @@ import { PricingCard } from "@/components/PricingCard";
   illustration={<EditIllustration />}
   prices={[
     { amount: "300\\u00a0zł", unit: "na start", features: ["Projekt i wdrożenie strony"] },
-    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie", features: ["1 większa zmiana w miesiącu"] },
+    { amount: "+\\u00a0150\\u00a0zł", unit: "miesięcznie", features: ["1 większa zmiana w miesiącu"], missing: ["Statystyki odwiedzin strony"] },
   ]}
   priceNote="Ceny netto. Brutto: …"
 />
@@ -81,7 +81,7 @@ import { PricingCard } from "@/components/PricingCard";
       },
       description: "Ілюстрація (SVG)",
     },
-    prices: { control: "object", description: "Ціни: сума, за що вона і що в неї входить" },
+    prices: { control: "object", description: "Ціни: сума, за що вона, що в неї входить (features) і чого немає (missing)" },
     priceNote: { control: "text", description: "Netto й brutto, рядок унизу картки" },
     className: { control: false },
   },

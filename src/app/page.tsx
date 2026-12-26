@@ -202,6 +202,7 @@ const plans = [
           "Kopie zapasowe i monitoring strony",
           "Usuwanie błędów bez dodatkowych opłat",
         ],
+        missing: ["Statystyki odwiedzin strony"],
       },
     ],
     priceNote: "Ceny netto. Brutto: 369\u00a0zł na start i 184,50\u00a0zł miesięcznie.",
