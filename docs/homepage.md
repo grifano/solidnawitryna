@@ -203,10 +203,6 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
 
-**Chips (o mnie):** Mieszkam w Koszalinie · Pochodzę z Ukrainy · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Ponad 3 lata w projektowaniu stron · Product designer
-
-**Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
-
 **Фото (рішення 26.12.2026):** одне велике й два малих поруч із ним, одне над одним. На кожному короткий підпис на плашці, шрифт наш (DM Sans). Велике — портрет Serhii; малі: за роботою і щось особисте. Фон секції темно-синій (`surface` з Dark) в обох темах.
 
 - **375:** фото над заголовком і текстом: велике ліворуч, два малих праворуч одне над одним. Текст на всю ширину.
@@ -214,10 +210,8 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1024:** текст ліворуч, фото праворуч. Фото стоять на місці (sticky), поки текст прокручується.
 - **1440:** те саме, що на 1024.
 
-**Плашки** (`Chip`, короткі написи в рамці, наприклад «Mieszkam w Koszalinie» чи «Rower») ⚠ 7.1: під абзацами, на 1024 і 1440 у лівій колонці. Спершу факти, під ними «по роботі», між групами 24 px, без видимих підписів; скрінрідер читає назви груп.
-
-**Компоненти:** `Chip` ×12 (7 + 5).
-**Бракує:** варіанта `Chip` з кольором `text` (зараз `text-muted`), фото з підписом на плашці, двох малих фото, трьох підписів польською, теми Dark для окремої секції, зміни фону сторінки.
+**Компоненти:** готових немає. Плашок `Chip` тут немає (рішення 26.12.2026).
+**Бракує:** фото з підписом на плашці, двох малих фото, трьох підписів польською, теми Dark для окремої секції, зміни фону сторінки.
 
 ## 8. FAQ · id: `faq`
 
@@ -337,8 +331,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **7. O mnie**
 
-- 7.1. Місце плашок — пропозиція, чекає на «так» Сергія.
-- 7.2. Якщо на 375 вміст вищий за екран, секція росте разом із ним: висота мінімальна, а не фіксована.
+- 7.1. Якщо на 375 вміст вищий за екран, секція росте разом із ним: висота мінімальна, а не фіксована.
 
 **9. Formularz**
 

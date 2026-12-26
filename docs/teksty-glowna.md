@@ -151,17 +151,13 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 7. O mnie
 
-Три справжні фото поруч із текстом (підписи до них напишемо, коли будуть фото). Основний текст до 80 слів; факти про мене й особисте — компонентом `Chip` (два ряди), щоб не розтягувати абзаци.
+Три справжні фото поруч із текстом (підписи до них напишемо, коли будуть фото). Основний текст до 80 слів. Плашок із фактами й захопленнями немає (рішення 26.12.2026).
 
 **H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
 **Akapit 1:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
 
 **Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
-
-**Chips (o mnie):** Mieszkam w Koszalinie · Pochodzę z Ukrainy · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Ponad 3 lata w projektowaniu stron · Product designer
-
-**Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
 
 ---
 
