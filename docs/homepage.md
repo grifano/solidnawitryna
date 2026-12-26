@@ -45,7 +45,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Рух слова (рішення 26.12.2026):** слово кольором `accent`, без дужок, друкується по літері з кареткою в темпі ease in-out (починає, коли заставка піднялася), стоїть 1 секунду, стирається, і друкується наступне. Один прохід по списку, на останньому слові зупиняється (WCAG 2.2.2). Кома стоїть одразу за словом. Місце під найдовше слово зарезервоване, тож рядки нижче не стрибають. Скрінрідер читає всі слова переліком; без JS і при `motion-reduce` стоїть перше слово.
 
-**Lead:** Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w ciągu doby.
+**Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty możesz skupić się na klientach. Odzywam się w ciągu doby.
 
 **Przycisk:** Napisz, czego potrzebujesz · **link obok:** Zobacz realizacje
 
@@ -56,17 +56,17 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 ## 3. Usługi · id: `services`
 
-**H2:** Projektuję i wdrażam stronę twojej firmy, a potem się nią opiekuję
+**H2:** Strona internetowa dla firmy wraz ze stałą opieką
 
-**Lead:** Prostą stronę zwykle oddaję w jeden dzień, większy projekt w tydzień lub dwa.
+**Lead:** Prosta strona jest zwykle gotowa w jeden dzień, większy projekt zajmuje tydzień lub dwa.
 
 Три широкі рядки один під одним (рішення 26.12.2026, замість трьох карток). У кожному: ілюстрація, назва з описом, мініатюри проєктів. Мініатюра веде на кейс; сам рядок не натискається, своєї кнопки не має.
 
-**Wiersz 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować. · мініатюри: Fresno Samurai Arts, C-Octopus, SimplePrint
+**Wiersz 1 — Strona firmy:** Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować. · мініатюри: Fresno Samurai Arts, C-Octopus, SimplePrint
 
-**Wiersz 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu. · мініатюри: C-Octopus, SimplePrint
+**Wiersz 2 — Logo na start:** Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową. · мініатюри: C-Octopus, SimplePrint
 
-**Wiersz 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa. · без мініатюр: проєкту з такою опікою ще немає
+**Wiersz 3 — Opieka po starcie:** Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Pozycjonowanie to osobna usługa. · без мініатюр: проєкту з такою опікою ще немає
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -79,13 +79,13 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **H2:** Projekty dla firm z USA i Izraela
 
-**Lead:** Doświadczenie z tych projektów przenoszę teraz na pracę z lokalnymi firmami w Polsce.
+**Lead:** Doświadczenie zdobyte przy tych projektach wykorzystuję teraz we współpracy z firmami w Polsce.
 
-**Karta 1 — Fresno Samurai Arts:** Strona kalifornijskiej szkoły sztuk walki. Klient miał logo i teksty, a ja zaprojektowałem i wdrożyłem całą stronę na Webflow w 2–3 tygodnie.
+**Karta 1 — Fresno Samurai Arts:** Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.
 
-**Karta 2 — C-Octopus:** Izraelska firma, która dostarcza monitoring wideo dla zakładów produkcyjnych. Przygotowałem kilka propozycji nowej marki, a na tej, którą wybrał klient, zbudowałem stronę.
+**Karta 2 — C-Octopus:** Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.
 
-**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Przygotowałem identyfikację wizualną z logo i zaprojektowałem stronę z katalogiem produktów.
+**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.
 
 Кнопки в секції немає: кожна картка веде на кейс.
 
@@ -104,9 +104,9 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Eyebrow:** Opinie klientów (лишаємо; єдиний eyebrow на сторінці, рішення 6.12.2026)
 
-**H2:** Co mówią ci, którzy już ze mną pracowali
+**H2:** Jak klienci oceniają współpracę ze mną
 
-**Lead:** Opinie z platformy Upwork, przetłumaczone na polski. Oryginał każdej opinii można rozwinąć pod tłumaczeniem.
+**Lead:** Opinie pochodzą z platformy Upwork i zostały przetłumaczone na język polski. Oryginał możesz rozwinąć pod każdym tłumaczeniem.
 
 **Chips:** 100% Job Success na Upwork · 39 zrealizowanych projektów
 
@@ -146,13 +146,13 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 ## 7. O mnie · id: `about`
 
-**H2:** Jestem Serhii, projektuję strony dla firm z całej Polski
+**H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit 1:** Kiedyś sam prowadziłem kawiarnię, więc wiem, że własna firma potrafi zająć cały dzień i na stronę zwykle nie zostaje już czasu. Projektuję dla szkół, studiów, gabinetów i warsztatów, a także dla każdej innej firmy, która potrzebuje pomocy ze stroną.
+**Akapit 1:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
 
-**Akapit 2:** Nie jestem agencją, za to zawsze rozmawiasz bezpośrednio ze mną. Poprawkę w tekście albo nowe zdjęcie wprowadzam w dzień lub dwa. Korzystam z AI, więc nie ograniczają mnie szablony kreatorów stron, a strona robi to, czego potrzebuje twoja firma.
+**Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
 
-**Chips (o mnie):** Mieszkam w Koszalinie · Urodzony w Ukrainie · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Projektuję od ponad 3 lat · Product designer
+**Chips (o mnie):** Mieszkam w Koszalinie · Pochodzę z Ukrainy · W Polsce od 2015 roku · Polskie obywatelstwo i korzenie · Polski, angielski, ukraiński · Ponad 3 lata w projektowaniu stron · Product designer
 
 **Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
 
@@ -165,11 +165,11 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 ## 8. FAQ · id: `faq`
 
-Нова секція (рішення 26.12.2026). Тексти — `docs/teksty-glowna.md`, розділ 8 (чернетка 26.12), факти тільки з `docs/monetyzacja.md`. У меню пункту немає.
+Нова секція (рішення 26.12.2026). Тексти — `docs/teksty-glowna.md`, розділ 8, факти тільки з `docs/monetyzacja.md`. У меню пункту немає.
 
-**H2:** Zanim napiszesz
+**H2:** Pytania o współpracę
 
-**Питання:** Kiedy strona będzie gotowa? · Mam już domenę. Co z nią? · Do kogo należy strona? · A jeśli zrezygnuję wcześniej? · Jak zgłosić zmianę na stronie? · Czy strona będzie pierwsza w Google?
+**Питання:** Ile trwa przygotowanie strony? · Co z domeną, którą już mam? · Kto jest właścicielem strony? · Czy mogę zrezygnować przed upływem roku? · Jak zgłosić zmianę na stronie? · Czy strona będzie na pierwszym miejscu w Google?
 
 **Поведінка:** відкрите лише одне питання, перше відкрите одразу. Натискається весь рядок питання; плюс праворуч перетворюється на хрестик. Між питаннями лінія `line`. Залитої кнопки немає, лише посилання на форму в ліді.
 
@@ -182,7 +182,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **H2:** Napisz, czego potrzebujesz
 
-**Lead:** Wystarczy kilka zdań o twojej firmie i o tym, co nowa strona ma dla niej zmienić. Szczegóły ustalimy razem.
+**Lead:** Opisz w kilku zdaniach swoją firmę i to, czego oczekujesz od nowej strony. Szczegóły ustalimy wspólnie.
 
 **Поля** (мітки над полями, без підказок усередині): Imię · Adres e-mail · Wiadomość (до 1000 знаків).
 
@@ -278,7 +278,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 **8. FAQ**
 
 - Компоненти: новий акордеон (`<details name>`, працює без JS).
-- Тексти — чернетка, чекають затвердження.
+- Тексти затверджено 26.12.2026.
 
 **9. Formularz**
 
