@@ -17,13 +17,13 @@ export interface AccordionProps {
 }
 
 const summary =
-  "flex cursor-pointer list-none items-start justify-between gap-4 rounded-card py-6 " +
+  "flex cursor-pointer list-none items-start justify-between gap-4 rounded-card py-4 md:py-6 " +
   "text-lead-strong text-text marker:hidden hover:text-accent " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition-colors duration-150 ease-out motion-reduce:transition-none";
 
 /**
- * Питання, що розгортаються: відкрите лише одне. Рідний `<details name>`, тому працює без JS,
+ * Картка з питаннями, що розгортаються: відкрите лише одне. Рідний `<details name>`, тому працює без JS,
  * а згорнуті відповіді лишаються в HTML: їх знаходять пошук на сторінці й Google.
  * Плавна висота — клас `accordion-item` у globals.css.
  */
@@ -31,13 +31,21 @@ export function Accordion({ items, defaultOpen = 0, className }: AccordionProps)
   const name = useId();
 
   return (
-    <div className={["font-sans", className].filter(Boolean).join(" ")}>
+    /* Поля разом із відступом рядка дають ті самі 16, 24 і 32 px, що в PricingCard. */
+    <div
+      className={[
+        "rounded-card border border-line bg-surface px-4 font-sans md:px-6 lg:px-8 lg:py-2",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {items.map(({ question, answer }, i) => (
         <details
           key={question}
           name={name}
           open={i === defaultOpen}
-          className="accordion-item group/item border-b border-line first:border-t"
+          className="accordion-item group/item border-b border-line last:border-b-0"
         >
           <summary className={summary}>
             <h3>{question}</h3>
@@ -54,7 +62,7 @@ export function Accordion({ items, defaultOpen = 0, className }: AccordionProps)
               </svg>
             </span>
           </summary>
-          <div className="pr-8 pb-6 text-body text-text-muted">{answer}</div>
+          <div className="pb-4 text-body text-text md:pr-8 md:pb-6">{answer}</div>
         </details>
       ))}
     </div>
