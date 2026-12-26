@@ -358,10 +358,11 @@ export default function Home() {
             </ul>
           </div>
 
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* items-start: кожна картка своєї висоти, розгорнутий оригінал не розтягує сусідні. */}
+          <ul className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t, i) => (
               /* 768–1023: дві колонки, третя картка займає весь ряд, щоб не лишати дірки. */
-              <li key={t.name} className="flex md:last:col-span-2 lg:last:col-span-1">
+              <li key={t.name} className="md:last:col-span-2 lg:last:col-span-1">
                 <TestimonialCard
                   {...t}
                   translated
