@@ -15,13 +15,19 @@ export type RotatingWordProps = {
   className?: string;
 };
 
-/* Темп друку, мс на літеру: стирання швидше за набір. */
+/* Середній темп друку, мс на літеру: стирання швидше за набір. */
 const TYPE_MS = 90;
 const ERASE_MS = 45;
 
+/* Ease in-out: перші й останні літери слова йдуть повільніше, середні швидше. */
+const timeAt = (p: number) =>
+  p < 0.5 ? Math.sqrt(p / 2) : 1 - Math.sqrt((1 - p) / 2);
+const easedDelay = (step: number, count: number, perLetter: number) =>
+  count * perLetter * (timeAt((step + 1) / count) - timeAt(step / count));
+
 /**
- * RotatingWord: слово в реченні друкується по літері, стоїть, стирається, і друкується
- * наступне. Один прохід по списку, на останньому слові рух зупиняється й каретка зникає.
+ * RotatingWord: слово в реченні друкується по літері (темп ease in-out), стоїть, стирається,
+ * і друкується наступне. Один прохід по списку, на останньому слові рух зупиняється й каретка зникає.
  * Місце під найдовше слово зарезервоване, тож текст навколо не стрибає. Став його в кінець
  * рядка: тоді запас ширини — це просто порожнє місце праворуч.
  * Скрінрідер читає всі слова одним переліком; анімована копія прихована (aria-hidden).
@@ -69,7 +75,14 @@ export function RotatingWord({
         setLength(length + 1);
       }
     };
-    const delay = erasing ? ERASE_MS : typed ? interval : TYPE_MS;
+    const count = word.length;
+    const delay = erasing
+      ? length > 0
+        ? easedDelay(count - length, count, ERASE_MS)
+        : ERASE_MS
+      : typed
+        ? interval
+        : easedDelay(length, count, TYPE_MS);
     /* setInterval, а не setTimeout: у прихованій вкладці крок пропускаємо й пробуємо знову. */
     const id = window.setInterval(() => {
       if (!document.hidden) step();
