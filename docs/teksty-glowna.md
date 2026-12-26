@@ -1,6 +1,6 @@
-# Teksty strony głównej — wersja 5.1
+# Teksty strony głównej — wersja 5.2
 
-Dec 20, 2026 (v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
+Dec 26, 2026 (v5.2: Usługi рядками, чернетка FAQ; v5.1: правки за аналізом текстів — кома в H1, Cennik, Opinie, O mnie; v5: картки Usługi 2–3, Cennik, chips O mnie — чернетка на затвердження) · склад і порядок секцій — у `docs/plan.md`, голос і звертання — у `docs/brand-voice.md`
 
 Тут лише затверджені тексти. Решту секцій пишемо далі по одній і додаємо сюди, коли затвердимо.
 
@@ -10,13 +10,14 @@ Dec 20, 2026 (v5.1: правки за аналізом текстів — ком
 | --- | --- | --- |
 | 1 | Навігація | меню: Usługi, Realizacje, Cennik, O mnie, Kontakt |
 | 2 | Hero | затверджено, нижче (у коді) |
-| 3 | Usługi | затверджено; картки 2–3 — чернетка 20.12 |
+| 3 | Usługi | затверджено; рядки 2–3 — чернетка 20.12 |
 | 4 | Realizacje | затверджено, нижче |
 | 5 | Opinie | затверджено, нижче (у коді) |
 | 6 | Cennik | чернетка 20.12, нижче |
 | 7 | O mnie | затверджено; chips — чернетка 20.12 |
-| 8 | Formularz | затверджено, нижче |
-| 9 | Stopka | затверджено, нижче (дані JDG і пошта — заглушки) |
+| 8 | FAQ | чернетка 26.12, нижче |
+| 9 | Formularz | затверджено, нижче |
+| 10 | Stopka | затверджено, нижче (дані JDG і пошта — заглушки) |
 
 ---
 
@@ -38,19 +39,19 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 ## 3. Usługi
 
-Три картки, як у плані. Технічне (SEO, оновлення, бекапи, безпека) стоїть у картці «Opieka po starcie», а не окремим рядком. Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема послуга. До 80 слів на весь блок.
+Три широкі рядки, як у плані (рішення 26.12.2026). Технічне (SEO, оновлення, бекапи, безпека) стоїть у рядку «Opieka po starcie», а не окремо. Позицій у Google не обіцяємо: технічну основу роблю, а просування — окрема послуга. До 80 слів на весь блок.
 
 **H2:** Projektuję i wdrażam stronę twojej firmy, a potem się nią opiekuję
 
 **Lead:** Prostą stronę zwykle oddaję w jeden dzień, większy projekt w tydzień lub dwa.
 
-**Karta 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować.
+**Wiersz 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować.
 
-**Karta 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
+**Wiersz 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
 
-**Karta 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa.
+**Wiersz 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa.
 
-Картки 2–3 — чернетка 20.12: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
+Рядки 2–3 — чернетка 20.12: логотип тепер у старті (повної айдентики не робимо), опіка — як у Cennik. Рядок про Google прибрано: Search Console є лише в Pakiecie Rozszerzonym.
 
 **Przycisk:** Napisz, czego potrzebujesz
 
@@ -132,7 +133,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 7. O mnie
 
-Справжнє фото поруч із текстом. Основний текст до 80 слів; факти про мене й особисте — компонентом `Chip` (два ряди), щоб не розтягувати абзаци.
+Три справжні фото поруч із текстом (підписи до них напишемо, коли будуть фото). Основний текст до 80 слів; факти про мене й особисте — компонентом `Chip` (два ряди), щоб не розтягувати абзаци.
 
 **H2:** Jestem Serhii, projektuję strony dla firm z całej Polski
 
@@ -146,7 +147,29 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ---
 
-## 8. Formularz
+## 8. FAQ
+
+**Чернетка 26.12, на затвердження.** Факти — з `docs/monetyzacja.md`; якщо умови зміняться, правимо й тут. Цифр із цінами не повторюємо: вони в Cennik.
+
+**H2:** Zanim napiszesz
+
+**Lead:** Tu są odpowiedzi na kilka pytań o współpracę. Jeśli nie ma twojego, [zapytaj w formularzu].
+
+**Kiedy strona będzie gotowa?** Zwykle w tydzień lub dwa od chwili, gdy dostanę od ciebie materiały. Prostą stronę potrafię oddać nawet w jeden dzień.
+
+**Mam już domenę. Co z nią?** Zostaje na twoim koncie, a ja podłączam ją do nowej strony. Poczta w tej domenie dalej działa.
+
+**Do kogo należy strona?** Po 12 opłaconych miesiącach strona i domena są twoje. Wcześniej korzystasz ze strony w ramach opieki. Po roku mogę dalej się nią zajmować, jeśli chcesz.
+
+**A jeśli zrezygnuję wcześniej?** Wystarczy, że dasz mi znać miesiąc wcześniej. Strona przestanie wtedy działać, a domenę przekażę tobie. Możesz też zatrzymać stronę, jeśli dopłacisz za miesiące, które zostały do końca 12-miesięcznej umowy.
+
+**Jak zgłosić zmianę na stronie?** Napisz mi, co poprawić, na przykład godziny otwarcia, cenę albo zdjęcie. Zwykle wprowadzam to w dzień lub dwa.
+
+**Czy strona będzie pierwsza w Google?** Tego nie obiecuję, bo o kolejności decyduje Google. Dbam o to, żeby łatwo było cię tam znaleźć, a pozycjonowanie to osobna usługa.
+
+---
+
+## 9. Formularz
 
 **H2:** Napisz, czego potrzebujesz
 
@@ -174,7 +197,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ---
 
-## 9. Stopka
+## 10. Stopka
 
 Посилання на LinkedIn, Behance й Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. Адресу пошти й рік підставити справжні. Дані JDG — дослівно як у CEIDG (ті самі, що в політиці конфіденційності й RODO під формою).
 

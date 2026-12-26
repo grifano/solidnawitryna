@@ -1,6 +1,6 @@
 # Головна solidnawitryna.pl — опис сторінки
 
-Dec 6, 2026 · зведено з `docs/plan.md` (склад секцій), `docs/teksty-glowna.md` (тексти) і [таблиці поведінки](https://docs.google.com/spreadsheets/d/1ifeZ1eBCdNBE2pS3n13bf054QHR5NuNoSDn_cczjYEA/edit) (375, 768, 1024, 1440). Рішення 6.12.2026; тексти звірено з v5.1 20.12.2026.
+Dec 6, 2026 · зведено з `docs/plan.md` (склад секцій), `docs/teksty-glowna.md` (тексти) і [таблиці поведінки](https://docs.google.com/spreadsheets/d/1ifeZ1eBCdNBE2pS3n13bf054QHR5NuNoSDn_cczjYEA/edit) (375, 768, 1024, 1440). Рішення 6.12.2026; тексти звірено з v5.1 20.12.2026. Оновлено 26.12.2026: рух, колір секцій, рядки Usługi, великі картки Realizacje, три фото, FAQ, форма на картці, меню (референс — hannamokrytska.com). Де опис розходиться з таблицею, діє цей документ.
 
 Тексти тут дослівно з `docs/teksty-glowna.md`; якщо текст змінюється, правимо спершу там.
 
@@ -10,11 +10,37 @@ Dec 6, 2026 · зведено з `docs/plan.md` (склад секцій), `docs
 - **768 і 1024:** поля 64 px (`px-16`), між секціями 96 px.
 - **1440:** як 768, вміст до 1312 px (`max-w-page`) по центру.
 
+**Колір секцій** (рішення 26.12.2026). Коли секція доходить до середини екрана, фон усієї сторінки плавно (600–900 мс) переходить у її колір:
+
+| Секція | Фон |
+| --- | --- |
+| Hero, Usługi | `canvas` |
+| Realizacje | `surface` |
+| Opinie | `canvas` |
+| Cennik | `surface` |
+| O mnie | `accent` (єдина повністю синя) |
+| FAQ | `canvas` |
+| Formularz | `surface` |
+| Stopka | `canvas` |
+
+- На `surface` картки й поля мають заливку `canvas`, щоб не зливалися з фоном.
+- На `accent` увесь текст, рамки й фокус-кільце — `canvas`. `text-muted` і `danger` там не читаються (контраст близько 1,3 : 1 і нижче), а `canvas` на `accent` має понад 6 : 1 у Dark і Light.
+- Без JS кожна секція просто має свій фон. При `motion-reduce` колір змінюється без переходу.
+
+**Курсор** (рішення 26.12.2026). Лише для миші (`hover: hover` і `pointer: fine`), на телефоні його немає.
+
+- Поруч зі звичайним курсором їде маленька крапка `accent` (на O mnie — `canvas`). Звичайний курсор не ховаємо.
+- Над карткою кейсу чи мініатюрою проєкту крапка виростає в коло з написом «Zobacz», пульсує 2–3 рази й стоїть спокійно. Нова картка — пульсація знову.
+- Над вимкненою карткою (кейсу ще немає) лишається крапкою.
+- Це прикраса (`aria-hidden`, кліків не ловить): посиланням є сама картка. При `motion-reduce` коло з'являється без росту й пульсації.
+
 ## 1. Навігація · id: — (не секція; у коді `header`)
 
 **Зміст:** лого (веде на `#top`), фото й «by Serhii Orlenko», меню з п'яти пунктів: Usługi → `#services`, Realizacje → `#cases`, Cennik → `#pricing`, O mnie → `#about`, Kontakt → `#form`.
 
-- **375:** лого зліва, кнопка «Menu» справа. Меню відкривається на весь екран поверх сторінки. Фото й «by Serhii Orlenko» стоять унизу відкритого меню. Закривається кнопкою, Escape або вибором пункту.
+**Відкрите меню (до 1024 px, рішення 26.12.2026):** розкривається колом від кнопки «Menu» на весь екран (600–900 мс). Пункти великі, виїжджають знизу по черзі. Унизу екрана — кнопка «Napisz, czego potrzebujesz» (веде до форми й закриває меню) і пошта (`mailto:`). LinkedIn, Behance й Upwork тут немає: вони лише у футері. Поки меню відкрите, сторінка не прокручується. При `motion-reduce` меню відкривається одразу.
+
+- **375:** лого зліва, кнопка «Menu» справа. Унизу відкритого меню: кнопка на всю ширину, пошта, фото й «by Serhii Orlenko». Закривається кнопкою, Escape або вибором пункту.
 - **768:** як на 375, але фото й «by Serhii Orlenko» стоять біля лого в шапці, у меню їх немає.
 - **1024:** пункти меню в рядок праворуч, кнопки «Menu» немає.
 - **1440:** як на 1024, шапка не ширша за сторінку.
@@ -26,6 +52,8 @@ Dec 6, 2026 · зведено з `docs/plan.md` (склад секцій), `docs
 **H1:** Strona dla [mechaników], o którą nie musisz się martwić
 
 Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuatorów, lektorów, szkół jazdy
+
+**Рух слова (рішення 26.12.2026):** слово в дужках друкується по літері з кареткою, стоїть близько 2 секунд, стирається, і друкується наступне. Один прохід по списку, на останньому слові зупиняється (WCAG 2.2.2). Дужка й кома стоять одразу за словом. Місце під найдовше слово зарезервоване, тож рядки нижче не стрибають. Скрінрідер читає всі слова переліком; без JS і при `motion-reduce` стоїть перше слово.
 
 **Lead:** Ty zajmujesz się klientami, a ja zajmuję się twoją stroną. Odzywam się w ciągu doby.
 
@@ -42,17 +70,19 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Lead:** Prostą stronę zwykle oddaję w jeden dzień, większy projekt w tydzień lub dwa.
 
-**Karta 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować.
+Три широкі рядки один під одним (рішення 26.12.2026, замість трьох карток). У кожному: ілюстрація, назва з описом, мініатюри проєктів. Мініатюра веде на кейс; сам рядок не натискається, своєї кнопки не має.
 
-**Karta 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu.
+**Wiersz 1 — Strona firmy:** Twoi klienci od razu widzą, czym się zajmujesz i jak się z tobą skontaktować. · мініатюри: Fresno Samurai Arts, C-Octopus, SimplePrint
 
-**Karta 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa.
+**Wiersz 2 — Logo na start:** Jeśli firma nie ma jeszcze logo, przygotuję proste logo, kolory i czcionkę. To jest w cenie startu. · мініатюри: C-Octopus, SimplePrint
+
+**Wiersz 3 — Opieka po starcie:** Po starcie dalej dbam o stronę. Przejmuję aktualizacje i kopie zapasowe, pilnuję też, żeby strona działała. Pozycjonowanie to osobna usługa. · без мініатюр: проєкту з такою опікою ще немає
 
 **Przycisk:** Napisz, czego potrzebujesz
 
-- **375:** три картки одна під одною. Технічне (безпека, оновлення, бекапи, SEO) стоїть у картці «Opieka po starcie», окремого рядка під картками немає.
-- **768:** як на 375.
-- **1024:** три в ряд.
+- **375:** рядок стає карткою: ілюстрація зверху, під нею назва, опис і мініатюри в ряд. Кнопка під рядками на всю ширину. Технічне (безпека, оновлення, бекапи, SEO) — у рядку «Opieka po starcie».
+- **768:** ілюстрація ліворуч, праворуч назва, опис і мініатюри під ним. Кнопка за шириною тексту.
+- **1024:** усе в один ряд: ілюстрація, назва з описом, мініатюри праворуч.
 - **1440:** як на 1024.
 
 ## 4. Realizacje · id: `cases`
@@ -69,10 +99,14 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 Кнопки в секції немає: кожна картка веде на кейс.
 
-- **375:** картки одна під одною, обкладинка 4:3 на всю ширину.
-- **768:** як на 375, одна колонка.
-- **1024:** три в ряд.
-- **1440:** як на 1024.
+**Рух (рішення 26.12.2026):** заголовок і лід — перший кадр, далі великі картки в один ряд. Знизу смужка прогресу.
+
+- **375:** заголовок і лід зверху, під ними ряд карток, який гортають пальцем. Картка майже на всю ширину, видно край наступної. Обкладинка 4:3. Вертикальний скрол не перехоплюємо.
+- **768:** як на 375, видно півтори-дві картки.
+- **1024:** секція закріплюється на екрані, і під час скролу вниз ряд їде вбік: заголовок, Fresno, C-Octopus, SimplePrint. Після останньої картки сторінка їде далі. Над карткою курсор «Zobacz».
+- **1440:** як на 1024, картки більші.
+- **Клавіатура:** Tab веде по картках, картка у фокусі сама заїжджає в екран.
+- **Без JS і при `motion-reduce`:** секція не закріплюється, ряд гортається вбік звичайною прокруткою.
 
 ## 5. Opinie · id: `reviews`
 
@@ -118,12 +152,29 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Chips (po pracy):** Podróże · Muzyka i gitara · Rower · Gry z dziećmi · Psychologia
 
-- **375:** фото над текстом, текст на всю ширину. Портрет 1:1, близько 343 px.
+**Фото (рішення 26.12.2026):** одне велике й два малих поруч із ним, одне над одним. На кожному короткий підпис на плашці, шрифт наш (DM Sans). Велике — портрет Serhii; малі: за роботою і щось особисте. Фон секції `accent`.
+
+- **375:** фото над текстом: велике ліворуч, два малих праворуч. Текст на всю ширину.
 - **768:** як на 375, текст і фото не ширші за 576 px.
-- **1024:** текст ліворуч, фото праворуч.
+- **1024:** текст ліворуч, фото праворуч. Фото стоять на місці (sticky), поки текст прокручується.
 - **1440:** як на 1024.
 
-## 8. Formularz · id: `form` (пункт меню «Kontakt»)
+## 8. FAQ · id: `faq`
+
+Нова секція (рішення 26.12.2026). Тексти — `docs/teksty-glowna.md`, розділ 8 (чернетка 26.12), факти тільки з `docs/monetyzacja.md`. У меню пункту немає.
+
+**H2:** Zanim napiszesz
+
+**Питання:** Kiedy strona będzie gotowa? · Mam już domenę. Co z nią? · Do kogo należy strona? · A jeśli zrezygnuję wcześniej? · Jak zgłosić zmianę na stronie? · Czy strona będzie pierwsza w Google?
+
+**Поведінка:** відкрите лише одне питання, перше відкрите одразу. Натискається весь рядок питання; плюс праворуч перетворюється на хрестик. Між питаннями лінія `line`. Залитої кнопки немає, лише посилання на форму в ліді.
+
+- **375:** заголовок і лід, під ними питання на всю ширину.
+- **768:** як на 375.
+- **1024:** заголовок і лід ліворуч, питання праворуч.
+- **1440:** як на 1024.
+
+## 9. Formularz · id: `form` (пункт меню «Kontakt»)
 
 **H2:** Napisz, czego potrzebujesz
 
@@ -137,14 +188,16 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **Pod przyciskiem (RODO):** Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do odpowiedzi na twoją wiadomość. Więcej w [polityce prywatności].
 
-**Помилки й повідомлення** — дослівно з таблиці в `docs/teksty-glowna.md`, розділ 8: порожні поля, формат пошти, понад 1000 знаків, успіх, збій.
+**Помилки й повідомлення** — дослівно з таблиці в `docs/teksty-glowna.md`, розділ 9: порожні поля, формат пошти, понад 1000 знаків, успіх, збій.
 
-- **375:** одна колонка: заголовок, лід, поля, кнопка на всю ширину, під нею речення про RODO.
-- **768:** одна колонка, ширина форми до 576 px.
-- **1024:** заголовок і лід ліворуч, форма праворуч.
+**Вигляд (рішення 26.12.2026):** форма стоїть на картці `canvas` (`rounded-card`), фон секції `surface`. Заголовок великий (`text-display` від 768 px). Кнопка на всю ширину картки.
+
+- **375:** одна колонка: заголовок, лід, картка з полями, кнопка, під нею речення про RODO.
+- **768:** одна колонка, ширина форми до 576 px. Imię й Adres e-mail поруч.
+- **1024:** заголовок і лід ліворуч, картка з формою праворуч.
 - **1440:** як на 1024.
 
-## 9. Stopka · id: `footer`
+## 10. Stopka · id: `footer`
 
 **Tekst obok logo:** Projektuję i prowadzę strony firm z całej Polski.
 
@@ -176,21 +229,22 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **1. Навігація**
 
-- Компоненти: `Logo`, `Navigation`.
+- Компоненти: `Logo`, `Navigation`. Зараз панель меню опускається зверху: переробити на коло, додати проп для кнопки й пошти.
 - Фото й «by Serhii Orlenko» внизу відкритого меню до 768 px — проп `panelFooter`.
 
 **2. Hero**
 
-- Компоненти: `Button` (`primary`, `link`), `RotatingWord`, заставка `Intro`.
+- Компоненти: `Button` (`primary`, `link`), `RotatingWord`, заставка `Intro`. Зараз `RotatingWord` міняє слово знизу вгору: переробити на друкування.
 - Неоднозначно: таблиця не описує заставку на 768+ (де знак і фото). Кнопка й посилання на 1024/1440 — лише через «як 768».
 
 **3. Usługi**
 
-- Компоненти: `ServiceCard` ×3, `Button` (`primary`).
+- Компоненти: новий рядок послуги ×3 (замість `ServiceCard`), `Button` (`primary`).
+- Бракує трьох ілюстрацій.
 
 **4. Realizacje**
 
-- Компоненти: `WorkCard` ×3.
+- Компоненти: `WorkCard` ×3 (більший вигляд), новий ряд із закріпленням, новий курсор.
 - Бракує обкладинок Fresno і C-Octopus (у `src/assets` лише `simpleprint-cover.jpeg`).
 - Немає сторінок: кейси. Поки їх немає — `WorkCard disabled` з `disabledReason`.
 
@@ -202,17 +256,22 @@ Słowa w nawiasie: mechaników, fryzjerów, dentystów, szkół tańca, tatuator
 
 **7. O mnie**
 
-- Компоненти: `Chip` (два списки), фото `serhii.jpg` (`aspect-portrait`, `rounded-control`).
+- Компоненти: `Chip` (два списки; на `accent` потрібен варіант із рамкою й текстом `canvas`), три фото. Є лише `serhii.jpg`, бракує двох малих і підписів польською.
 - Неоднозначно: чи мають два ряди плашок видимі підписи; де стоять плашки на 1024 (під абзацами в лівій колонці?).
 
-**8. Formularz**
+**8. FAQ**
+
+- Компоненти: новий акордеон (`<details name>`, працює без JS).
+- Тексти — чернетка, чекають затвердження.
+
+**9. Formularz**
 
 - Компоненти: `FormField` (Imię, Adres e-mail), `Button` (`primary`, відправка), `Button variant="link"` (політика).
 - Бракує: багаторядкового поля для «Wiadomość» (`FormField` вміє лише `input`) і, можливо, лічильника знаків; стану надсилання в `Button` («Wysyłanie…»); повідомлення про успіх чи збій; поля-пастки від спаму (пастка чи Turnstile — не вирішено).
 - Немає сторінки: «polityce prywatności».
 - Адреса tempmail@mail.com тимчасова.
 
-**9. Stopka**
+**10. Stopka**
 
 - Компоненти: `Logo`, `Button` (`primary`), `Button variant="link"` (LinkedIn, Behance, Upwork у новій вкладці, `mailto:`, Polityka prywatności).
 - Розкладку дописано за планом (рішення 6.12.2026): таблиця не описувала лого з текстом, дані JDG і нижню смугу, а Polityka prywatności ставила серед посилань на профілі. Рядок футера в таблиці поведінки оновлено так само.
