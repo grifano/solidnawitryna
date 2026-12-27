@@ -13,6 +13,7 @@ import { Button } from "@/components/Button";
 import { ErrorText, FormField } from "@/components/FormField";
 import { TextLink } from "@/components/TextLink";
 import { submitContactForm } from "./actions";
+import { PlaneFlyby } from "./FormIllustration";
 import {
   FIELDS,
   INITIAL_STATE,
@@ -237,8 +238,9 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
           <div
             ref={successRef}
             data-form-sent
-            className="scroll-mt-section flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface px-4 py-8 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:px-6 lg:px-8 starting:opacity-0"
+            className="relative flex scroll-mt-section flex-col items-center justify-center gap-6 overflow-hidden rounded-card border border-line bg-surface px-4 py-8 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:px-6 lg:px-8 starting:opacity-0"
           >
+            <PlaneFlyby />
             <svg
               viewBox="0 0 120 120"
               fill="none"
@@ -246,11 +248,11 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="size-16 stroke-accent"
+              className="relative size-16 stroke-accent"
             >
               <path d="M22 64l26 26 50-56" pathLength="1" className="success-check" />
             </svg>
-            <p className="max-w-reading text-lead-strong text-balance">{TEXT.success}</p>
+            <p className="relative max-w-reading text-lead-strong text-balance">{TEXT.success}</p>
           </div>
         )}
       </div>

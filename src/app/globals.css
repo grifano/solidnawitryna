@@ -450,10 +450,16 @@ main :has(> [data-pinned]) {
  * Літачок в ілюстрації форми (src/app/FormIllustration.tsx) відлітає, коли з'явилася картка успіху.
  * Пауза 400 мс, поки сторінка докручується, далі 1000 мс: трохи назад і за край вправо вгору.
  * Один раз, назад не повертається. Відстані в одиницях viewBox. При motion-reduce стоїть.
+ * До 1024 px ілюстрації немає: менший літачок пролітає через саму картку за 1200 мс.
+ * Зміщення в пікселях, а не у відсотках: так він на будь-якій ширині летить туди, куди дивиться ніс.
  */
 @media (prefers-reduced-motion: no-preference) {
   #form:has([data-form-sent]) .form-plane {
     animation: form-plane-leave 1000ms 400ms forwards;
+  }
+
+  .form-plane-flyby {
+    animation: form-plane-flyby 1200ms ease-in-out 400ms both;
   }
 }
 
@@ -469,5 +475,15 @@ main :has(> [data-pinned]) {
 
   100% {
     transform: translate(290px, -258px);
+  }
+}
+
+@keyframes form-plane-flyby {
+  from {
+    transform: translate(-220px, 196px);
+  }
+
+  to {
+    transform: translate(220px, -196px);
   }
 }
