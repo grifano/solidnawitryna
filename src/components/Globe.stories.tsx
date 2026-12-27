@@ -12,9 +12,13 @@ const meta = {
       </div>
     ),
   ],
-  args: { spin: true, className: "size-64" },
+  args: { spin: true, tilt: 23, className: "size-64" },
   argTypes: {
     spin: { control: "boolean", description: "Обертати меридіани" },
+    tilt: {
+      control: { type: "range", min: -45, max: 45, step: 1 },
+      description: "Нахил кулі в градусах за годинниковою стрілкою; 0 — рівно",
+    },
     className: { control: "text", description: "Розмір і положення" },
   },
   parameters: {
@@ -30,6 +34,7 @@ _Декоративний глобус: товсті округлі лінії \
 | --- | --- | --- |
 | \`className\` | розмір і положення (\`size-32\`, \`w-full\`) | немає |
 | \`spin\` | обертати меридіани | \`true\` |
+| \`tilt\` | нахил у градусах за годинниковою стрілкою, 0 — рівно | \`23\` (як земна вісь) |
 
 ## Поведінка
 
@@ -59,3 +64,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Static: Story = { args: { spin: false } };
+export const Upright: Story = { args: { tilt: 0 } };
