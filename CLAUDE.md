@@ -128,6 +128,14 @@
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/…"`), не з `public`.
 - Після змін у компонентах оновлюй його історію (Controls) і документацію в Storybook. Новий компонент: одразу історія й docs, потім рядок у розділі «Компоненти».
 
+## Форма заявки
+
+- Секція `form` на головній: `src/app/ContactForm.tsx`, тексти й перевірки в `src/app/contact-form.ts`.
+- Серверна функція `submitContactForm` у `src/app/actions.ts`: пастка для ботів, перевірка полів, надсилання. Лист надсилає `src/app/send-contact-email.ts` через Resend (простий текст, `replyTo` — пошта відвідувача).
+- Змінні: `RESEND_API_KEY`, `CONTACT_EMAIL_TO` (куди) і необов'язкова `CONTACT_EMAIL_FROM` (від кого; без неї тестовий відправник Resend). Лежать у `.env.local` і у Vercel, пояснення в `.env.example`.
+- Файли `.env*` не читаємо й не показуємо, крім `.env.example`.
+- Успіх показуємо, лише коли Resend прийняв лист. Помилку пишемо в `console.error` на сервері без ключа й без даних заявки.
+
 ## Посилання
 
 - План сайту: `docs/plan.md`
