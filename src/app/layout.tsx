@@ -9,6 +9,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "SolidnaWitryna",
   description: "Strona, o którą nie trzeba się martwić.",
+  // Поки сайт без свого домену, у Google його не показуємо (рішення 27.12.2026).
+  // Прибрати, коли підключимо solidnawitryna.pl, інакше Google сайт не знайде.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
