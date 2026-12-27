@@ -20,11 +20,12 @@ interface FormFieldBaseProps {
    * Слово «Błąd:» перед текстом компонент додає сам, його чує лише скрінрідер.
    */
   error?: string;
-  /** Підказка під полем (наприклад, ліміт знаків). Поки в полі є помилка, замість неї стоїть текст помилки. */
+  /** Підказка під полем (наприклад, формат). Поки в полі є помилка, замість неї стоїть текст помилки. */
   hint?: string;
   /**
-   * Ліміт знаків, діє лише з `multiline`: праворуч під полем з'являється лічильник, скільки знаків
-   * лишилося. Друкувати понад ліміт можна, число стає від'ємним; помилку показує форма через `error`.
+   * Ліміт знаків, діє лише з `multiline`: під полем з'являється лічильник, скільки знаків лишилося.
+   * Стоїть ліворуч, нижче за підказку чи помилку. Друкувати понад ліміт можна, число стає
+   * від'ємним; помилку показує форма через `error`.
    */
   limit?: number;
   /** Напис перед числом лічильника, разом із двокрапкою. Потрібен разом із `limit`. */
@@ -209,7 +210,7 @@ export function FormField({
         />
       )}
       {(showHint || hasError || hasCounter) && (
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
           {showHint && (
             <p id={hintId} className="font-sans text-caption text-text-muted">
               {hint}
@@ -219,7 +220,7 @@ export function FormField({
           {hasCounter && (
             <p
               id={counterId}
-              className="ml-auto shrink-0 font-sans text-caption whitespace-nowrap text-text-muted tabular-nums"
+              className="font-sans text-caption text-text-muted tabular-nums"
             >
               {counterText(length)}
             </p>

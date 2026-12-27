@@ -184,7 +184,6 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
             <FormField
               {...fieldProps("message")}
               multiline
-              hint={TEXT.messageHint}
               limit={MESSAGE_LIMIT}
               limitLabel={TEXT.messageCounter}
             />

@@ -233,7 +233,6 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 | Мітка: ім'я | Imię |
 | Мітка: пошта | Adres e-mail |
 | Мітка: повідомлення | Wiadomość |
-| Підказка під Wiadomość | Wiadomość może mieć do 1000 znaków. |
 | Лічильник під Wiadomość | Pozostało znaków: {liczba} |
 | Кнопка | Wyślij wiadomość do Serhiiego |
 | Рядок під кнопкою | Odezwę się w ciągu doby. |

@@ -19,7 +19,6 @@ export const TEXT = {
   submitting: "Wysyłanie…",
   underSubmit: "Odezwę się w ciągu doby.",
   success: "Dziękuję za wiadomość. Odezwę się na podany adres e-mail w ciągu doby.",
-  messageHint: "Wiadomość może mieć do 1000 znaków.",
   messageCounter: "Pozostało znaków:",
   summaryTitle: "Uzupełnij lub popraw dane",
   trap: "Не заповнюйте це поле",
