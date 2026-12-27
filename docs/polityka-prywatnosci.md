@@ -2,7 +2,7 @@
 
 Dec 27, 2026 · статус: **на затвердженні**
 
-Текст сторінки `/polityka-prywatnosci` польською. Це юридичний документ, тому він написаний звичайною офіційною мовою польських політик конфіденційності, у третій особі («Administrator», «Użytkownik»), а не голосом марки з `docs/brand-voice.md`. Посилання на неї стоїть під кнопкою форми і у футері.
+Текст сторінки `/polityka-prywatnosci` польською. Це юридичний документ, тому він написаний звичайною офіційною мовою польських політик конфіденційності, у третій особі («Administrator», «Użytkownik»), а не голосом марки з `docs/brand-voice.md`. Посилання на неї стоїть під кнопкою форми і у футері. Сторінка: `src/app/polityka-prywatnosci/page.tsx`; після зміни тексту тут онови його й там. Пошта й дані фірми — у `src/app/company.ts`.
 
 ## Що перевірити перед затвердженням
 
@@ -15,7 +15,7 @@ Dec 27, 2026 · статус: **на затвердженні**
 - [x] **Захист від спаму** — у коді приховане поле-пастка, сторонніх сервісів немає. Пункти про Cloudflare Turnstile прибрано.
 - [ ] **Передача до США** — перевірити на dataprivacyframework.gov, чи Vercel і Resend є в списку EU-US Data Privacy Framework (Resend пише, що є). Якщо ні, підставою лишаються стандартні договірні клаузули, і речення треба поправити.
 - [ ] **Термін зберігання листів** — пропоную 12 місяців від останнього листа, якщо до договору не дійшло. Це моя пропозиція, не вимога закону.
-- [ ] **Логи хостингу** — уточнити, скільки Vercel зберігає логи запитів на моєму тарифі.
+- [x] **Логи хостингу** — на Pro логи доступні 1 день, на Hobby 1 годину ([документація](https://vercel.com/docs/logs/runtime)). У 5.3 стоїть 1 день, бо перед запуском переходимо на Pro.
 - [x] **Аналітика: рішення** — Vercel Web Analytics і Google Search Console, без банера cookies (рішення 27.12.2026). Search Console нічого не ставить на сайт і не збирає даних його відвідувачів через сайт, тож у тексті її немає. Hotjar або подібне можна додати пізніше: тоді спершу банер згоди й нова версія політики.
 - [ ] **Vercel Web Analytics: увімкнути** — у коді компонент уже є (`src/app/layout.tsx`), дані підуть після ввімкнення в проєкті на Vercel і наступної публікації.
 - [ ] **Vercel Web Analytics: термін** — на Pro історія 12 місяців, на Hobby 1 місяць; довше Vercel може зберігати сам ([тарифи](https://vercel.com/docs/analytics/limits-and-pricing)). У 5.5 стоїть 12, бо перед запуском переходимо на Pro.
@@ -63,7 +63,7 @@ Administrator nie wykorzystuje danych do celów marketingowych i nie podejmuje w
 
 1. Dane przekazane za pomocą formularza są przechowywane przez czas prowadzenia korespondencji, a w przypadku niezawarcia umowy — przez 12 miesięcy od dnia ostatniej wiadomości, chyba że Użytkownik wcześniej zażąda ich usunięcia lub wniesie skuteczny sprzeciw.
 2. W przypadku zawarcia umowy okres przechowywania danych określa umowa oraz przepisy prawa, w szczególności przepisy podatkowe i rachunkowe.
-3. Dane techniczne, o których mowa w pkt 3.2, są przechowywane przez dostawcę hostingu przez okres wynikający z jego zasad, nie dłuższy niż [okres].
+3. Dane techniczne, o których mowa w pkt 3.2, są dostępne dla Administratora przez 1 dzień. Dostawca hostingu może przechowywać je dłużej, zgodnie ze swoimi zasadami.
 4. Kopie wiadomości z formularza w usłudze Resend są przechowywane przez 30 dni.
 5. Dane statystyczne w usłudze Vercel Web Analytics są dostępne dla Administratora przez 12 miesięcy. Dostawca usługi może przechowywać je dłużej.
 

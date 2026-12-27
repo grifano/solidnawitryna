@@ -23,6 +23,7 @@ import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
+import { COMPANY_ADDRESS, COMPANY_NAME, COMPANY_NIP, EMAIL, EMAIL_LABEL, PRIVACY_HREF } from "./company";
 import { ContactForm } from "./ContactForm";
 import { FaqIllustration } from "./FaqIllustration";
 import { FormIllustration } from "./FormIllustration";
@@ -124,18 +125,15 @@ const UPWORK_PROFILE =
   "https://www.upwork.com/freelancers/~018d80f89cc75022e7#portal-feedbacks-section";
 
 /*
- * Футер. Тексти дослівно з docs/homepage.md, розділ 10. У дужках [ ] заглушки: пошту, адреси профілів
- * і дані з CEIDG має дати Сергій. Поки адреси немає, посилання вимкнене (без href).
+ * Футер. Тексти дослівно з docs/homepage.md, розділ 10. Пошта й дані фірми — у company.ts.
+ * Адреси профілів має дати Сергій. Поки адреси немає, посилання вимкнене (без href).
  */
-const EMAIL = "";
 const PROFILES = [
   { label: "LinkedIn", href: "" },
   { label: "Behance", href: "" },
   { label: "Upwork", href: UPWORK_PROFILE },
 ];
-const COMPANY = ["[pełna nazwa firmy z CEIDG]", "NIP [numer]", "[adres firmy z CEIDG]"];
-/* Сторінки політики ще немає: стане "/polityka-prywatnosci". */
-const PRIVACY_HREF = "";
+const COMPANY = [COMPANY_NAME, `NIP ${COMPANY_NIP}`, COMPANY_ADDRESS];
 
 const testimonials = [
   {
@@ -683,7 +681,7 @@ export default function Home() {
               <div className="flex flex-col items-start gap-2">
                 <p className="text-lead text-text-muted">Wolisz napisać bezpośrednio?</p>
                 <TextLink size="lg" href={`mailto:${EMAIL}`} disabled={!EMAIL}>
-                  {EMAIL || "[adres e-mail]"}
+                  {EMAIL_LABEL}
                 </TextLink>
               </div>
               <Button size="lg" href={FORM_HREF}>
@@ -709,7 +707,7 @@ export default function Home() {
             <div className="contents md:flex md:justify-between md:gap-6 xl:contents">
               <p>© 2026 SolidnaWitryna</p>
               <p className="max-md:order-1 xl:order-1">
-                <TextLink size="sm" href={PRIVACY_HREF} disabled={!PRIVACY_HREF}>
+                <TextLink size="sm" href={PRIVACY_HREF}>
                   Polityka prywatności
                 </TextLink>
               </p>
