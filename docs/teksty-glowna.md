@@ -233,8 +233,10 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 | Мітка: ім'я | Imię |
 | Мітка: пошта | Adres e-mail |
 | Мітка: повідомлення | Wiadomość |
+| Підказка під Wiadomość | Wiadomość może mieć do 1000 znaków. |
 | Кнопка | Wyślij wiadomość do Serhiiego |
 | Рядок під кнопкою | Odezwę się w ciągu doby. |
+| Заголовок зведення помилок | Uzupełnij lub popraw dane |
 | Imię порожнє | Wpisz imię. |
 | Adres e-mail порожній | Wpisz adres e-mail. |
 | Adres e-mail у неправильному форматі | Adres e-mail powinien zawierać znak @ i domenę, np. anna@firma.pl. |
