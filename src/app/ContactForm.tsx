@@ -159,8 +159,9 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
             noValidate
             className="relative flex flex-col gap-6"
           >
-            {/* items-start: помилка під одним полем не зсуває друге. */}
-            <div className="grid items-start gap-6 md:grid-cols-2 md:gap-4">
+            {/* Поруч на 768 і від 1440; на 1024 картка вузька, тож одне під одним, як на 375.
+                items-start: помилка під одним полем не зсуває друге. */}
+            <div className="grid items-start gap-6 md:max-lg:grid-cols-2 md:max-lg:gap-4 xl:grid-cols-2 xl:gap-4">
               <FormField {...fieldProps("name")} autoComplete="name" />
               <FormField {...fieldProps("email")} type="email" autoComplete="email" />
             </div>
