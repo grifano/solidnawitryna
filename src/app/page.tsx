@@ -621,7 +621,8 @@ export default function Home() {
           aria-labelledby="faq-title"
           className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
         >
-          <div className="flex flex-col gap-8">
+          {/* Від 1024 px колонка закріплена (sticky), поки їдуть питання: список набагато довший. */}
+          <div className="flex flex-col gap-8 lg:sticky lg:top-section lg:self-start">
             <div className="flex flex-col items-start gap-4">
               <h2 id="faq-title" className="text-heading">
                 Pytania o współpracę

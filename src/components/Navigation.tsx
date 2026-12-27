@@ -61,7 +61,13 @@ export interface NavigationProps {
   panelFooter?: ReactNode;
 }
 
+/*
+ * До 1024 px текст пункту стоїть на одній лінії з вмістом сторінки, а заливка й межа виходять
+ * ліворуч у її поле: -ml-4 гасить pl-3.5 (14 px) і межу 2 px. На 375 px пункт починається від краю
+ * екрана, тож фокус-кільце там малюємо всередині, інакше його обрізало б.
+ */
 const itemBase =
+  "max-lg:-ml-4 max-lg:pl-3.5 max-md:focus-visible:-outline-offset-2 " +
   "block rounded-control border-2 px-4 py-3 text-heading font-sans md:max-lg:text-display lg:px-3 lg:py-2 lg:text-body-strong lg:whitespace-nowrap xl:px-4 " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition duration-150 ease-out motion-reduce:transition-none " +

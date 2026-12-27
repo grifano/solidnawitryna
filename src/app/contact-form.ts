@@ -48,7 +48,7 @@ export function readValues(data: FormData): Values {
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
-/** Текст помилки одного поля або `undefined`. Пробіли на початку й у кінці не рахуються. */
+/** Текст помилки одного поля або `undefined`. Поле з самих пробілів — порожнє. */
 export function validateField(field: Field, raw: string): string | undefined {
   const value = raw.trim();
   switch (field) {
@@ -61,8 +61,8 @@ export function validateField(field: Field, raw: string): string | undefined {
         : "Adres e-mail powinien zawierać znak @ i domenę, np. anna@firma.pl.";
     case "message": {
       if (!value) return "Napisz wiadomość.";
-      // Емодзі рахуємо за один знак.
-      const length = [...value].length;
+      // Рахуємо все введене, разом із пробілами по краях, як лічильник у FormField. Емодзі — один знак.
+      const length = [...raw].length;
       return length > MESSAGE_LIMIT
         ? `Wiadomość może mieć do ${MESSAGE_LIMIT} znaków. Teraz ma ${length}.`
         : undefined;

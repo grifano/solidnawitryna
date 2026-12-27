@@ -35,6 +35,7 @@ export function SiteHeader({ start, children }: SiteHeaderProps) {
   return (
     <>
       <header
+        id="header"
         data-site-header
         data-scrolled={scrolled || undefined}
         className="group/header fixed inset-x-0 top-0 z-40 px-4 md:px-16"
