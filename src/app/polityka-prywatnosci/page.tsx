@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { TextLink } from "@/components/TextLink";
 import { COMPANY_ADDRESS, COMPANY_NAME, COMPANY_NIP } from "../company";
 import { sections, UPDATED_AT } from "./content";
+import { PrivacyIllustration } from "./PrivacyIllustration";
 
 export const metadata: Metadata = {
   title: "Polityka prywatności | SolidnaWitryna",
@@ -42,9 +43,15 @@ export default function PrivacyPolicy() {
       <main id="main" className="px-4 md:px-16">
         {/* Від 1024 px заголовок ліворуч і стоїть (sticky), поки їде текст, як фото в O mnie. */}
         <div className="mx-auto grid max-w-page gap-8 py-section lg:grid-cols-2">
-          <div className="flex flex-col items-start gap-4 self-start lg:sticky lg:top-section">
-            <h1 className="text-heading md:text-display">Polityka prywatności</h1>
-            <p className="text-lead text-text-muted">Data ostatniej aktualizacji: {UPDATED_AT}</p>
+          <div className="flex flex-col gap-8 self-start lg:sticky lg:top-section">
+            <div className="flex flex-col items-start gap-4">
+              <h1 className="text-heading md:text-display">Polityka prywatności</h1>
+              <p className="text-lead text-text-muted">Data ostatniej aktualizacji: {UPDATED_AT}</p>
+            </div>
+            {/* Лише від 1024 px, як у FAQ і Formularz: на вужчих екранах відсувала б текст вниз. */}
+            <div className="hidden w-3/4 lg:block">
+              <PrivacyIllustration />
+            </div>
           </div>
 
           <div className="flex max-w-reading flex-col gap-8">

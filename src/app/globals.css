@@ -382,6 +382,33 @@ main :has(> [data-pinned]) {
 }
 
 /*
+ * Замок на політиці приватності (PrivacyIllustration.tsx): через 700 мс після появи дужка
+ * опускається (200 мс), і весь замок коротко просідає, «клацає» (200 мс). Один раз.
+ * Відстані в одиницях viewBox. При motion-reduce замок одразу закритий.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .padlock-shackle {
+    animation: padlock-close 200ms ease-in 700ms backwards;
+  }
+
+  .padlock {
+    animation: padlock-click 200ms ease-out 900ms;
+  }
+}
+
+@keyframes padlock-close {
+  from {
+    transform: translateY(-34px);
+  }
+}
+
+@keyframes padlock-click {
+  40% {
+    transform: translateY(5px);
+  }
+}
+
+/*
  * Питання, що розгортаються (src/components/Accordion.tsx): висота відповіді змінюється плавно.
  * Де браузер цього ще не вміє (interpolate-size), відповідь відкривається одразу.
  */
