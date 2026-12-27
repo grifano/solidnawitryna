@@ -123,15 +123,19 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
   const succeeded = state.status === "success";
 
   /* Картка успіху нижча за форму, а людина щойно була біля кнопки, унизу форми: сторінка
-     коротшає, і картка може лишитися за екраном або під шапкою. Тоді прокручуємо до неї. */
+     коротшає, і картка може лишитися за екраном або під шапкою. Тоді прокручуємо до неї.
+     Від 1024 px ліворуч ще й ілюстрація, з якої відлітає літачок: у екрані мають бути обидві. */
   useEffect(() => {
     const card = successRef.current;
     if (!succeeded || !card) return;
-    const { top, bottom } = card.getBoundingClientRect();
+    const wide = window.matchMedia("(min-width: 64rem)").matches;
+    const illustration = wide && document.querySelector("#form .form-plane")?.closest("svg");
+    const { top } = card.getBoundingClientRect();
+    const { bottom } = (illustration || card).getBoundingClientRect();
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
     if (top >= Math.max(headerBottom, 0) && bottom <= window.innerHeight) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    card.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+    card.scrollIntoView({ block: wide ? "start" : "center", behavior: reduced ? "instant" : "smooth" });
   }, [succeeded]);
 
   return (
@@ -232,7 +236,8 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
         {succeeded && (
           <div
             ref={successRef}
-            className="flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface px-4 py-8 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:px-6 lg:px-8 starting:opacity-0"
+            data-form-sent
+            className="scroll-mt-section flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface px-4 py-8 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:px-6 lg:px-8 starting:opacity-0"
           >
             <svg
               viewBox="0 0 120 120"

@@ -445,3 +445,29 @@ main :has(> [data-pinned]) {
     }
   }
 }
+
+/*
+ * Літачок в ілюстрації форми (src/app/FormIllustration.tsx) відлітає, коли з'явилася картка успіху.
+ * Пауза 400 мс, поки сторінка докручується, далі 1000 мс: трохи назад і за край вправо вгору.
+ * Один раз, назад не повертається. Відстані в одиницях viewBox. При motion-reduce стоїть.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  #form:has([data-form-sent]) .form-plane {
+    animation: form-plane-leave 1000ms 400ms forwards;
+  }
+}
+
+@keyframes form-plane-leave {
+  0% {
+    animation-timing-function: ease-in-out;
+  }
+
+  35% {
+    transform: translate(-9px, 8px);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translate(290px, -258px);
+  }
+}
