@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { IconButton } from "@/components/IconButton";
+import { Glow } from "@/components/Glow";
 import { Logo } from "@/components/Logo";
 import portrait from "@/assets/serhii.jpg";
 
@@ -509,6 +510,9 @@ export function HeroStage() {
 
       {/* Кільце, портрет і сцена лежать в одному блоці: портрет центруємо по ньому, а не по кнопках нижче. До 768 px їх немає. */}
       <div className="relative max-md:hidden">
+        {/* Світло за сценою: велике синє й тепле внизу праворуч (рішення 27.12.2026). */}
+        <Glow size="lg" className="top-1/2 left-1/2 -translate-1/2" />
+        <Glow color="warm" className="top-1/2 left-1/2" />
         {/* ---------- Портрет з кільцем (відкочується) ---------- */}
         <div
           data-sc="rings"

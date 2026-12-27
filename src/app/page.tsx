@@ -4,6 +4,7 @@ import { BackdropSection } from "@/components/BackdropSection";
 import { Button } from "@/components/Button";
 import { CaptionedPhoto } from "@/components/CaptionedPhoto";
 import { Chip } from "@/components/Chip";
+import { Glow } from "@/components/Glow";
 import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { PinnedRow } from "@/components/PinnedRow";
@@ -413,7 +414,8 @@ export default function Home() {
           aria-labelledby="services-title"
           className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
         >
-          <div className="flex flex-col items-start gap-4">
+          <div className="relative flex flex-col items-start gap-4">
+            <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
             <h2 id="services-title" className="text-heading">
               Strona internetowa dla firmy wraz ze stałą opieką
             </h2>
@@ -445,7 +447,8 @@ export default function Home() {
         >
           <PinnedRow
             intro={
-              <div className="flex flex-col items-start gap-4">
+              <div className="relative flex flex-col items-start gap-4">
+                <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
                 <h2 id="cases-title" className="text-heading">
                   Projekty dla firm z USA i Izraela
                 </h2>
@@ -475,7 +478,8 @@ export default function Home() {
         >
           {/* Ілюстрація лише від 1024 px: на вужчих екранах вона відсувала б відгуки вниз. */}
           <div className="flex items-center justify-between gap-8">
-            <div className="flex flex-col items-start gap-4">
+            <div className="relative flex flex-col items-start gap-4">
+              <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
               <p className="text-label text-accent uppercase">Opinie klientów</p>
               <h2 id="reviews-title" className="text-heading">
                 Jak klienci oceniają współpracę ze mną
@@ -537,7 +541,8 @@ export default function Home() {
           aria-labelledby="pricing-title"
           className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
         >
-          <div className="flex flex-col items-start gap-4">
+          <div className="relative flex flex-col items-start gap-4">
+            <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
             <h2 id="pricing-title" className="text-heading">
               Ile kosztuje strona internetowa dla firmy?
             </h2>
@@ -623,7 +628,8 @@ export default function Home() {
         >
           {/* Від 1024 px колонка закріплена (sticky), поки їдуть питання: список набагато довший. */}
           <div className="flex flex-col gap-8 lg:sticky lg:top-section lg:self-start">
-            <div className="flex flex-col items-start gap-4">
+            <div className="relative flex flex-col items-start gap-4">
+              <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
               <h2 id="faq-title" className="text-heading">
                 Pytania o współpracę
               </h2>
@@ -650,7 +656,8 @@ export default function Home() {
           className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2 lg:items-start"
         >
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col items-start gap-4">
+            <div className="relative flex flex-col items-start gap-4">
+              <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
               <h2 id="form-title" className="text-heading md:text-display">
                 Napisz, czego potrzebujesz
               </h2>
