@@ -114,8 +114,15 @@
   /* ---------- Тіні ---------- */
   --shadow-*: initial;
   --shadow-floating: 0 12px 32px -8px color-mix(in srgb, var(--color-scene-ink) 45%, transparent); /* шапка-пігулка під час скролу (shadow-floating) */
+  --shadow-glow: 0 8px 24px color-mix(in srgb, var(--color-accent) 25%, transparent); /* світіння під основною кнопкою (shadow-glow) */
+  --shadow-glow-hover: 0 12px 32px color-mix(in srgb, var(--color-accent) 40%, transparent); /* те саме на hover, яскравіше (shadow-glow-hover) */
+  --shadow-lift: 0 12px 24px -8px color-mix(in srgb, var(--color-scene-ink) 45%, transparent); /* піднята картка на hover (shadow-lift) */
   --drop-shadow-*: initial;
   --drop-shadow-scene: 0 9px 7px color-mix(in srgb, var(--color-scene-ink) 35%, transparent); /* вікно в ілюстрації першого екрана (drop-shadow-scene) */
+
+  /* ---------- Рух («світло», рішення 27.12.2026) ---------- */
+  --ease-soft: cubic-bezier(0.2, 0, 0, 1); /* рух і тінь: швидкий початок, м'який кінець (ease-soft) */
+  --scale-press: 0.985; /* натиск кнопки (scale-press) */
 
   /* ---------- Брейкпоінти (мінімальна ширина екрана; 375 px — база без префікса) ---------- */
   --breakpoint-*: initial;
@@ -136,6 +143,10 @@
   --container-splash-mark: 8rem; /* знак і фото на заставці: 128 px (w-splash-mark) */
   --container-stage: 42rem; /* найбільша ширина сцени: 672 px (max-w-stage) */
 
+  /* Плями світла (src/components/Glow.tsx): діаметр, лише для них. */
+  --container-glow: 36rem; /* за заголовком секції: 576 px (w-glow) */
+  --container-glow-stage: 64rem; /* за сценою першого екрана: 1024 px (w-glow-stage) */
+
   /* ---------- Лише для сторінок, не для компонентів ---------- */
   --container-page: 82rem; /* ширина контенту сторінки: 1312 px = 1440 − 2 × 64 (max-w-page) */
   --container-reading: 36rem; /* найбільша ширина читабельного тексту: 576 px (max-w-reading). Не prose: вбудований клас Tailwind max-w-prose (65ch) перекриває токен з такою назвою */
@@ -143,6 +154,35 @@
 
   /* ---------- Шрифт (DM Sans підключений у fonts.ts) ---------- */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Світло (рішення 27.12.2026). inline: градієнт стоїть просто в класі, тому колір і місце курсора
+ * (--mx, --my, пише Spotlight) беруться з самого елемента, а не з :root.
+ */
+@theme inline {
+  --background-image-glow-accent: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent); /* пляма світла (bg-glow-accent) */
+  --background-image-glow-warm: radial-gradient(closest-side, color-mix(in srgb, var(--color-scene-warm) 12%, transparent), transparent); /* тепла пляма (bg-glow-warm) */
+  --background-image-spotlight: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 65%); /* світло під мишею (bg-spotlight) */
+}
+
+/*
+ * Перехід для елементів, що піднімаються на hover (Button, WorkCard, CaseThumbnail):
+ * колір 150 мс, рух і тінь 250 мс. Одним класом, бо тривалості різні.
+ */
+@utility transition-lift {
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    translate 250ms var(--ease-soft),
+    scale 250ms var(--ease-soft),
+    transform 250ms var(--ease-soft),
+    box-shadow 250ms var(--ease-soft);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 :root {

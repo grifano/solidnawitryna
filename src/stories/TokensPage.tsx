@@ -41,6 +41,19 @@ const aspects = [
   { name: "aspect-cover", className: "aspect-cover", note: "обкладинка роботи" },
 ];
 
+const shadows = [
+  { name: "shadow-floating", className: "bg-surface shadow-floating", note: "шапка-пігулка" },
+  { name: "shadow-glow", className: "bg-accent shadow-glow", note: "основна кнопка" },
+  { name: "shadow-glow-hover", className: "bg-accent-hover shadow-glow-hover", note: "основна кнопка, hover" },
+  { name: "shadow-lift", className: "bg-surface shadow-lift", note: "піднята картка, hover" },
+];
+
+const lights = [
+  { name: "bg-glow-accent", className: "bg-glow-accent", note: "пляма світла (Glow)" },
+  { name: "bg-glow-warm", className: "bg-glow-warm", note: "тепла пляма (Glow)" },
+  { name: "bg-spotlight", className: "bg-spotlight", note: "світло під мишею (Spotlight)" },
+];
+
 const breakpoints = [
   { name: "(без префікса)", width: "375 px", note: "телефон, база" },
   { name: "md:", width: "768 px", note: "планшет вертикально" },
@@ -120,6 +133,25 @@ export function TokensPage() {
             <code className="text-caption-strong">drop-shadow-scene</code>
             <span className="text-caption text-text-muted italic">вікно в ілюстрації першого екрана</span>
           </li>
+          {shadows.map((t) => (
+            <li key={t.name} className="flex flex-col gap-3">
+              <span className={`${t.className} block h-16 w-48 rounded-card`} />
+              <code className="text-caption-strong">{t.name}</code>
+              <span className="text-caption text-text-muted italic">{t.note}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Світло">
+        <ul className="flex flex-wrap gap-6">
+          {lights.map((t) => (
+            <li key={t.name} className="flex flex-col gap-3">
+              <span className={`${t.className} block aspect-portrait w-48`} />
+              <code className="text-caption-strong">{t.name}</code>
+              <span className="text-caption text-text-muted italic">{t.note}</span>
+            </li>
+          ))}
         </ul>
       </Section>
 

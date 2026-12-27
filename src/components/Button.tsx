@@ -58,12 +58,13 @@ export interface ButtonActionProps
 const base =
   "inline-flex items-center justify-center rounded-control border-2 font-sans " +
   "cursor-pointer outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition duration-150 ease-out motion-reduce:transition-none " +
-  "not-aria-disabled:active:scale-97";
+  "transition-lift motion-safe:not-aria-disabled:active:scale-press";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-accent bg-accent text-canvas not-aria-disabled:hover:bg-accent-hover",
+    "border-accent bg-accent text-canvas not-aria-disabled:shadow-glow " +
+    "not-aria-disabled:hover:bg-accent-hover not-aria-disabled:hover:shadow-glow-hover " +
+    "motion-safe:not-aria-disabled:hover:-translate-y-0.5",
   secondary:
     "border-text-muted bg-transparent text-text not-aria-disabled:hover:bg-surface",
 };
