@@ -3,11 +3,12 @@ import { FormField, type FormFieldProps } from "./FormField";
 
 // Аргументи історії: пропси поля плюс перемикач hasError (у самого компонента його немає:
 // стан помилки там задається наявністю тексту в error).
-// multiline тут звичайний перемикач, а rows діє лише разом із ним.
+// multiline тут звичайний перемикач, а rows, limit і limitLabel діють лише разом із ним.
+// limit 0 у Controls означає «без лічильника».
 type StoryArgs = Pick<
   FormFieldProps,
   "label" | "error" | "hint" | "filled" | "disabled" | "id" | "autoComplete" | "placeholder"
-> & { defaultValue: string; hasError: boolean; multiline: boolean; rows: number };
+> & { defaultValue: string; hasError: boolean; multiline: boolean; rows: number; limit: number; limitLabel: string };
 
 const meta = {
   title: "Components/FormField",
@@ -40,6 +41,8 @@ _Текстове поле з підписом для форм: контактн
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`multiline\` | \`true\` — багаторядкове поле (\`<textarea>\`), \`false\` — однорядкове | \`false\` |
 | \`rows\` | висота багаторядкового поля в рядках, лише з \`multiline\` | \`5\` |
+| \`limit\` | ліміт знаків, лише з \`multiline\`: під полем з'являється лічильник, скільки лишилося | немає |
+| \`limitLabel\` | напис перед числом лічильника, разом із двокрапкою | немає |
 | \`autoComplete\` | що браузер може підставити сам: \`name\`, \`email\`, \`tel\`, \`off\` | немає |
 | \`defaultValue\` / \`value\` | значення поля (звичайне або кероване) | порожнє |
 | \`placeholder\` | підказка всередині порожнього поля | немає |
@@ -63,6 +66,7 @@ _Текстове поле з підписом для форм: контактн
 - Заповнене: у полі є значення, воно набране кольором \`text\`, а не кольором підказки. Перемикається в Controls через \`defaultValue\`.
 - Помилка: межа \`danger\`, під полем іконка й текст кольору \`danger\`. Поле отримує \`aria-invalid\`, а текст помилки зв'язується з ним через \`aria-describedby\`: скрінрідер читає його разом із полем. Перед текстом стоїть візуально приховане «Błąd: », його компонент додає сам, тож у \`error\` це слово не пиши.
 - З підказкою (\`hint\`): текст \`text-caption\` кольору \`text-muted\` під полем, зв'язаний із ним через \`aria-describedby\`. У стані помилки його місце займає текст помилки.
+- З лічильником (\`limit\`): праворуч під полем \`text-caption\` кольору \`text-muted\`, цифри однакової ширини. Число зменшується під час друку; емодзі й новий рядок — по одному знаку. Понад ліміт друкувати можна: число стає від'ємним, а помилку показує форма через \`error\`. Лічильник видно й у стані помилки. Він зв'язаний із полем через \`aria-describedby\`, а зміни скрінрідер чує через секунду після останнього натискання.
 - Із заливкою (\`filled\`): поле кольору \`canvas\` на картці \`surface\`. На hover заливка стає \`surface\`, тобто зливається з карткою, а межа стає \`text\`.
 - Disabled: заливка \`surface\`, межа \`line\`, текст і підпис \`text-muted\`, курсор «заборонено». Це справжній атрибут \`disabled\`: поле не змінюється й пропускається клавішею Tab.
 - Перехід: колір межі й заливки змінюється плавно за 150 мс. Якщо в системі ввімкнено «зменшити рух», анімація вимкнена (\`motion-reduce:transition-none\`).
@@ -100,7 +104,14 @@ import { FormField } from "@/components/FormField";
   defaultValue="jan@"
   error="Wpisz adres e-mail w formacie imie@domena.pl"
 />
-<FormField multiline label="Wiadomość" name="message" rows={6} />
+<FormField
+  multiline
+  label="Wiadomość"
+  name="message"
+  rows={6}
+  limit={1000}
+  limitLabel="Pozostało znaków:"
+/>
 <FormField label="Temat" disabled defaultValue="Wycena strony" />
 \`\`\`
 `,
@@ -149,6 +160,18 @@ import { FormField } from "@/components/FormField";
       description: "Висота багаторядкового поля в рядках",
       if: { arg: "multiline" },
     },
+    limit: {
+      type: "number",
+      table: { type: { summary: "number" } },
+      control: { type: "number", min: 0 },
+      description: "Ліміт знаків для лічильника (0 — без лічильника)",
+      if: { arg: "multiline" },
+    },
+    limitLabel: {
+      control: "text",
+      description: "Напис перед числом лічильника",
+      if: { arg: "multiline" },
+    },
     autoComplete: {
       control: "select",
       options: ["name", "email", "tel", "off"],
@@ -170,15 +193,24 @@ import { FormField } from "@/components/FormField";
     disabled: false,
     multiline: false,
     rows: 5,
+    limit: 1000,
+    limitLabel: "Pozostało znaków:",
     autoComplete: "email",
     id: "email",
   },
   // key змушує поле перемальовуватись, коли в Controls змінюється значення:
   // саме по собі defaultValue поле, що вже показане, не оновлює.
-  render: ({ hasError, error, multiline, rows, ...args }) => {
+  render: ({ hasError, error, multiline, rows, limit, limitLabel, ...args }) => {
     const props = { ...args, error: hasError ? error : undefined };
     return multiline ? (
-      <FormField key={args.defaultValue} {...props} multiline rows={rows} />
+      <FormField
+        key={args.defaultValue}
+        {...props}
+        multiline
+        rows={rows}
+        limit={limit || undefined}
+        limitLabel={limitLabel}
+      />
     ) : (
       <FormField key={args.defaultValue} {...props} />
     );

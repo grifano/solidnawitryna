@@ -16,6 +16,7 @@ import { submitContactForm } from "./actions";
 import {
   FIELDS,
   INITIAL_STATE,
+  MESSAGE_LIMIT,
   readValues,
   TEXT,
   TRAP_NAME,
@@ -43,8 +44,7 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
   const summaryRef = useRef<HTMLDivElement>(null);
   /** Замок від повторного надсилання: діє одразу, ще до того, як pending вимкне кнопку. */
   const sending = useRef(false);
-  /** Висота картки з формою: картка успіху не менша, щоб сторінка не стрибала. */
-  const [cardHeight, setCardHeight] = useState(0);
+  const successRef = useRef<HTMLDivElement>(null);
 
   const [state, formAction, pending] = useActionState(
     async (_previous: FormState, data: FormData): Promise<FormState> => {
@@ -91,7 +91,6 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
       return;
     }
     sending.current = true;
-    setCardHeight(event.currentTarget.parentElement?.offsetHeight ?? 0);
   }
 
   /* Під час друкування нових помилок не показуємо, лише прибираємо виправлену. */
@@ -122,6 +121,18 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
   });
 
   const succeeded = state.status === "success";
+
+  /* Картка успіху нижча за форму, а людина щойно була біля кнопки, унизу форми: сторінка
+     коротшає, і картка може лишитися за екраном або під шапкою. Тоді прокручуємо до неї. */
+  useEffect(() => {
+    const card = successRef.current;
+    if (!succeeded || !card) return;
+    const { top, bottom } = card.getBoundingClientRect();
+    const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    if (top >= Math.max(headerBottom, 0) && bottom <= window.innerHeight) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+  }, [succeeded]);
 
   return (
     <div className="w-full max-w-reading lg:max-w-none">
@@ -165,7 +176,13 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
               <FormField {...fieldProps("name")} autoComplete="name" />
               <FormField {...fieldProps("email")} type="email" autoComplete="email" />
             </div>
-            <FormField {...fieldProps("message")} multiline hint={TEXT.messageHint} />
+            <FormField
+              {...fieldProps("message")}
+              multiline
+              hint={TEXT.messageHint}
+              limit={MESSAGE_LIMIT}
+              limitLabel={TEXT.messageCounter}
+            />
 
             {/* Пастка для ботів: людина її не бачить, Tab і скрінрідер пропускають. */}
             <div aria-hidden="true" className="sr-only">
@@ -214,8 +231,8 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
       <div role="status">
         {succeeded && (
           <div
-            style={{ minHeight: cardHeight }}
-            className="flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface p-4 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:p-6 lg:p-8 starting:opacity-0"
+            ref={successRef}
+            className="flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface px-4 py-8 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:px-6 lg:px-8 starting:opacity-0"
           >
             <svg
               viewBox="0 0 120 120"
