@@ -27,7 +27,8 @@ export interface CaseThumbnailProps {
 
 const base =
   "group flex flex-col gap-2 rounded-card font-sans " +
-  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 aria-disabled:cursor-not-allowed";
+  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
+  "transition-lift motion-safe:not-aria-disabled:hover:-translate-y-1 aria-disabled:cursor-not-allowed";
 
 /**
  * Мініатюра кейсу: мала обкладинка й назва проєкту під нею. Уся мініатюра — одне посилання.
@@ -49,8 +50,8 @@ export function CaseThumbnail({
       <span
         className={
           "relative block aspect-cover w-full overflow-hidden rounded-card border border-line bg-canvas " +
-          "transition-colors duration-150 ease-out motion-reduce:transition-none " +
-          "group-not-aria-disabled:group-hover:border-accent"
+          "transition-lift group-not-aria-disabled:group-hover:border-accent " +
+          "group-not-aria-disabled:group-hover:shadow-lift"
         }
       >
         {image && (
@@ -59,7 +60,10 @@ export function CaseThumbnail({
             alt=""
             fill
             sizes={sizes}
-            className="object-cover group-aria-disabled:grayscale"
+            className={
+              "object-cover transition-transform duration-300 ease-soft motion-reduce:transition-none " +
+              "group-aria-disabled:grayscale motion-safe:group-not-aria-disabled:group-hover:scale-104"
+            }
           />
         )}
       </span>

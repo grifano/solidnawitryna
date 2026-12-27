@@ -194,14 +194,15 @@ export function PinnedRow({ intro, children, className }: PinnedRowProps) {
         <div ref={introRef} className="shrink-0 group-data-pinned/row:pt-4 group-data-pinned/row:pb-6">
           {intro}
         </div>
-        {/* Ряд виходить за поля сторінки: видно край наступної картки. py-2 — місце під
-            фокус-кільце, яке інакше обрізає прокрутка. */}
+        {/* Ряд виходить за поля сторінки: видно край наступної картки. pt-2 — місце під
+            фокус-кільце й підняту картку, pb-8 — ще й під її тінь: інакше їх обрізає прокрутка.
+            -mb-6 повертає зайвий відступ знизу. */}
         <ul
           ref={listRef}
           className={
-            "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-2 " +
+            "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pt-2 pb-8 -mb-6 " +
             "md:-mx-16 md:scroll-px-16 md:gap-6 md:px-16 " +
-            "group-data-pinned/row:mx-0 group-data-pinned/row:w-max group-data-pinned/row:shrink-0 " +
+            "group-data-pinned/row:mx-0 group-data-pinned/row:mb-0 group-data-pinned/row:w-max group-data-pinned/row:shrink-0 " +
             "group-data-pinned/row:snap-none group-data-pinned/row:overflow-visible group-data-pinned/row:p-0"
           }
         >
