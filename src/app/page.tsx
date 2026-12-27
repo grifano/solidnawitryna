@@ -23,6 +23,7 @@ import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
+import { ContactForm } from "./ContactForm";
 import { FaqIllustration } from "./FaqIllustration";
 import { HeroStage } from "./HeroStage";
 import { EditIllustration, StatsIllustration } from "./PricingIllustrations";
@@ -33,7 +34,6 @@ import {
   SiteIllustration,
 } from "./ServiceIllustrations";
 
-/* Не всі секції з цими id вже є: меню й кнопки ведуть на якорі, а не на сторінки з помилкою 404. */
 const menu = [
   { label: "Usługi", href: "#services" },
   { label: "Realizacje", href: "#cases" },
@@ -641,6 +641,24 @@ export default function Home() {
             </div>
           </div>
           <Accordion items={faq} />
+        </section>
+
+        {/* Тексти — docs/teksty-glowna.md, розділ 9; тексти самої форми — contact-form.ts. */}
+        <section
+          id="form"
+          aria-labelledby="form-title"
+          className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2 lg:items-start"
+        >
+          <div className="flex flex-col items-start gap-4">
+            <h2 id="form-title" className="text-heading md:text-display">
+              Napisz, czego potrzebujesz
+            </h2>
+            <p className="max-w-reading text-lead text-text-muted">
+              Opisz w kilku zdaniach swoją firmę i to, czego oczekujesz od nowej strony.
+              Szczegóły ustalimy wspólnie.
+            </p>
+          </div>
+          <ContactForm email={EMAIL} privacyHref={PRIVACY_HREF} />
         </section>
       </main>
 

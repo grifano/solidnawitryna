@@ -402,3 +402,19 @@ main :has(> [data-pinned]) {
     height: auto;
   }
 }
+
+/* Галочка в картці успіху форми (src/app/ContactForm.tsx): домальовується, коли картка з'явилася. */
+.success-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .success-check {
+    transition: stroke-dashoffset 300ms ease-in-out 150ms;
+
+    @starting-style {
+      stroke-dashoffset: 1;
+    }
+  }
+}

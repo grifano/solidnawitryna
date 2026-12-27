@@ -6,17 +6,18 @@ import { FormField, type FormFieldProps } from "./FormField";
 // multiline тут звичайний перемикач, а rows діє лише разом із ним.
 type StoryArgs = Pick<
   FormFieldProps,
-  "label" | "error" | "disabled" | "id" | "autoComplete" | "placeholder"
+  "label" | "error" | "hint" | "filled" | "disabled" | "id" | "autoComplete" | "placeholder"
 > & { defaultValue: string; hasError: boolean; multiline: boolean; rows: number };
 
 const meta = {
   title: "Components/FormField",
   component: FormField,
   tags: ["autodocs"],
-  // Фон полотна Storybook білий, а токени за замовчуванням темні: ставимо під поле фон canvas.
+  // Фон полотна Storybook білий, а токени за замовчуванням темні: ставимо під поле фон canvas,
+  // а під поле із заливкою (filled) — surface, як на картці.
   decorators: [
-    (Story) => (
-      <div className="bg-canvas p-8">
+    (Story, { args }) => (
+      <div className={args.filled ? "bg-surface p-8" : "bg-canvas p-8"}>
         <Story />
       </div>
     ),
@@ -34,6 +35,8 @@ _Текстове поле з підписом для форм: контактн
 | --- | --- | --- |
 | \`label\` | підпис над полем (обов'язковий) | немає |
 | \`error\` | текст помилки; порожній або без значення — помилки немає | немає |
+| \`hint\` | підказка під полем; поки є помилка, замість неї стоїть текст помилки | немає |
+| \`filled\` | \`true\` — заливка \`canvas\`, для поля на картці \`surface\` | \`false\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`multiline\` | \`true\` — багаторядкове поле (\`<textarea>\`), \`false\` — однорядкове | \`false\` |
 | \`rows\` | висота багаторядкового поля в рядках, лише з \`multiline\` | \`5\` |
@@ -59,13 +62,15 @@ _Текстове поле з підписом для форм: контактн
 - Focus: контур 2 px кольору \`accent\` з відступом 3 px, контраст до фону не менше 3:1. Межа не змінюється, тож у стані помилки видно і контур, і межу \`danger\`.
 - Заповнене: у полі є значення, воно набране кольором \`text\`, а не кольором підказки. Перемикається в Controls через \`defaultValue\`.
 - Помилка: межа \`danger\`, під полем іконка й текст кольору \`danger\`. Поле отримує \`aria-invalid\`, а текст помилки зв'язується з ним через \`aria-describedby\`: скрінрідер читає його разом із полем. Перед текстом стоїть візуально приховане «Błąd: », його компонент додає сам, тож у \`error\` це слово не пиши.
+- З підказкою (\`hint\`): текст \`text-caption\` кольору \`text-muted\` під полем, зв'язаний із ним через \`aria-describedby\`. У стані помилки його місце займає текст помилки.
+- Із заливкою (\`filled\`): поле кольору \`canvas\` на картці \`surface\`. На hover заливка стає \`surface\`, тобто зливається з карткою, а межа стає \`text\`.
 - Disabled: заливка \`surface\`, межа \`line\`, текст і підпис \`text-muted\`, курсор «заборонено». Це справжній атрибут \`disabled\`: поле не змінюється й пропускається клавішею Tab.
 - Перехід: колір межі й заливки змінюється плавно за 150 мс. Якщо в системі ввімкнено «зменшити рух», анімація вимкнена (\`motion-reduce:transition-none\`).
 
 ## Токени
 
-- Кольори: \`text\`, \`text-muted\`, \`accent\`, \`danger\`, \`surface\`, \`line\`.
-- Текст: \`text-caption-strong\` (підпис), \`text-body\` (значення й підказка), \`text-caption\` (помилка).
+- Кольори: \`canvas\` (заливка \`filled\`), \`text\`, \`text-muted\`, \`accent\`, \`danger\`, \`surface\`, \`line\`.
+- Текст: \`text-caption-strong\` (підпис), \`text-body\` (значення й підказка), \`text-caption\` (помилка й підказка).
 - Радіус: \`rounded-control\`, у багаторядкового поля \`rounded-card\`.
 - Відступи: \`px-6 py-3\` (всередині поля), \`gap-2\` (між підписом, полем і помилкою та між іконкою й текстом), \`size-4\` (іконка).
 - Шрифт: \`font-sans\`.
@@ -77,6 +82,7 @@ _Текстове поле з підписом для форм: контактн
 - Якщо у формі є зведення помилок, дай полю власний \`id\`: посилання \`href="#email"\` поставить фокус одразу в поле. На сторінці \`id\` не повторюється.
 - Підпис пиши завжди й не заміняй його підказкою всередині поля: підказка зникає, коли користувач починає писати.
 - Текст помилки пиши конкретно: що не так і що зробити («Wpisz adres e-mail w formacie imie@domena.pl»), а не просто «Błąd».
+- Помилку всієї форми (не вдалося надіслати) показуй через \`ErrorText\` із цього ж файлу: той самий вигляд, іконка й приховане «Błąd: ».
 - Вимкнене поле лишай, лише коли значення справді не можна змінити.
 
 ## Як брати в код
@@ -116,6 +122,13 @@ import { FormField } from "@/components/FormField";
       description: "Показати стан помилки (у коді це наявність тексту в error)",
     },
     error: { control: "text", description: "Текст помилки під полем" },
+    hint: { control: "text", description: "Підказка під полем, поки немає помилки" },
+    filled: {
+      type: "boolean",
+      table: { type: { summary: "boolean" } },
+      control: "boolean",
+      description: "Заливка canvas, для поля на картці surface",
+    },
     // type вказуємо самі: FormFieldProps — об'єднання двох наборів, і Storybook типу не виводить.
     disabled: {
       type: "boolean",
@@ -152,6 +165,8 @@ import { FormField } from "@/components/FormField";
     defaultValue: "",
     hasError: false,
     error: "Wpisz adres e-mail w formacie imie@domena.pl",
+    hint: "",
+    filled: false,
     disabled: false,
     multiline: false,
     rows: 5,

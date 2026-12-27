@@ -1,0 +1,236 @@
+"use client";
+
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type MouseEvent,
+} from "react";
+import { Button } from "@/components/Button";
+import { ErrorText, FormField } from "@/components/FormField";
+import { TextLink } from "@/components/TextLink";
+import { submitContactForm } from "./actions";
+import {
+  FIELDS,
+  INITIAL_STATE,
+  readValues,
+  TEXT,
+  TRAP_NAME,
+  validate,
+  validateField,
+  type Errors,
+  type Field,
+  type FormState,
+} from "./contact-form";
+
+const fieldId = (field: Field) => `form-${field}`;
+
+interface ContactFormProps {
+  /** Адреса для листа, якщо форма не спрацювала. Порожня — показуємо заглушку. */
+  email: string;
+  /** Адреса політики приватності. Порожня — посилання вимкнене. */
+  privacyHref: string;
+}
+
+/**
+ * Форма заявки на картці (частина сторінки, секція `form`). Перевірка — після натискання кнопки,
+ * у браузері й ще раз на сервері. Після успіху форму замінює картка з галочкою.
+ */
+export function ContactForm({ email, privacyHref }: ContactFormProps) {
+  const summaryRef = useRef<HTMLDivElement>(null);
+  /** Замок від повторного надсилання: діє одразу, ще до того, як pending вимкне кнопку. */
+  const sending = useRef(false);
+  /** Висота картки з формою: картка успіху не менша, щоб сторінка не стрибала. */
+  const [cardHeight, setCardHeight] = useState(0);
+
+  const [state, formAction, pending] = useActionState(
+    async (_previous: FormState, data: FormData): Promise<FormState> => {
+      try {
+        return await submitContactForm(data);
+      } catch {
+        // Немає зв'язку або сервер не відповів: без цього впала б уся сторінка разом із введеним.
+        return { status: "failed", values: readValues(data), errors: {} };
+      } finally {
+        sending.current = false;
+      }
+    },
+    INITIAL_STATE,
+  );
+
+  /* Помилки останнього надсилання й поля, які людина відтоді вже виправила. */
+  const [report, setReport] = useState<Errors>(state.errors);
+  const [fixed, setFixed] = useState<Field[]>([]);
+  const [seenState, setSeenState] = useState(state);
+  if (state !== seenState) {
+    setSeenState(state);
+    setReport(state.errors);
+    setFixed([]);
+  }
+
+  const invalid = FIELDS.filter((field) => report[field] && !fixed.includes(field));
+  const errorOf = (field: Field) => (invalid.includes(field) ? report[field] : undefined);
+
+  // Новий об'єкт report — нове надсилання, тож фокус іде на зведення щоразу, навіть з тими самими помилками.
+  useEffect(() => {
+    if (Object.keys(report).length > 0) summaryRef.current?.focus();
+  }, [report]);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    if (pending || sending.current) {
+      event.preventDefault();
+      return;
+    }
+    const errors = validate(readValues(new FormData(event.currentTarget)));
+    if (Object.keys(errors).length > 0) {
+      event.preventDefault();
+      setReport(errors);
+      setFixed([]);
+      return;
+    }
+    sending.current = true;
+    setCardHeight(event.currentTarget.parentElement?.offsetHeight ?? 0);
+  }
+
+  /* Під час друкування нових помилок не показуємо, лише прибираємо виправлену. */
+  function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const field = event.target.name as Field;
+    if (errorOf(field) && !validateField(field, event.target.value)) {
+      setFixed((fields) => [...fields, field]);
+    }
+  }
+
+  /* next/link лише прокручує до якоря, а курсор має стати в поле. */
+  function goToField(event: MouseEvent<HTMLAnchorElement>, field: Field) {
+    event.preventDefault();
+    const control = document.getElementById(fieldId(field));
+    control?.focus({ preventScroll: true });
+    control?.scrollIntoView({ block: "center" });
+  }
+
+  const fieldProps = (field: Field) => ({
+    id: fieldId(field),
+    name: field,
+    label: TEXT.labels[field],
+    defaultValue: state.values[field],
+    error: errorOf(field),
+    readOnly: pending,
+    filled: true,
+    onChange: handleChange,
+  });
+
+  const succeeded = state.status === "success";
+
+  return (
+    <div className="w-full max-w-reading lg:max-w-none">
+      {!succeeded && (
+        <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-4 md:p-6 lg:p-8">
+          {invalid.length > 0 && (
+            <div
+              ref={summaryRef}
+              tabIndex={-1}
+              role="group"
+              aria-labelledby="form-summary-title"
+              className="flex flex-col gap-2 rounded-card border-2 border-danger p-4 outline-accent focus:outline-2 focus:outline-offset-3"
+            >
+              <h3 id="form-summary-title" className="text-lead-strong">
+                {TEXT.summaryTitle}
+              </h3>
+              <ul className="flex flex-col items-start gap-2">
+                {invalid.map((field) => (
+                  <li key={field}>
+                    <TextLink
+                      href={`#${fieldId(field)}`}
+                      onClick={(event) => goToField(event, field)}
+                    >
+                      {report[field]}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <form
+            action={formAction}
+            onSubmit={handleSubmit}
+            noValidate
+            className="relative flex flex-col gap-6"
+          >
+            {/* items-start: помилка під одним полем не зсуває друге. */}
+            <div className="grid items-start gap-6 md:grid-cols-2 md:gap-4">
+              <FormField {...fieldProps("name")} autoComplete="name" />
+              <FormField {...fieldProps("email")} type="email" autoComplete="email" />
+            </div>
+            <FormField {...fieldProps("message")} multiline hint={TEXT.messageHint} />
+
+            {/* Пастка для ботів: людина її не бачить, Tab і скрінрідер пропускають. */}
+            <div aria-hidden="true" className="sr-only">
+              <FormField
+                id={`form-${TRAP_NAME}`}
+                name={TRAP_NAME}
+                label={TEXT.trap}
+                autoComplete="off"
+                tabIndex={-1}
+              />
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button type="submit" disabled={pending} className="w-full">
+                {pending ? TEXT.submitting : TEXT.submit}
+              </Button>
+              <div>
+                <div role="alert">
+                  {state.status === "failed" && !pending && invalid.length === 0 && (
+                    <div className="pb-4">
+                      <ErrorText>
+                        Nie udało się wysłać wiadomości. Twój tekst został w formularzu: spróbuj
+                        jeszcze raz albo napisz bezpośrednio na {email || "[adres e-mail]"}.
+                      </ErrorText>
+                    </div>
+                  )}
+                </div>
+                <p className="text-body">{TEXT.underSubmit}</p>
+              </div>
+              <p className="text-caption text-text-muted">
+                Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do
+                odpowiedzi na twoją wiadomość. Więcej w{" "}
+                <span className="whitespace-nowrap">
+                  <TextLink size="sm" href={privacyHref} disabled={!privacyHref}>
+                    polityce prywatności
+                  </TextLink>
+                  .
+                </span>
+              </p>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Стоїть на сторінці завжди: скрінрідер читає лише те, що з'явилося в наявному контейнері. */}
+      <div role="status">
+        {succeeded && (
+          <div
+            style={{ minHeight: cardHeight }}
+            className="flex flex-col items-center justify-center gap-6 rounded-card border border-line bg-surface p-4 text-center transition-opacity duration-300 ease-out motion-reduce:transition-none md:p-6 lg:p-8 starting:opacity-0"
+          >
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              strokeWidth="11"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="size-16 stroke-accent"
+            >
+              <path d="M22 64l26 26 50-56" pathLength="1" className="success-check" />
+            </svg>
+            <p className="max-w-reading text-lead-strong text-balance">{TEXT.success}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
