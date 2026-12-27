@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { BackgroundGrid } from "@/components/BackgroundGrid";
 import { CursorDot } from "@/components/CursorDot";
 import { dmSans } from "./fonts";
@@ -30,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
         <CursorDot />
+        {/* Статистика відвідувань без cookies (рішення 27.12.2026). У розробці нічого не надсилає. */}
+        <Analytics />
       </body>
     </html>
   );
