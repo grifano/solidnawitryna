@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Spotlight } from "./Spotlight";
 
 export interface PricingCardPrice {
   /** Сума: `500 zł`, `+ 300 zł`. Не переноситься посередині. */
@@ -65,12 +66,13 @@ export function PricingCard({
   return (
     <div
       className={[
-        "flex h-full flex-col gap-6 rounded-card border border-line bg-surface p-4 font-sans md:p-6 lg:p-8",
+        "relative isolate flex h-full flex-col gap-6 rounded-card border border-line bg-surface p-4 font-sans md:p-6 lg:p-8",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
+      <Spotlight />
       {/* У коді назва перша, ілюстрація друга: на вузьких екранах вона стає над назвою. */}
       <div className="flex flex-col-reverse gap-6 lg:flex-row lg:items-center lg:justify-between">
         <h3 className="text-heading text-text">{title}</h3>

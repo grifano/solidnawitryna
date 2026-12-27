@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Spotlight } from "./Spotlight";
 
 export interface TestimonialCardProps {
   /** Текст відгуку. Лапки компонент додає сам. */
@@ -226,12 +227,13 @@ export function TestimonialCard({
     <figure
       ref={rootRef}
       className={[
-        "flex flex-col gap-6 rounded-card border border-line bg-surface p-6 font-sans md:p-8",
+        "relative isolate flex flex-col gap-6 rounded-card border border-line bg-surface p-6 font-sans md:p-8",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
+      <Spotlight />
       <div role="img" aria-label={`Ocena: ${stars} z 5`} className="flex gap-2">
         {Array.from({ length: 5 }, (_, i) => (
           <svg

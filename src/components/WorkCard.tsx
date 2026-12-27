@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useId } from "react";
+import { Spotlight } from "./Spotlight";
 
 export interface WorkCardProps {
   /** Назва роботи. Показується під обкладинкою як заголовок `h3`. */
@@ -46,7 +47,7 @@ export interface WorkCardProps {
 }
 
 const base =
-  "group flex flex-col overflow-hidden rounded-card border border-line bg-surface font-sans " +
+  "group relative isolate flex flex-col overflow-hidden rounded-card border border-line bg-surface font-sans " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition-lift not-aria-disabled:hover:border-accent not-aria-disabled:hover:shadow-lift " +
   "motion-safe:not-aria-disabled:hover:-translate-y-1 aria-disabled:cursor-not-allowed";
@@ -79,6 +80,7 @@ export function WorkCard({
 
   const content = (
     <>
+      {!disabled && <Spotlight />}
       {/* overflow-hidden саме тут: збільшене фото не виходить за обкладинку. */}
       <span className={`relative block aspect-cover w-full overflow-hidden ${isTilted ? tilted : ""}`}>
         <Image
