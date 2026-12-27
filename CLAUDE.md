@@ -8,7 +8,7 @@
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, шрифт DM Sans (`src/app/fonts.ts`, підмножини latin і latin-ext).
 - Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти: `src/components`. Картинки: `src/assets`.
-- Скрипти: `npm run dev` (розробка), `npm run build` (лише сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `storybook-static`, на сайті не публікуємо).
+- Скрипти: `npm run dev` (розробка), `npm run build` (Storybook і сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `public/storybook`, на сайті `/storybook`).
 - Джерело правди — код (`@theme`). Figma DS — орієнтир.
 
 ## Робота з Git
@@ -17,7 +17,7 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт (Vercel публікує кожен пуш). Тому перед пушем питай мене.
 - Інші гілки Vercel не збирає (`vercel.json`): прев'ю немає, зміни дивимось локально.
-- Від Google закриті лише адреси `*.vercel.app` (заголовок `X-Robots-Tag: noindex` у `next.config.ts`). На домені solidnawitryna.pl заборони немає, знімати нічого не треба.
+- Від Google закриті лише адреси `*.vercel.app` (заголовок `X-Robots-Tag: noindex` у `next.config.ts`). На домені solidnawitryna.pl закритий лише `/storybook`, знімати нічого не треба.
 
 ## Кольори
 
@@ -149,4 +149,4 @@
 - Остаточний опис головної, рішення заняття 7 (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти й чого бракує, зауваження): `docs/homepage.md`
 - Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Політика приватності (чернетка): `docs/polityka-prywatnosci.md`
-- Storybook: `npm run storybook` (http://localhost:6006), лише локально. Токени й компоненти дивимось там.
+- Storybook: `npm run storybook` (http://localhost:6006), на сайті `/storybook` (публічний, закритий від Google; рішення 27.12.2026). Токени й компоненти дивимось там.
