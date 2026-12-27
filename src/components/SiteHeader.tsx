@@ -7,6 +7,8 @@ export interface SiteHeaderProps {
   start: ReactNode;
   /** Права частина: `Navigation`. */
   children: ReactNode;
+  /** Класи рядка з вмістом. Ширину вмісту (`max-w-page`) задає сторінка, а не компонент. */
+  rowClassName?: string;
 }
 
 /** Скільки px треба прокрутити, щоб шапка стала пігулкою. */
@@ -22,7 +24,7 @@ const SCROLLED_AT = 4;
  * Стан лежить в атрибуті `data-scrolled` (`group/header`), його читають лого й меню.
  * На предках меню не можна ставити transform: відкрите меню — `fixed` на весь екран.
  */
-export function SiteHeader({ start, children }: SiteHeaderProps) {
+export function SiteHeader({ start, children, rowClassName = "" }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function SiteHeader({ start, children }: SiteHeaderProps) {
         />
         <div
           data-header-row
-          className="relative mx-auto flex max-w-page items-center justify-between gap-4 border-b border-line py-4 transition-colors duration-300 ease-out group-data-scrolled/header:border-transparent motion-reduce:transition-none"
+          className={`relative mx-auto flex items-center justify-between gap-4 border-b border-line py-4 transition-colors duration-300 ease-out group-data-scrolled/header:border-transparent motion-reduce:transition-none ${rowClassName}`}
         >
           {/* 375: заокруглений край пігулки близько до лого, тому воно відступає на 8 px. */}
           <div className="relative z-10 flex min-w-0 items-center gap-4 transition-transform duration-300 ease-out group-data-scrolled/header:max-md:translate-x-2 motion-reduce:transition-none">

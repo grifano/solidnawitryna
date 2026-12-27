@@ -1,4 +1,4 @@
-import { COMPANY_ADDRESS, COMPANY_NAME, COMPANY_NIP, EMAIL_LABEL } from "../company";
+import { EMAIL } from "../company";
 
 /*
  * Текст політики приватності дослівно з docs/polityka-prywatnosci.md (офіційна польська, без голосу марки).
@@ -18,8 +18,8 @@ export interface PolicySection {
   blocks: (string | PolicyPoint[])[];
 }
 
-/** Дата публікації, ставимо в день запуску. */
-export const UPDATED_AT = "[data publikacji]";
+/** Дата останньої зміни тексту. */
+export const UPDATED_AT = "27 grudnia 2026 r.";
 
 export const sections: PolicySection[] = [
   {
@@ -35,8 +35,8 @@ export const sections: PolicySection[] = [
     title: "Administrator danych",
     blocks: [
       [
-        { text: `Administratorem danych osobowych jest Serhii Orlenko, prowadzący działalność gospodarczą pod firmą ${COMPANY_NAME}, z siedzibą pod adresem ${COMPANY_ADDRESS}, NIP ${COMPANY_NIP} (dalej: „Administrator”).` },
-        { text: `W sprawach dotyczących danych osobowych można kontaktować się z Administratorem pod adresem e-mail: ${EMAIL_LABEL}.` },
+        { text: "Administratorem danych osobowych jest Serhii Orlenko (dalej: „Administrator”)." },
+        { text: `W sprawach dotyczących danych osobowych można kontaktować się z Administratorem pod adresem e-mail: ${EMAIL}.` },
       ],
     ],
   },
@@ -86,7 +86,7 @@ export const sections: PolicySection[] = [
           items: [
             "Vercel Inc. (USA) — hosting Serwisu i statystyki odwiedzin (Vercel Web Analytics);",
             "Plus Five Five, Inc. (USA) — przekazywanie wiadomości z formularza kontaktowego (usługa Resend);",
-            "[dostawca poczty e-mail] — obsługa skrzynki pocztowej Administratora.",
+            "Google Ireland Limited (Irlandia) — obsługa skrzynki pocztowej Administratora.",
           ],
         },
       ],

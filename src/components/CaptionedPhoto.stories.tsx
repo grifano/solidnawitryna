@@ -9,7 +9,7 @@ const meta = {
   decorators: [
     (Story) => (
       <div className="bg-canvas p-8">
-        <div className="mx-auto max-w-reading">
+        <div className="mx-auto md:w-1/2">
           <Story />
         </div>
       </div>

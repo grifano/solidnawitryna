@@ -1,15 +1,15 @@
 # Polityka prywatności — чернетка v5
 
-Dec 27, 2026 · статус: **текст погодив Сергій 27.12.2026; перед офіційним запуском — перегляд юриста й дані замість заглушок**
+Dec 27, 2026 · статус: **текст погодив Сергій 27.12.2026; перед офіційним запуском — перегляд юриста й дані фірми з CEIDG**
 
-Текст сторінки `/polityka-prywatnosci` польською. Це юридичний документ, тому він написаний звичайною офіційною мовою польських політик конфіденційності, у третій особі («Administrator», «Użytkownik»), а не голосом марки з `docs/brand-voice.md`. Посилання на неї стоїть під кнопкою форми і у футері. Сторінка: `src/app/polityka-prywatnosci/page.tsx`; після зміни тексту тут онови його й там. Пошта й дані фірми — у `src/app/company.ts`.
+Текст сторінки `/polityka-prywatnosci` польською. Це юридичний документ, тому він написаний звичайною офіційною мовою польських політик конфіденційності, у третій особі («Administrator», «Użytkownik»), а не голосом марки з `docs/brand-voice.md`. Посилання на неї стоїть під кнопкою форми і у футері. Сторінка: `src/app/polityka-prywatnosci/page.tsx`; після зміни тексту тут онови його й там. Пошта — у `src/app/company.ts`.
 
 ## Що перевірити перед затвердженням
 
 Я не юрист. Текст спирається на статті 13 і 15–21 RODO, на art. 399 Prawa komunikacji elektronicznej і на те, що сайт збиратиме за задумом Сергія: форму й статистику у Vercel Web Analytics. Перед публікацією варто, щоб його переглянула людина, яка знається на RODO.
 
-- [ ] **Дані JDG** — повна назва фірми, адреса й NIP дослівно як у CEIDG (ті самі, що у футері).
-- [ ] **Пошта** — справжня адреса замість `tempmail@mail.com`.
+- [ ] **Дані JDG** — заглушки прибрано (рішення Сергія 27.12.2026). Перед офіційним запуском додати в 2.1 і у футер повну назву фірми, адресу й NIP дослівно як у CEIDG.
+- [x] **Пошта** — `sorlenk@gmail.com` (27.12.2026); скринька в Gmail, тож у 6.2 стоїть Google Ireland Limited.
 - [x] **Сервіс для листів із форми** — Resend (юридично Plus Five Five, Inc., США; рішення 27.12.2026). Тексти листів зберігає у США, навіть якщо для надсилання вибрати регіон ЄС ([resend.com/security/gdpr](https://resend.com/security/gdpr)). Термін 30 днів — за [тарифами](https://resend.com/pricing) на 27.12.2026.
 - [ ] **Resend: договір** — перевірити, що DPA прийнято разом з умовами сервісу, і зберегти копію (Documents в акаунті).
 - [x] **Захист від спаму** — у коді приховане поле-пастка, сторонніх сервісів немає. Пункти про Cloudflare Turnstile прибрано.
@@ -21,7 +21,7 @@ Dec 27, 2026 · статус: **текст погодив Сергій 27.12.202
 - [ ] **Vercel Web Analytics: термін** — на Pro історія 12 місяців, на Hobby 1 місяць; довше Vercel може зберігати сам ([тарифи](https://vercel.com/docs/analytics/limits-and-pricing)). У 5.5 стоїть 12, бо перед запуском переходимо на Pro.
 - [ ] **Vercel Web Analytics без банера: питання до юриста** — cookies немає, відвідувача розпізнають за хешем запиту, який діє добу. Але скрипт читає дані браузера й перевіряє в localStorage ключ `__va_attribution` (ми туди нічого не пишемо). Чи не потребує це згоди за art. 399 PKE і чи досить art. 6 ust. 1 lit. f RODO?
 - [ ] **sessionStorage заставки** — юристу: чи вважати цей запис необхідним за art. 399 ust. 3 PKE, чи краще обійтися без нього.
-- [ ] **Дата** — поставити дату публікації.
+- [x] **Дата** — 27.12.2026; оновлювати з кожною зміною тексту.
 
 Що сайт зберігає в браузері, я перевірив у коді: лише `sessionStorage` з ключем `sw-splash-seen` (заставку вже показано). Cookies сайт зараз не ставить, шрифт DM Sans лежить на нашому сервері (`next/font`), до Google браузер не звертається.
 
@@ -29,7 +29,7 @@ Dec 27, 2026 · статус: **текст погодив Сергій 27.12.202
 
 ## Polityka prywatności serwisu solidnawitryna.pl
 
-Data ostatniej aktualizacji: [data publikacji]
+Data ostatniej aktualizacji: 27 grudnia 2026 r.
 
 ### 1. Postanowienia ogólne
 
@@ -38,8 +38,8 @@ Data ostatniej aktualizacji: [data publikacji]
 
 ### 2. Administrator danych
 
-1. Administratorem danych osobowych jest Serhii Orlenko, prowadzący działalność gospodarczą pod firmą [pełna nazwa firmy z CEIDG], z siedzibą pod adresem [adres firmy z CEIDG], NIP [numer] (dalej: „Administrator”).
-2. W sprawach dotyczących danych osobowych można kontaktować się z Administratorem pod adresem e-mail: [adres e-mail].
+1. Administratorem danych osobowych jest Serhii Orlenko (dalej: „Administrator”).
+2. W sprawach dotyczących danych osobowych można kontaktować się z Administratorem pod adresem e-mail: sorlenk@gmail.com.
 
 ### 3. Zakres przetwarzanych danych
 
@@ -73,7 +73,7 @@ Administrator nie wykorzystuje danych do celów marketingowych i nie podejmuje w
 2. Dane mogą być przekazywane podmiotom przetwarzającym je na zlecenie Administratora wyłącznie w zakresie niezbędnym do realizacji celów wskazanych w pkt 4:
    - Vercel Inc. (USA) — hosting Serwisu i statystyki odwiedzin (Vercel Web Analytics);
    - Plus Five Five, Inc. (USA) — przekazywanie wiadomości z formularza kontaktowego (usługa Resend);
-   - [dostawca poczty e-mail] — obsługa skrzynki pocztowej Administratora.
+   - Google Ireland Limited (Irlandia) — obsługa skrzynki pocztowej Administratora.
 
 ### 7. Przekazywanie danych poza Europejski Obszar Gospodarczy
 

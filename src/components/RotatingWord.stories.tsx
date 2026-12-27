@@ -9,7 +9,7 @@ const meta = {
   decorators: [
     (Story) => (
       <div className="bg-canvas p-8">
-        <p className="max-w-reading text-lead text-text-muted">
+        <p className="text-lead text-text-muted">
           Tworzę strony od A do Z dla <Story />
         </p>
       </div>

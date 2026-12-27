@@ -31,7 +31,7 @@ import {
 const fieldId = (field: Field) => `form-${field}`;
 
 interface ContactFormProps {
-  /** Адреса для листа, якщо форма не спрацювала. Порожня — показуємо заглушку. */
+  /** Адреса для листа, якщо форма не спрацювала. */
   email: string;
   /** Адреса політики приватності. Порожня — посилання вимкнене. */
   privacyHref: string;
@@ -209,7 +209,7 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
                     <div className="pb-4">
                       <ErrorText>
                         Nie udało się wysłać wiadomości. Twój tekst został w formularzu: spróbuj
-                        jeszcze raz albo napisz bezpośrednio na {email || "[adres e-mail]"}.
+                        jeszcze raz albo napisz bezpośrednio na {email}.
                       </ErrorText>
                     </div>
                   )}
