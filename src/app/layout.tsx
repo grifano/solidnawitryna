@@ -6,7 +6,6 @@ import { BackgroundGrid } from "@/components/BackgroundGrid";
 import { Button } from "@/components/Button";
 import { CursorDot } from "@/components/CursorDot";
 import { Logo } from "@/components/Logo";
-import { Navigation } from "@/components/Navigation";
 import { PosterText } from "@/components/PosterText";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TextLink } from "@/components/TextLink";
@@ -14,6 +13,7 @@ import portrait from "@/assets/serhii.jpg";
 import { EMAIL, PRIVACY_HREF, UPWORK_PROFILE } from "./company";
 import { dmSans } from "./fonts";
 import { HeaderByline } from "./HeaderByline";
+import { SiteNavigation } from "./SiteNavigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,12 +22,15 @@ export const metadata: Metadata = {
 };
 
 /* Шапка і футер спільні для всіх сторінок (docs/layout.md). Секції лежать на головній, тому якорі з «/». */
+const ABOUT = { label: "O mnie", href: "/about" };
+const CONTACT = { label: "Kontakt", href: "/contact" };
+
 const menu = [
   { label: "Usługi", href: "/#services" },
   { label: "Realizacje", href: "/#cases" },
   { label: "Cennik", href: "/#pricing" },
-  { label: "O mnie", href: "/#about" },
-  { label: "Kontakt", href: "/#form" },
+  ABOUT,
+  CONTACT,
 ];
 
 const FORM_HREF = "/#form";
@@ -37,6 +40,7 @@ const FORM_HREF = "/#form";
  * LinkedIn і Behance прибрано, поки немає адрес (рішення Сергія 27.12.2026).
  */
 const PROFILES = [{ label: "Upwork", href: UPWORK_PROFILE }];
+const FOOTER_LINKS = [ABOUT, CONTACT, { label: "Polityka prywatności", href: PRIVACY_HREF }];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -90,7 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }
         >
           {/* Поля панелі меню такі самі, як поля сторінки: пункти стоять на одній лінії з контентом. */}
-          <Navigation
+          <SiteNavigation
             items={menu}
             label="Menu główne"
             menuLabel="Menu"
@@ -164,14 +168,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
 
             {/* 375: одне під одним. 768: два рядки. Від 1024: один рядок, порядок як в описі. */}
-            <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch lg:flex-row lg:justify-between lg:gap-6">
-              <div className="contents md:flex md:justify-between md:gap-6 lg:contents">
+            <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div className="contents md:flex md:items-center md:justify-between md:gap-6 lg:contents">
                 <p>© 2026 SolidnaWitryna</p>
-                <p className="max-md:order-1 lg:order-1">
-                  <TextLink size="sm" href={PRIVACY_HREF}>
-                    Polityka prywatności
-                  </TextLink>
-                </p>
+                {/* py-2: висота посилання 37 px, пальцем легше влучити (не менше 24 px). */}
+                <ul className="flex flex-wrap gap-x-4 max-md:order-1 lg:order-1">
+                  {FOOTER_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <TextLink size="sm" href={link.href} className="py-2">
+                        {link.label}
+                      </TextLink>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <p>Projektuję i prowadzę strony firm z całej Polski.</p>
             </div>

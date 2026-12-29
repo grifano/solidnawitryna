@@ -20,9 +20,9 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 | 5 | Opinie | `reviews` | — | є |
 | 5a | Велика фраза | `statement` | — | є |
 | 6 | Cennik | `pricing` | Cennik | є |
-| 7 | O mnie | `about` | O mnie | є |
+| 7 | O mnie | `about` | — (пункт O mnie веде на `/about`) | є |
 | 8 | FAQ | `faq` | — | є |
-| 9 | Formularz | `form` | Kontakt | є, надсилає листи через Resend, коли задані змінні середовища |
+| 9 | Formularz | `form` | — (пункт Kontakt веде на `/contact`) | є, надсилає листи через Resend, коли задані змінні середовища |
 | 10 | Stopka | `footer` | — | є, у `src/app/layout.tsx`, опис у `docs/layout.md` |
 
 **Колір секцій** (рішення 26.12.2026). Уся сторінка на `canvas`. Інший фон має лише O mnie: темно-синій `#14245a` в обох темах. Вона відділяє пропозицію від розповіді про автора. Секція заввишки щонайменше на весь екран, тож коли вона стоїть у ньому, сусідніх секцій не видно. Коли O mnie доходить до середини екрана, фон сторінки плавно (600–900 мс) переходить у її колір, а після неї, вгору чи вниз, повертається до `canvas`.
@@ -229,7 +229,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 **Компоненти:** `Accordion`, `TextLink`.
 **Бракує:** нічого.
 
-## 9. Formularz · id: `form` (пункт меню «Kontakt»)
+## 9. Formularz · id: `form`
 
 **H2:** Napisz, czego potrzebujesz
 

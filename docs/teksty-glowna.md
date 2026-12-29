@@ -266,4 +266,4 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Przycisk:** Napisz, czego potrzebujesz
 
-**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · Polityka prywatności
+**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · O mnie · Kontakt · Polityka prywatności
