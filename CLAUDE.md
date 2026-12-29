@@ -8,7 +8,7 @@
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, шрифт DM Sans (`src/app/fonts.ts`, підмножини latin і latin-ext).
 - Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти: `src/components`. Картинки: `src/assets`.
-- Скрипти: `npm run dev` (розробка), `npm run build` (лише сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `storybook-static`, на сайті не публікуємо).
+- Скрипти: `npm run dev` (розробка), `npm run build` (Storybook і сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `public/storybook`, на сайті `/storybook`).
 - Джерело правди — код (`@theme`). Figma DS — орієнтир.
 
 ## Робота з Git
@@ -17,7 +17,7 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт (Vercel публікує кожен пуш). Тому перед пушем питай мене.
 - Інші гілки Vercel не збирає (`vercel.json`): прев'ю немає, зміни дивимось локально.
-- Від Google закриті лише адреси `*.vercel.app` (заголовок `X-Robots-Tag: noindex` у `next.config.ts`). На домені solidnawitryna.pl заборони немає, знімати нічого не треба.
+- Від Google закриті лише адреси `*.vercel.app` (заголовок `X-Robots-Tag: noindex` у `next.config.ts`). На домені solidnawitryna.pl закритий лише `/storybook`, знімати нічого не треба.
 
 ## Кольори
 
@@ -102,7 +102,7 @@
 - **ServiceRow:** рядок послуги на `surface`, сам не натискається, на hover світло під мишею (`Spotlight`). Пропси `title`, `description`, `illustration` (SVG), `works` (до трьох `CaseThumbnail`; без них текст займає місце праворуч). 375: картка в стовпчик; 768: ілюстрація ліворуч, решта праворуч; від 1024: усе в один ряд.
 - **PricingCard:** картка пакета в Cennik на `surface`, сама не натискається, станів немає, лише світло під мишею (`Spotlight`). Пропси `title` (`text-heading`), `illustration` (SVG; до 1024 над назвою, далі праворуч від неї), `prices` (ціни; у кожної `amount` — `text-heading`, не переноситься, `unit` — `text-lead`, `features` — список із галочками `accent` під нею, `missing` — чого немає, хоча є в іншому пакеті: хрестик і текст `text-muted`), `priceNote` (netto й brutto, рядок унизу картки; зірочки до нього картка ставить сама), `className`. Заповнює висоту батька: в одному ряді картки однаково високі.
 - **Navigation** (клієнтський): пропси `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`, `panelClassName` (бокові поля відкритого меню задає сторінка, класи з префіксом `max-lg:`), `panelFooter` (низ відкритого меню: кнопка до форми, пошта, підпис). Активний пункт `aria-current="page"`. Пункт `items` може бути `disabled` (з `disabledReason`). Менше 1024 px згортається в кнопку; меню розкривається від неї колом на весь екран (700 мс), сторінка під ним `inert`; закривається кнопкою, Escape або вибором пункту.
-- **SiteHeader** (клієнтський): шапка сайту. Пропси `start` (лого й підпис), `children` (`Navigation`). Їде за екраном; після початку скролу стає пігулкою (`surface`, рамка `line`, `shadow-floating`, відступ 8 px, 300 мс). Стан в атрибуті `data-scrolled`, вміст читає його через `group-data-scrolled/header:`. На предках меню не ставити `transform`.
+- **SiteHeader** (клієнтський): шапка сайту. Пропси `start` (лого й підпис), `children` (`Navigation`), `rowClassName` (класи рядка: ширину вмісту `max-w-page` задає сторінка). Їде за екраном; після початку скролу стає пігулкою (`surface`, рамка `line`, `shadow-floating`, відступ 8 px, 300 мс). Стан в атрибуті `data-scrolled`, вміст читає його через `group-data-scrolled/header:`. На предках меню не ставити `transform`.
 - **Logo:** `variant` `full` або `mark`; з `href` — посилання, без нього `role="img"`. Hover: знак припіднімається вправо (`rotate-6`). `disabled` (лише з `href`): без адреси (`aria-disabled`), у фокусі, hover немає.
 - **Chip:** коротка неінтерактивна позначка, рамка `line`, `text-caption`, `rounded-control`. Кілька — в `ul` > `li` з `flex flex-wrap gap-3`.
 - **TestimonialCard** (клієнтський): відгук клієнта. Пропси `quote`, `name`, `role`, `rating`, `translated` (позначка «(tłumaczenie)»), `original` і `originalLang` (кнопка «Pokaż oryginał» розгортає оригінал на картці), `siteHref`, `siteLabel`, `siteDisabled`, `siteDisabledReason` (живий сайт клієнта), `sourceHref`, `sourceLabel`, `sourceDisabled`, `sourceDisabledReason`, `revealDelay`. Сама картка не натискається, на hover світло під мишею (`Spotlight`); посилання відкриваються в новій вкладці. Hover і focus посилань: лінія під текстом малюється зліва направо (як підкреслення шапки в мобільному меню), значок зсувається на 2 px. Поява при прокрутці (підйом і проявлення, зірки по одній), без анімації при `motion-reduce` і без JS.
@@ -159,4 +159,4 @@
 - Остаточний опис головної, рішення заняття 7 (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти й чого бракує, зауваження): `docs/homepage.md`
 - Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Політика приватності (чернетка): `docs/polityka-prywatnosci.md`
-- Storybook: `npm run storybook` (http://localhost:6006), лише локально. Токени й компоненти дивимось там.
+- Storybook: `npm run storybook` (http://localhost:6006), на сайті `/storybook` (публічний, закритий від Google; рішення 27.12.2026). Токени й компоненти дивимось там.

@@ -54,7 +54,7 @@ export function BackgroundGrid({ className = "" }: BackgroundGridProps) {
     let py: number | null = null;
 
     const color = () =>
-      getComputedStyle(document.documentElement).getPropertyValue("--color-text-muted").trim() || "#9fb0dc";
+      getComputedStyle(document.documentElement).getPropertyValue("--color-text-muted").trim();
 
     const drawGrid = () => {
       gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -112,15 +112,18 @@ export function BackgroundGrid({ className = "" }: BackgroundGridProps) {
       // Гасимо слід: стираємо частку маски пропорційно часу кадру.
       tctx.setTransform(1, 0, 0, 1, 0, 0);
       tctx.globalCompositeOperation = "destination-out";
-      tctx.fillStyle = `rgba(0,0,0,${Math.min(1, (dt / FADE_MS) * 2.5)})`;
+      // Маска: важить лише непрозорість, тому колір той самий, що в ліній.
+      tctx.globalAlpha = Math.min(1, (dt / FADE_MS) * 2.5);
+      tctx.fillStyle = gctx.strokeStyle;
       tctx.fillRect(0, 0, trail.width, trail.height);
       // Нова пляма там, де зараз курсор.
       if (px !== null && py !== null) {
         tctx.globalCompositeOperation = "source-over";
         tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const g = tctx.createRadialGradient(px, py, 0, px, py, RADIUS);
-        g.addColorStop(0, "rgba(255,255,255,0.55)");
-        g.addColorStop(1, "rgba(255,255,255,0)");
+        g.addColorStop(0, gctx.strokeStyle as string);
+        g.addColorStop(1, "transparent");
+        tctx.globalAlpha = 0.55;
         tctx.fillStyle = g;
         tctx.fillRect(px - RADIUS, py - RADIUS, RADIUS * 2, RADIUS * 2);
       }

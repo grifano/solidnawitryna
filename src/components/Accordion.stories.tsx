@@ -7,7 +7,7 @@ const meta = {
   tags: ["autodocs"],
   decorators: [
     (Story) => (
-      <div className="max-w-page bg-canvas p-4 md:p-8">
+      <div className="bg-canvas p-4 md:p-8">
         <Story />
       </div>
     ),

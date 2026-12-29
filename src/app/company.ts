@@ -1,11 +1,7 @@
 /*
- * Контакти й дані фірми в одному місці: їх беруть футер, форма і політика приватності.
- * У дужках [ ] заглушки, справжні значення дає Сергій (дані фірми дослівно з CEIDG).
- * Поки EMAIL порожній, посилання на пошту вимкнене.
+ * Контакти в одному місці: їх беруть футер, меню, форма і політика приватності.
+ * Даних фірми (назва, NIP, адреса з CEIDG) на сайті поки немає (рішення Сергія 27.12.2026):
+ * додати перед офіційним запуском у футер і в політику.
  */
-export const EMAIL = "";
-export const EMAIL_LABEL = EMAIL || "[adres e-mail]";
-export const COMPANY_NAME = "[pełna nazwa firmy z CEIDG]";
-export const COMPANY_NIP = "[numer]";
-export const COMPANY_ADDRESS = "[adres firmy z CEIDG]";
+export const EMAIL = "sorlenk@gmail.com";
 export const PRIVACY_HREF = "/polityka-prywatnosci";

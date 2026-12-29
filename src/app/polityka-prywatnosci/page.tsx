@@ -3,7 +3,6 @@ import { Logo } from "@/components/Logo";
 import { Navigation } from "@/components/Navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TextLink } from "@/components/TextLink";
-import { COMPANY_ADDRESS, COMPANY_NAME, COMPANY_NIP } from "../company";
 import { sections, UPDATED_AT } from "./content";
 import { PrivacyIllustration } from "./PrivacyIllustration";
 
@@ -31,7 +30,10 @@ export default function PrivacyPolicy() {
         Przejdź do treści
       </a>
 
-      <SiteHeader start={<Logo href="/" label="solidnawitryna.pl, strona główna" />}>
+      <SiteHeader
+        rowClassName="max-w-page"
+        start={<Logo href="/" label="solidnawitryna.pl, strona główna" />}
+      >
         <Navigation
           items={menu}
           label="Menu główne"
@@ -90,9 +92,6 @@ export default function PrivacyPolicy() {
       <footer className="px-4 md:px-16">
         <div className="mx-auto flex max-w-page flex-col items-start gap-3 border-t border-line py-8 text-caption text-text-muted lg:flex-row lg:justify-between lg:gap-6">
           <p>© 2026 SolidnaWitryna</p>
-          <p>
-            {COMPANY_NAME} · NIP {COMPANY_NIP} · {COMPANY_ADDRESS}
-          </p>
           <p>
             <TextLink size="sm" href="/">
               Strona główna

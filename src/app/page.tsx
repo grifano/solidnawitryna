@@ -24,7 +24,7 @@ import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import portrait from "@/assets/serhii.jpg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
-import { COMPANY_ADDRESS, COMPANY_NAME, COMPANY_NIP, EMAIL, EMAIL_LABEL, PRIVACY_HREF } from "./company";
+import { EMAIL, PRIVACY_HREF } from "./company";
 import { ContactForm } from "./ContactForm";
 import { FaqIllustration } from "./FaqIllustration";
 import { FormIllustration } from "./FormIllustration";
@@ -126,15 +126,10 @@ const UPWORK_PROFILE =
   "https://www.upwork.com/freelancers/~018d80f89cc75022e7#portal-feedbacks-section";
 
 /*
- * Футер. Тексти дослівно з docs/homepage.md, розділ 10. Пошта й дані фірми — у company.ts.
- * Адреси профілів має дати Сергій. Поки адреси немає, посилання вимкнене (без href).
+ * Футер. Тексти дослівно з docs/homepage.md, розділ 10. Пошта — у company.ts.
+ * LinkedIn і Behance прибрано, поки немає адрес (рішення Сергія 27.12.2026).
  */
-const PROFILES = [
-  { label: "LinkedIn", href: "" },
-  { label: "Behance", href: "" },
-  { label: "Upwork", href: UPWORK_PROFILE },
-];
-const COMPANY = [COMPANY_NAME, `NIP ${COMPANY_NIP}`, COMPANY_ADDRESS];
+const PROFILES = [{ label: "Upwork", href: UPWORK_PROFILE }];
 
 const testimonials = [
   {
@@ -300,6 +295,7 @@ export default function Home() {
       </a>
 
       <SiteHeader
+        rowClassName="max-w-page"
         start={
           <>
             {/* Лого лежить зверху й має фон: підпис виїжджає з-під нього (див. HeroStage). */}
@@ -341,7 +337,9 @@ export default function Home() {
                   Napisz, czego potrzebujesz
                 </Button>
               </div>
-              {/* Пошту (mailto:) додати, коли буде справжня адреса: tempmail@mail.com чужа. */}
+              <p>
+                <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>
+              </p>
               {/* Від 768 px фото й підпис стоять у шапці. */}
               <p className="flex items-center gap-3 text-caption text-text-muted md:hidden">
                 <Image
@@ -688,8 +686,8 @@ export default function Home() {
             <div className="flex flex-col gap-4 md:items-start">
               <div className="flex flex-col items-start gap-2">
                 <p className="text-lead text-text-muted">Wolisz napisać bezpośrednio?</p>
-                <TextLink size="lg" href={`mailto:${EMAIL}`} disabled={!EMAIL}>
-                  {EMAIL_LABEL}
+                <TextLink size="lg" href={`mailto:${EMAIL}`}>
+                  {EMAIL}
                 </TextLink>
               </div>
               <Button size="lg" href={FORM_HREF}>
@@ -701,7 +699,7 @@ export default function Home() {
               <ul className="flex flex-col items-start gap-2 lg:flex-row lg:gap-8">
                 {PROFILES.map((profile) => (
                   <li key={profile.label}>
-                    <TextLink size="lg" href={profile.href} disabled={!profile.href}>
+                    <TextLink size="lg" href={profile.href}>
                       {profile.label}
                     </TextLink>
                   </li>
@@ -710,20 +708,17 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 375: одне під одним. 768–1439: два рядки. 1440: один рядок, порядок як в описі. */}
-          <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch xl:flex-row xl:justify-between xl:gap-6">
-            <div className="contents md:flex md:justify-between md:gap-6 xl:contents">
+          {/* 375: одне під одним. 768: два рядки. Від 1024: один рядок, порядок як в описі. */}
+          <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch lg:flex-row lg:justify-between lg:gap-6">
+            <div className="contents md:flex md:justify-between md:gap-6 lg:contents">
               <p>© 2026 SolidnaWitryna</p>
-              <p className="max-md:order-1 xl:order-1">
+              <p className="max-md:order-1 lg:order-1">
                 <TextLink size="sm" href={PRIVACY_HREF}>
                   Polityka prywatności
                 </TextLink>
               </p>
             </div>
-            <div className="contents md:flex md:justify-between md:gap-6 xl:contents">
-              <p className="md:shrink-0">Projektuję i prowadzę strony firm z całej Polski.</p>
-              <p className="md:text-right">{COMPANY.join(" · ")}</p>
-            </div>
+            <p>Projektuję i prowadzę strony firm z całej Polski.</p>
           </div>
         </div>
       </footer>

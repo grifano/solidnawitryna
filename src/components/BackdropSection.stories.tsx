@@ -63,7 +63,7 @@ _Секція, що плавно змінює фон усієї сторінки
 \`\`\`tsx
 import { BackdropSection } from "@/components/BackdropSection";
 
-<BackdropSection id="about" aria-labelledby="about-title" className="min-h-dvh py-section">
+<BackdropSection id="about" aria-labelledby="about-title" className="min-h-dvh">
   <h2 id="about-title" className="text-heading">Nazywam się Serhii</h2>
 </BackdropSection>
 \`\`\`

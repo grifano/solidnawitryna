@@ -41,6 +41,7 @@ _Шапка сайту. Щойно почався скрол, плавно ст�
 | --- | --- | --- |
 | \`start\` | ліва частина: лого й підпис; лежить над відкритим меню | обов'язковий |
 | \`children\` | права частина: \`Navigation\` | обов'язковий |
+| \`rowClassName\` | класи рядка з вмістом: ширину вмісту задає сторінка | — |
 
 ## Стани
 
@@ -66,7 +67,7 @@ _Шапка сайту. Щойно почався скрол, плавно ст�
       },
     },
   },
-  argTypes: { start: { control: false }, children: { control: false } },
+  argTypes: { start: { control: false }, children: { control: false }, rowClassName: { control: false } },
   args: {
     start: <Logo href="#top" />,
     children: <Navigation items={items} />,

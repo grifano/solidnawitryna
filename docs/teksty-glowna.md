@@ -18,7 +18,7 @@ Dec 26, 2026 (v6: тексти переписано доросліше й про
 | 7 | O mnie | затверджено 26.12, нижче |
 | 8 | FAQ | затверджено 26.12, нижче |
 | 9 | Formularz | затверджено, нижче |
-| 10 | Stopka | затверджено 26.12, нижче (дані JDG і пошта — заглушки) |
+| 10 | Stopka | затверджено 26.12, нижче (даних JDG, LinkedIn і Behance поки немає) |
 
 ---
 
@@ -226,7 +226,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Pod przyciskiem (RODO):** Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do odpowiedzi na twoją wiadomość. Więcej w [polityce prywatności].
 
-Мітки над полями, без підказок усередині. Помилка для порожнього поля — інструкція, для порушеного правила — опис правила; слова з мітки повторюємо. Без «proszę», «przepraszamy», «ups», «nieprawidłowy», «To pole jest wymagane». Адреса tempmail@mail.com — тимчасова, замінити на справжню. Поля «Adres strony» і мініаудиту поки немає (рішення 6.12.2026).
+Мітки над полями, без підказок усередині. Помилка для порожнього поля — інструкція, для порушеного правила — опис правила; слова з мітки повторюємо. Без «proszę», «przepraszamy», «ups», «nieprawidłowy», «To pole jest wymagane». Поля «Adres strony» і мініаудиту поки немає (рішення 6.12.2026).
 
 | Поле або ситуація | Текст |
 | --- | --- |
@@ -243,14 +243,14 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 | Wiadomość порожня | Napisz wiadomość. |
 | Wiadomość довша за 1000 знаків | Wiadomość może mieć do 1000 znaków. Teraz ma {liczba}. |
 | Успішне надсилання | Dziękuję za wiadomość. Odezwę się na podany adres e-mail w ciągu doby. |
-| Збій надсилання | Nie udało się wysłać wiadomości. Twój tekst został w formularzu: spróbuj jeszcze raz albo napisz bezpośrednio na tempmail@mail.com. |
+| Збій надсилання | Nie udało się wysłać wiadomości. Twój tekst został w formularzu: spróbuj jeszcze raz albo napisz bezpośrednio na sorlenk@gmail.com. |
 | Кнопка під час надсилання | Wysyłanie… |
 
 ---
 
 ## 10. Stopka
 
-Посилання на LinkedIn, Behance й Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. Адресу пошти й рік підставити справжні. Дані JDG — дослівно як у CEIDG (ті самі, що в політиці конфіденційності й RODO під формою).
+Посилання на Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. LinkedIn, Behance і даних JDG поки немає (рішення Сергія 27.12.2026); перед офіційним запуском дані JDG додати дослівно як у CEIDG (ті самі, що в політиці конфіденційності).
 
 **Wielki napis (wielkimi literami):** Zaczynamy?
 
@@ -258,10 +258,10 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Nad linkami:** Znajdziesz mnie też na
 
-**Linki:** LinkedIn · Behance · Upwork
+**Linki:** Upwork
 
-**E-mail:** Wolisz napisać bezpośrednio? [adres e-mail]
+**E-mail:** Wolisz napisać bezpośrednio? sorlenk@gmail.com
 
 **Przycisk:** Napisz, czego potrzebujesz
 
-**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · [pełna nazwa firmy z CEIDG] · NIP [numer] · [adres firmy z CEIDG] · Polityka prywatności
+**Dolny pasek:** © 2026 SolidnaWitryna · Projektuję i prowadzę strony firm z całej Polski. · Polityka prywatności
