@@ -8,7 +8,7 @@ const meta = {
   decorators: [
     (Story) => (
       <div className="bg-canvas p-8">
-        <div className="relative isolate flex max-w-reading flex-col gap-2 rounded-card border border-line bg-surface p-8">
+        <div className="relative isolate flex max-w-144 flex-col gap-2 rounded-card border border-line bg-surface p-8">
           <Story />
           <h3 className="text-lead-strong text-text">Strona firmy</h3>
           <p className="text-body text-text-muted">

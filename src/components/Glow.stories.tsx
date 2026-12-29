@@ -8,11 +8,11 @@ const meta = {
   // isolate: пляма лежить на -z-10 і без нього сховалася б за фоном полотна.
   decorators: [
     (Story) => (
-      <div className="isolate overflow-clip bg-canvas p-8 py-section">
+      <div className="isolate flex min-h-80 flex-col justify-center overflow-clip bg-canvas p-8">
         <div className="relative flex flex-col items-start gap-4">
           <Story />
           <h2 className="text-heading text-text">Ile kosztuje strona internetowa dla firmy?</h2>
-          <p className="max-w-reading text-lead text-text-muted">
+          <p className="max-w-144 text-lead text-text-muted">
             Płacisz jednorazową opłatę startową, a następnie miesięczny abonament za opiekę.
           </p>
         </div>
