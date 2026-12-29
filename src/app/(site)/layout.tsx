@@ -6,6 +6,7 @@ import { BackgroundGrid } from "@/components/BackgroundGrid";
 import { CursorDot } from "@/components/CursorDot";
 import { Logo } from "@/components/Logo";
 import { PosterText } from "@/components/PosterText";
+import { PreviewBar } from "@/components/sections/PreviewBar";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TextLink } from "@/components/TextLink";
 import portrait from "@/assets/serhii.jpg";
@@ -15,15 +16,19 @@ import {
   LINKEDIN_PROFILE,
   PRIVACY_HREF,
   UPWORK_PROFILE,
-} from "./company";
-import { AnchorScroll } from "./AnchorScroll";
-import { dmSans } from "./fonts";
-import { FormLinkButton } from "./FormLinkButton";
-import { HeaderByline } from "./HeaderByline";
-import { SiteNavigation } from "./SiteNavigation";
-import "./globals.css";
+} from "@/app/company";
+import { AnchorScroll } from "@/app/AnchorScroll";
+import { dmSans } from "@/app/fonts";
+import { FormLinkButton } from "@/app/FormLinkButton";
+import { HeaderByline } from "@/app/HeaderByline";
+import { SiteNavigation } from "@/app/SiteNavigation";
+import "@/app/globals.css";
+
+/* Повні адреси в openGraph. На Vercel це головний домен проєкту: після підключення свого домену зміниться сам. */
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(productionHost ? `https://${productionHost}` : "http://localhost:3000"),
   title: "SolidnaWitryna",
   description: "Strona, o którą nie trzeba się martwić.",
 };
@@ -34,7 +39,7 @@ const CONTACT = { label: "Kontakt", href: "/contact" };
 
 const menu = [
   { label: "Usługi", href: "/#services" },
-  { label: "Realizacje", href: "/#cases" },
+  { label: "Realizacje", href: "/work" },
   { label: "Cennik", href: "/#pricing" },
   ABOUT,
   CONTACT,
@@ -190,6 +195,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </footer>
+        <PreviewBar />
         {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
         <CursorDot />
         {/* Клік по якорю на поточній сторінці завжди докручує до секції, повторний теж. */}

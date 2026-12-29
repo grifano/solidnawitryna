@@ -1,28 +1,27 @@
 import { Glow } from "@/components/Glow";
 import { PinnedRow } from "@/components/PinnedRow";
 import { WorkCard } from "@/components/WorkCard";
-import { cOctopus, fresno, simplePrint } from "./works";
+import { CASES_HREF } from "./links";
+import { getProjects } from "./works";
 
 /* Тексти дослівно з docs/homepage.md, розділ 4. */
-const cases = [
-  {
-    ...fresno,
-    description:
-      "Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.",
-  },
-  {
-    ...cOctopus,
-    description:
-      "Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.",
-  },
-  {
-    ...simplePrint,
-    description:
-      "Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.",
-  },
-];
+const descriptions = {
+  fresno:
+    "Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.",
+  cOctopus:
+    "Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.",
+  simplePrint:
+    "Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.",
+};
 
-export function Cases() {
+export async function Cases() {
+  const { fresno, cOctopus, simplePrint } = await getProjects();
+  const cases = [
+    { ...fresno, description: descriptions.fresno },
+    { ...cOctopus, description: descriptions.cOctopus },
+    { ...simplePrint, description: descriptions.simplePrint },
+  ];
+
   return (
     <section
       id="cases"
@@ -47,7 +46,8 @@ export function Cases() {
           <WorkCard
             key={item.title}
             {...item}
-            linkLabel="Zobacz projekt"
+            /* Поки кейсу немає, картка лишається в цій секції: обіцяти перехід не можна. */
+            linkLabel={item.href === CASES_HREF ? undefined : "Zobacz projekt"}
             sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 50vw, (min-width: 48rem) 60vw, 92vw"
             className="w-full"
           />

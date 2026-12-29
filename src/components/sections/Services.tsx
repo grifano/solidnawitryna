@@ -3,33 +3,34 @@ import { Glow } from "@/components/Glow";
 import { ServiceRow } from "@/components/ServiceRow";
 import { FORM_HREF } from "./links";
 import { CareIllustration, LogoIllustration, SiteIllustration } from "./ServiceIllustrations";
-import { cOctopus, fresno, simplePrint } from "./works";
+import { getProjects } from "./works";
 
-/* Тексти дослівно з docs/homepage.md, розділ 3. */
-const services = [
-  {
-    title: "Strona firmy",
-    description:
-      "Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować.",
-    illustration: <SiteIllustration />,
-    works: [fresno, cOctopus, simplePrint],
-  },
-  {
-    title: "Logo na start",
-    description:
-      "Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową.",
-    illustration: <LogoIllustration />,
-    works: [cOctopus, simplePrint],
-  },
-  {
-    title: "Opieka po starcie",
-    description:
-      "Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.",
-    illustration: <CareIllustration />,
-  },
-];
+export async function Services() {
+  const { fresno, cOctopus, simplePrint } = await getProjects();
+  /* Тексти дослівно з docs/homepage.md, розділ 3. */
+  const services = [
+    {
+      title: "Strona firmy",
+      description:
+        "Przedstawiam twoją ofertę tak, aby klient szybko zrozumiał, czym się zajmujesz i jak się z tobą skontaktować.",
+      illustration: <SiteIllustration />,
+      works: [fresno, cOctopus, simplePrint],
+    },
+    {
+      title: "Logo na start",
+      description:
+        "Firmie bez logo projektuję prosty znak i dobieram do niego kolory oraz krój pisma. Jest to wliczone w opłatę startową.",
+      illustration: <LogoIllustration />,
+      works: [cOctopus, simplePrint],
+    },
+    {
+      title: "Opieka po starcie",
+      description:
+        "Po publikacji aktualizuję stronę, wykonuję kopie zapasowe i monitoruję jej działanie. Nie zajmuję się pozycjonowaniem, ale pomogę ci znaleźć agencję.",
+      illustration: <CareIllustration />,
+    },
+  ];
 
-export function Services() {
   return (
     <section
       id="services"

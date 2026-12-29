@@ -1,4 +1,4 @@
-import { EMAIL } from "../company";
+import { EMAIL } from "@/app/company";
 
 /*
  * Текст політики приватності дослівно з docs/polityka-prywatnosci.md (офіційна польська, без голосу марки).

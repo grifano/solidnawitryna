@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Кореневих layout два (сайт і адмінка), тому загальна 404 лежить у src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
+  // Записи кейсів читаємо з диска й під час роботи сайту: без цього Vercel не покладе їх на сервер.
+  outputFileTracingIncludes: { "/**": ["./src/content/work/**/*"] },
   // Storybook збирається в public/storybook. Next не віддає index.html для теки,
   // тому /storybook перенаправляємо на файл. Саме redirect, а не rewrite:
   // Storybook підключає файли відносними шляхами, їм потрібна адреса з /index.html.
@@ -23,6 +27,11 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?:.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      // Адмінка й прев'ю кейсів закриті від Google на будь-якому домені.
+      {
+        source: "/:area(keystatic|preview)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       // Storybook закритий від Google на будь-якому домені.

@@ -4,7 +4,7 @@ import { storybookCyrillic } from "./fonts";
 import "../src/app/globals.css";
 
 /*
- * Як і в src/app/layout.tsx, змінна шрифту ставиться на <html>: Tailwind бере
+ * Як і в src/app/(site)/layout.tsx, змінна шрифту ставиться на <html>: Tailwind бере
  * font-family саме звідти. Preview виконується всередині iframe Storybook,
  * тому це діє і на історії, і на сторінки docs (MDX).
  */
