@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* Лише для npm run dev: Keystatic переводить вхід через GitHub на 127.0.0.1, а Next без дозволу його блокує. */
+  allowedDevOrigins: ["127.0.0.1"],
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
