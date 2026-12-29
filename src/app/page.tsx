@@ -1,7 +1,6 @@
 import { Accordion } from "@/components/Accordion";
 import { BackdropSection } from "@/components/BackdropSection";
 import { Button } from "@/components/Button";
-import { CaptionedPhoto } from "@/components/CaptionedPhoto";
 import { Chip } from "@/components/Chip";
 import { Glow } from "@/components/Glow";
 import { PinnedRow } from "@/components/PinnedRow";
@@ -12,12 +11,10 @@ import { StatementText } from "@/components/StatementText";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
-import aboutApron from "@/assets/about-apron.jpg";
-import aboutBike from "@/assets/about-bike.jpg";
-import aboutPortrait from "@/assets/about-portrait.jpg";
 import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import simpleprintCover from "@/assets/simpleprint-cover.jpeg";
+import { AboutPhotos } from "./AboutPhotos";
 import { EMAIL, PRIVACY_HREF, UPWORK_PROFILE } from "./company";
 import { ContactForm } from "./ContactForm";
 import { FaqIllustration } from "./FaqIllustration";
@@ -497,29 +494,8 @@ export default function Home() {
             </p>
           </div>
 
-          {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде.
-              Усі три квадратні: велике на дві колонки рівне двом малим із проміжком. */}
-          <div className="order-first grid max-w-reading grid-cols-3 gap-3 self-start md:gap-4 lg:sticky lg:top-section lg:order-none lg:w-full lg:max-w-none">
-            <CaptionedPhoto
-              image={aboutPortrait}
-              alt="Serhii Orlenko w okularach i niebieskiej bandanie"
-              caption="Serhii Orlenko"
-              sizes="(min-width: 90rem) 27rem, (min-width: 64rem) 30vw, (min-width: 48rem) 24rem, 64vw"
-              className="col-span-2 row-span-2"
-            />
-            <CaptionedPhoto
-              image={aboutApron}
-              alt="Serhii w żółtym fartuchu je deser przy drewnianym stoliku"
-              caption="W kawiarni"
-              sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
-            />
-            <CaptionedPhoto
-              image={aboutBike}
-              alt="Serhii w kasku rowerowym na pomoście nad wodą"
-              caption="Na rowerze"
-              sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
-            />
-          </div>
+          {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде. */}
+          <AboutPhotos className="order-first lg:sticky lg:top-section lg:order-none" />
         </div>
       </BackdropSection>
 
