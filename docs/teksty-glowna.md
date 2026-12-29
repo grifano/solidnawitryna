@@ -15,7 +15,7 @@ Dec 26, 2026 (v6: тексти переписано доросліше й про
 | 5 | Opinie | затверджено, нижче (у коді) |
 | 5a | Велика фраза | затверджено 26.12, нижче |
 | 6 | Cennik | затверджено 26.12, нижче |
-| 7 | O mnie | затверджено 26.12, нижче |
+| 7 | O mnie | скорочено 29.12, нижче; повна розповідь у `docs/about.md` |
 | 8 | FAQ | затверджено 26.12, нижче |
 | 9 | Formularz | затверджено, нижче |
 | 10 | Stopka | затверджено 26.12, нижче (даних JDG, LinkedIn і Behance поки немає) |
@@ -170,13 +170,13 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 7. O mnie
 
-Три справжні фото поруч із текстом. Основний текст до 80 слів. Плашок із фактами й захопленнями немає (рішення 26.12.2026).
+Три справжні фото поруч із текстом. Основний текст — один короткий абзац (29.12.2026), решта на сторінці `/about`. Плашок із фактами й захопленнями немає (рішення 26.12.2026).
 
 **H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit 1:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
+**Akapit:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
 
-**Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
+**Link:** Więcej o mnie → `/about`
 
 **Podpisy zdjęć:** Serhii Orlenko · W kawiarni · Na rowerze
 
@@ -225,6 +225,8 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 **Lead:** Opisz w kilku zdaniach swoją firmę i to, czego oczekujesz od nowej strony. Szczegóły ustalimy wspólnie.
 
 **Pod przyciskiem (RODO):** Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do odpowiedzi na twoją wiadomość. Więcej w [polityce prywatności].
+
+**Pod formularzem:** Wolisz e-mail? [Zobacz inne formy kontaktu]
 
 Мітки над полями, без підказок усередині. Помилка для порожнього поля — інструкція, для порушеного правила — опис правила; слова з мітки повторюємо. Без «proszę», «przepraszamy», «ups», «nieprawidłowy», «To pole jest wymagane». Поля «Adres strony» і мініаудиту поки немає (рішення 6.12.2026).
 

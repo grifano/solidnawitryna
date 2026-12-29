@@ -187,9 +187,11 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit 1:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
+**Akapit:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
 
-**Akapit 2:** Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów, więc dopasowuję stronę do potrzeb twojej firmy.
+**Link:** Więcej o mnie → `/about`
+
+Секцію скорочено 29.12.2026 з дозволу Сергія: один абзац замість двох, решта розповіді на `/about` (`docs/about.md`).
 
 **Фото (рішення 26.12.2026):** одне велике й два малих поруч із ним, одне над одним. На кожному короткий підпис на плашці, шрифт наш (DM Sans). Велике — портрет Serhii; малі: за роботою і щось особисте. Фон секції темно-синій (`surface` з Dark) в обох темах.
 
@@ -200,7 +202,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Підписи:** Serhii Orlenko · W kawiarni · Na rowerze (фото у фартуху — з власної кавʼярні Сергія).
 
-**Компоненти:** `BackdropSection`, `CaptionedPhoto` ×3. Плашок `Chip` тут немає (рішення 26.12.2026). Ілюстрації теж немає (рішення 26.12.2026).
+**Компоненти:** `BackdropSection`, `CaptionedPhoto` ×3 (спільний блок `src/app/AboutPhotos.tsx`), `TextLink` (`md`, `accent`). Плашок `Chip` тут немає (рішення 26.12.2026). Ілюстрації теж немає (рішення 26.12.2026).
 **Бракує:** нічого.
 
 ## 8. FAQ · id: `faq`
@@ -242,6 +244,8 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 **Рядок під кнопкою:** Odezwę się w ciągu doby.
 
 **Pod przyciskiem (RODO):** Administratorem twoich danych jest Serhii Orlenko. Wykorzystuję je wyłącznie do odpowiedzi na twoją wiadomość. Więcej w [polityce prywatności].
+
+**Pod formularzem:** Wolisz e-mail? [Zobacz inne formy kontaktu] → `/contact` (додано 29.12.2026). Рядок під карткою форми на всіх ширинах, на 1024 і 1440 у правій колонці.
 
 **Помилки й повідомлення** — дослівно з таблиці в `docs/teksty-glowna.md`, розділ 9: порожні поля, формат пошти, понад 1000 знаків, успіх, збій.
 

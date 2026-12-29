@@ -469,7 +469,7 @@ export default function Home() {
 
       {/* Тексти дослівно з docs/homepage.md, розділ 7. Фон усієї сторінки тут темно-синій в обох
           темах. Від'ємні поля гасять поля main: без JS свій фон секції йде на всю ширину екрана.
-          Весь текст кольором text, без text-muted. */}
+          Весь текст кольором text, без text-muted; посилання на /about — accent. */}
       <BackdropSection
         id="about"
         aria-labelledby="about-title"
@@ -481,17 +481,12 @@ export default function Home() {
               Nazywam się Serhii i projektuję strony dla firm z całej Polski
             </h2>
             <p className="text-lead">
-              Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu i uwagi wymaga własna
-              firma. Strona internetowa często schodzi wtedy na dalszy plan. Projektuję dla
-              szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z
-              innych branż.
+              Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem
+              agencją, więc wszystko ustalasz bezpośrednio ze mną.
             </p>
-            <p className="text-lead">
-              Nie jestem agencją, dlatego wszystko ustalasz bezpośrednio ze mną. Poprawki w
-              tekście i nowe zdjęcia wprowadzam zwykle w ciągu jednego lub dwóch dni
-              roboczych. W pracy korzystam z AI i nie ograniczają mnie szablony kreatorów,
-              więc dopasowuję stronę do potrzeb twojej firmy.
-            </p>
+            <TextLink href="/about" className="self-start">
+              Więcej o mnie
+            </TextLink>
           </div>
 
           {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде. */}
@@ -550,7 +545,15 @@ export default function Home() {
             <FormIllustration />
           </div>
         </div>
-        <ContactForm email={EMAIL} privacyHref={PRIVACY_HREF} />
+        <div className="flex flex-col gap-6">
+          <ContactForm email={EMAIL} privacyHref={PRIVACY_HREF} />
+          <p>
+            Wolisz e-mail?{" "}
+            <span className="whitespace-nowrap">
+              <TextLink href="/contact">Zobacz inne formy kontaktu</TextLink>
+            </span>
+          </p>
+        </div>
       </section>
     </>
   );
