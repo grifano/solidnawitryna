@@ -18,7 +18,7 @@ Dec 26, 2026 (v6: тексти переписано доросліше й про
 | 7 | O mnie | скорочено 29.12, нижче; повна розповідь у `docs/about.md` |
 | 8 | FAQ | затверджено 26.12, нижче |
 | 9 | Formularz | затверджено, нижче |
-| 10 | Stopka | затверджено 26.12, нижче (даних JDG, LinkedIn і Behance поки немає) |
+| 10 | Stopka | затверджено 26.12, нижче (даних JDG поки немає) |
 
 ---
 
@@ -252,7 +252,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 ## 10. Stopka
 
-Посилання на Upwork — лише тут (і на картках відгуків): людина бачить, що я реальний. LinkedIn, Behance і даних JDG поки немає (рішення Сергія 27.12.2026); перед офіційним запуском дані JDG додати дослівно як у CEIDG (ті самі, що в політиці конфіденційності).
+Посилання на профілі — лише тут і на `/contact` (Upwork ще й на картках відгуків): людина бачить, що я реальний. Адреси LinkedIn і Behance Сергій дав 29.12.2026. Даних JDG поки немає (рішення Сергія 27.12.2026); перед офіційним запуском дані JDG додати дослівно як у CEIDG (ті самі, що в політиці конфіденційності).
 
 **Wielki napis (wielkimi literami):** Zaczynamy?
 
@@ -260,7 +260,7 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **Nad linkami:** Znajdziesz mnie też na
 
-**Linki:** Upwork
+**Linki:** LinkedIn · Behance · Upwork
 
 **E-mail:** Wolisz napisać bezpośrednio? sorlenk@gmail.com
 

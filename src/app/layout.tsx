@@ -10,7 +10,13 @@ import { PosterText } from "@/components/PosterText";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TextLink } from "@/components/TextLink";
 import portrait from "@/assets/serhii.jpg";
-import { EMAIL, PRIVACY_HREF, UPWORK_PROFILE } from "./company";
+import {
+  BEHANCE_PROFILE,
+  EMAIL,
+  LINKEDIN_PROFILE,
+  PRIVACY_HREF,
+  UPWORK_PROFILE,
+} from "./company";
 import { dmSans } from "./fonts";
 import { HeaderByline } from "./HeaderByline";
 import { SiteNavigation } from "./SiteNavigation";
@@ -36,10 +42,13 @@ const menu = [
 const FORM_HREF = "/#form";
 
 /*
- * Футер. Тексти дослівно з docs/layout.md. Пошта й профіль — у company.ts.
- * LinkedIn і Behance прибрано, поки немає адрес (рішення Сергія 27.12.2026).
+ * Футер. Тексти дослівно з docs/layout.md. Пошта й профілі — у company.ts.
  */
-const PROFILES = [{ label: "Upwork", href: UPWORK_PROFILE }];
+const PROFILES = [
+  { label: "LinkedIn", href: LINKEDIN_PROFILE },
+  { label: "Behance", href: BEHANCE_PROFILE },
+  { label: "Upwork", href: UPWORK_PROFILE },
+];
 const FOOTER_LINKS = [ABOUT, CONTACT, { label: "Polityka prywatności", href: PRIVACY_HREF }];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

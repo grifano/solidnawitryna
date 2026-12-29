@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { TextLink } from "@/components/TextLink";
-import { EMAIL, PRIVACY_HREF, UPWORK_PROFILE } from "../company";
+import {
+  BEHANCE_PROFILE,
+  EMAIL,
+  LINKEDIN_PROFILE,
+  PRIVACY_HREF,
+  UPWORK_PROFILE,
+} from "../company";
 import { ContactForm } from "../ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
@@ -8,6 +14,12 @@ export const metadata: Metadata = {
   title: "Kontakt | SolidnaWitryna",
   description: "Napisz e-mail albo wypełnij formularz. Odpowiadam w ciągu doby, także w weekendy.",
 };
+
+const PROFILES = [
+  { name: "LinkedIn", href: LINKEDIN_PROFILE },
+  { name: "Behance", href: BEHANCE_PROFILE },
+  { name: "Upwork", href: UPWORK_PROFILE },
+];
 
 /* Тексти дослівно з docs/contact.md; тексти самої форми — contact-form.ts. */
 export default function Contact() {
@@ -35,9 +47,13 @@ export default function Contact() {
             </TextLink>
             <CopyEmailButton email={EMAIL} />
           </div>
-          <TextLink href={UPWORK_PROFILE} className="self-start">
-            Zobacz mój profil na Upwork
-          </TextLink>
+          <ul className="flex flex-col items-start gap-3">
+            {PROFILES.map((profile) => (
+              <li key={profile.name}>
+                <TextLink href={profile.href}>Zobacz mój profil na {profile.name}</TextLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
