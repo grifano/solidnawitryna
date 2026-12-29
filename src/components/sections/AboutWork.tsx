@@ -1,3 +1,5 @@
+import { WorkIllustration } from "./AboutIllustrations";
+
 /* Тексти дослівно з docs/about.md. */
 export function AboutWork() {
   return (
@@ -6,9 +8,14 @@ export function AboutWork() {
       aria-labelledby="about-work-title"
       className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
     >
-      <h2 id="about-work-title" className="text-heading">
-        Jak wygląda współpraca
-      </h2>
+      <div className="flex max-w-reading flex-col gap-8">
+        <h2 id="about-work-title" className="text-heading">
+          Jak wygląda współpraca
+        </h2>
+        <div className="lg:w-3/4">
+          <WorkIllustration />
+        </div>
+      </div>
       <div className="flex max-w-reading flex-col gap-6">
         <p>
           Pracuję sam, dlatego od pierwszej wiadomości po opiekę nad stroną masz kontakt z jedną
