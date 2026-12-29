@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/page-metadata";
 import { getCachedWorks, getPublishedWork } from "@/app/work-content";
-import { shareImages } from "@/app/work-metadata";
 import { getPreviewWork } from "@/app/work-preview";
 import { CaseArticle } from "@/components/sections/CaseArticle";
 import { OtherWorks } from "@/components/sections/OtherWorks";
@@ -28,21 +28,19 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const found = await findWork(slug);
   if (!found) return { title: "Nie ma takiej strony | SolidnaWitryna" };
 
-  const { work } = found;
-  const title = `${work.title} | SolidnaWitryna`;
-  return {
-    title,
-    description: work.description,
-    openGraph: {
-      title,
-      description: work.description,
-      url: `/work/${slug}`,
-      siteName: "SolidnaWitryna",
-      locale: "pl_PL",
-      type: "article",
-      images: shareImages(work),
+  const { title, description, shareImage, coverAlt } = found.work;
+  return pageMetadata({
+    title: `${title} | SolidnaWitryna`,
+    description,
+    url: `/work/${slug}`,
+    type: "article",
+    image: {
+      url: shareImage.src,
+      width: shareImage.width,
+      height: shareImage.height,
+      alt: coverAlt,
     },
-  };
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

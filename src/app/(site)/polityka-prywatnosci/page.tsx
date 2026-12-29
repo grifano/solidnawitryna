@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import { sections, UPDATED_AT } from "./content";
 import { PrivacyIllustration } from "./PrivacyIllustration";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Polityka prywatności | SolidnaWitryna",
   description: "Zasady przetwarzania danych osobowych w serwisie solidnawitryna.pl.",
-};
+  url: "/polityka-prywatnosci",
+});
 
 export default function PrivacyPolicy() {
   /* Від 1024 px заголовок ліворуч і стоїть (sticky), поки їде текст, як у FAQ. */

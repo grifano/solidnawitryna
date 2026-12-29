@@ -29,8 +29,6 @@ const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(productionHost ? `https://${productionHost}` : "http://localhost:3000"),
-  title: "SolidnaWitryna",
-  description: "Strona, o którą nie trzeba się martwić.",
 };
 
 /* Шапка і футер спільні для всіх сторінок (docs/layout.md). Секції лежать на головній, тому якорі з «/». */
