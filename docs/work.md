@@ -48,4 +48,4 @@
 
 ## Звідки ведуть посилання
 
-Пункт меню Realizacje → `/work`. Картки й мініатюри на головній ведуть на кейс, щойно його опубліковано з адресою `fresno-samurai-arts` чи `c-octopus`; до того — на `/#cases`, без напису «Zobacz projekt». SimplePrint сторінки не має.
+Пункт меню Realizacje → `/work`. Картки й мініатюри на головній ведуть на кейс, щойно його опубліковано з адресою `fresno-samurai-arts`, `c-octopus` чи `simpleprint`; до того — на `/#cases`, без напису «Zobacz projekt».

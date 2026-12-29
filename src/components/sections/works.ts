@@ -6,19 +6,19 @@ import { CASES_HREF } from "./links";
 
 /*
  * Проєкти для карток у Realizacje і мініатюр у Usługi. Картка веде на кейс, щойно його опубліковано
- * в адмінці з адресою зі slug. До того — на секцію Realizacje. SimplePrint сторінки не матиме.
+ * в адмінці з адресою зі slug. До того — на секцію Realizacje.
  */
 const projects = {
   fresno: { title: "Fresno Samurai Arts", image: fresnoCover, slug: "fresno-samurai-arts" },
   cOctopus: { title: "C-Octopus", image: cOctopusCover, slug: "c-octopus" },
-  simplePrint: { title: "SimplePrint", image: simpleprintCover, slug: null },
+  simplePrint: { title: "SimplePrint", image: simpleprintCover, slug: "simpleprint" },
 };
 
 export async function getProjects() {
   const published = new Set((await getPublishedWorks()).map((work) => work.slug));
   const link = ({ slug, ...project }: (typeof projects)[keyof typeof projects]) => ({
     ...project,
-    href: slug && published.has(slug) ? `/work/${slug}` : CASES_HREF,
+    href: published.has(slug) ? `/work/${slug}` : CASES_HREF,
   });
   return {
     fresno: link(projects.fresno),
