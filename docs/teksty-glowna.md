@@ -70,7 +70,7 @@ Słowa w H1 (друкуються по літері кольором `accent`, �
 
 **Karta 2 — C-Octopus:** Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.
 
-**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.
+**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Na bazie symbolu klienta dopracowałem logo, dobrałem krój pisma i kolory, a potem zaprojektowałem i wdrożyłem stronę z katalogiem produktów.
 
 **Link na karcie (ze strzałką):** Zobacz projekt
 
@@ -174,11 +174,11 @@ Od ponad 10 lat zatrudniam freelancerów na Upwork i uważam, że Serhii jest je
 
 **H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
+**Akapit:** Sam prowadziłem punkt z lodami, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
 
 **Link:** Więcej o mnie → `/about`
 
-**Podpisy zdjęć:** Serhii Orlenko · W kawiarni · Na rowerze
+**Podpisy zdjęć:** Serhii Orlenko · Z lodami · Na rowerze
 
 ---
 

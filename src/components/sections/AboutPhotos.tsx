@@ -22,7 +22,7 @@ export function AboutPhotos({ className = "" }: { className?: string }) {
       <CaptionedPhoto
         image={aboutApron}
         alt="Serhii w żółtym fartuchu je deser przy drewnianym stoliku"
-        caption="W kawiarni"
+        caption="Z lodami"
         sizes="(min-width: 90rem) 13rem, (min-width: 64rem) 15vw, (min-width: 48rem) 12rem, 31vw"
       />
       <CaptionedPhoto

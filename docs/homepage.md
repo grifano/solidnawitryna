@@ -95,7 +95,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Karta 2 — C-Octopus:** Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.
 
-**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.
+**Karta 3 — SimplePrint:** Amerykańska platforma druku na żądanie. Na bazie symbolu klienta dopracowałem logo, dobrałem krój pisma i kolory, a potem zaprojektowałem i wdrożyłem stronę z katalogiem produktów.
 
 Кнопки в секції немає: кожна картка веде на кейс.
 
@@ -181,7 +181,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **H2:** Nazywam się Serhii i projektuję strony dla firm z całej Polski
 
-**Akapit:** Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
+**Akapit:** Sam prowadziłem punkt z lodami, dlatego wiem, ile czasu wymaga własna firma. Nie jestem agencją, więc wszystko ustalasz bezpośrednio ze mną.
 
 **Link:** Więcej o mnie → `/about`
 
@@ -194,7 +194,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1024:** текст ліворуч, фото праворуч, вирівняні по верху.
 - **1440:** те саме, що на 1024.
 
-**Підписи:** Serhii Orlenko · W kawiarni · Na rowerze (фото у фартуху — з власної кавʼярні Сергія).
+**Підписи:** Serhii Orlenko · Z lodami · Na rowerze (фото у фартуху — з точки з морозивом, яку вів Сергій).
 
 **Компоненти:** `CaptionedPhoto` ×3 (спільний блок `src/components/sections/AboutPhotos.tsx`), `TextLink` (`md`, `accent`). Плашок `Chip` тут немає (рішення 26.12.2026). Ілюстрації теж немає (рішення 26.12.2026).
 **Бракує:** нічого.

@@ -18,10 +18,15 @@ export function AboutIntro() {
           Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji.
         </p>
         <p>
-          Zanim zająłem się projektowaniem, prowadziłem własną kawiarnię. Pamiętam, jak łatwo
-          odłożyć stronę na później, kiedy na miejscu czekają klienci i dostawy. Dlatego
-          przejmuję cały ten temat: od pierwszego szkicu po poprawki, gdy strona już działa.
+          Pierwsze zlecenia na strony wziąłem w 2021 roku. Najbardziej lubię patrzeć, jak z luźnego
+          pomysłu powstaje coś, z czego ludzie naprawdę korzystają.
         </p>
+        <p>
+          Latem 2025 roku sam byłem po drugiej stronie i przez cały sezon prowadziłem punkt z
+          lodami. Przygotowałem dla niego stronę, ulotki i profil na Facebooku. Wiem więc, jak
+          trudno znaleźć na to czas, kiedy masz na głowie całą firmę.
+        </p>
+        <p>Po pracy jeżdżę na rowerze i gram na gitarze.</p>
       </div>
       <AboutPhotos />
     </section>

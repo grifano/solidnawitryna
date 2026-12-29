@@ -18,11 +18,17 @@ export function AboutWork() {
       </div>
       <div className="flex max-w-reading flex-col gap-6">
         <p>
-          Pracuję sam, dlatego od pierwszej wiadomości po opiekę nad stroną masz kontakt z jedną
-          osobą. Najpierw pytam o twoją firmę i klientów, a dopiero potem projektuję.
+          Pracuję sam, więc od pierwszej wiadomości po opiekę nad stroną rozmawiasz bezpośrednio ze
+          mną. Najpierw pytam, po co ci strona, kim są twoi klienci i jak dziś do ciebie trafiają:
+          dzwonią, piszą czy rezerwują przez aplikację.
         </p>
         <p>
-          Korzystam przy tym z AI. Przyspiesza pracę, ale o tym, co trafia na stronę, decydujemy
+          Jeśli w jakiejś sprawie mam inne zdanie, najpierw cię wysłucham, a potem wyjaśnię swoje.
+          Gdy klienci oglądają twoją stronę głównie na telefonie, od telefonu zaczniemy. A jeśli
+          tekst będzie za długi, zaproponuję, co skrócić.
+        </p>
+        <p>
+          Korzystam też z AI. Przyspiesza pracę, ale o tym, co trafia na stronę, decydujemy
           my: ty i ja.
         </p>
       </div>

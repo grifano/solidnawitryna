@@ -14,7 +14,7 @@ export function About() {
           Nazywam się Serhii i projektuję strony dla firm z całej Polski
         </h2>
         <p className="text-lead">
-          Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem
+          Sam prowadziłem punkt z lodami, dlatego wiem, ile czasu wymaga własna firma. Nie jestem
           agencją, więc wszystko ustalasz bezpośrednio ze mną.
         </p>
         <TextLink href="/about" className="self-start">

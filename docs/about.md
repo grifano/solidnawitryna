@@ -28,9 +28,13 @@
 
 **Lead:** Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji.
 
-**Akapit:** Zanim zająłem się projektowaniem, prowadziłem własną kawiarnię. Pamiętam, jak łatwo odłożyć stronę na później, kiedy na miejscu czekają klienci i dostawy. Dlatego przejmuję cały ten temat: od pierwszego szkicu po poprawki, gdy strona już działa.
+**Akapit 1:** Pierwsze zlecenia na strony wziąłem w 2021 roku. Najbardziej lubię patrzeć, jak z luźnego pomysłu powstaje coś, z czego ludzie naprawdę korzystają.
 
-**Фото:** ті самі три, що в O mnie на головній. Підписи: Serhii Orlenko · W kawiarni · Na rowerze.
+**Akapit 2:** Latem 2025 roku sam byłem po drugiej stronie i przez cały sezon prowadziłem punkt z lodami. Przygotowałem dla niego stronę, ulotki i profil na Facebooku. Wiem więc, jak trudno znaleźć na to czas, kiedy masz na głowie całą firmę.
+
+**Akapit 3:** Po pracy jeżdżę na rowerze i gram na gitarze.
+
+**Фото:** ті самі три, що в O mnie на головній. Підписи: Serhii Orlenko · Z lodami · Na rowerze.
 
 - **375:** заголовок і текст, під ними фото: велике ліворуч, два малих праворуч одне над одним.
 - **768:** так само, текст і фото не ширші за 576 px.
@@ -43,32 +47,41 @@
 
 **H2:** Z kim pracowałem
 
-**Akapit 1:** Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Współpracowałem między innymi ze szkołą sztuk walki z Kalifornii, izraelską firmą od monitoringu wideo i amerykańską platformą druku na żądanie. Teraz pracuję z firmami w Polsce.
+**Akapit 1:** Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Projektowałem między innymi dla szkoły sztuk walki z Kalifornii i izraelskiej firmy od monitoringu wideo.
 
-**Akapit 2:** Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
+**Akapit 2:** Dłużej, od 2023 do 2025 roku, pracowałem nad SimplePrint, amerykańską platformą do zamawiania nadruków na koszulkach i innych produktach. Założyciel przyszedł z pierwszymi pomysłami na logo. Zostawiłem jego symbol listka, dobrałem krój pisma i kolory, a potem zaprojektowałem i wdrożyłem stronę z katalogiem. Postępy omawialiśmy co tydzień.
+
+**Akapit 3:** Teraz projektuję dla firm w Polsce: szkół, studiów, gabinetów i warsztatów. Jeśli działasz w innej branży, też napisz.
 
 **Посилання:** Zobacz realizacje → `/#cases`
 
+**Відгук** (Upwork, 2022, вибрав Сергій 29.12.2026): Elena B., Klientka z Upwork. „Serhii ukończył stronę, nad którą długo pracowali inni freelancerzy i którą w zasadzie porzucili. Uratował projekt i doprowadził go do końca. (…) Nadal będę z nim współpracować przy aktualizacjach strony.” (tłumaczenie)
+Оригінал: "Serhii successfully completed a website that was a long time in the making by other freelancers who basically abandoned it. He saved the project, and took it to the finish line. (…) I will continue working with him on website updates."
+
+**Akapit 4** (для рекрутерів): Ukończyłem półroczny kurs UX/UI w GoIT, a teraz rozwijam też własną aplikację mobilną. Więcej o moim doświadczeniu znajdziesz na LinkedIn. · LinkedIn веде на профіль
+
 **Ілюстрація:** профіль фрилансера з оцінками й готовими проєктами, поруч глобус (варіант B, вибрав Сергій 29.12.2026).
 
-- **375:** заголовок, ілюстрація, текст і посилання одне під одним.
+- **375:** заголовок, ілюстрація, текст, посилання, відгук і абзац для рекрутерів одне під одним.
 - **768:** так само, текст та ілюстрація до 576 px.
-- **1024:** заголовок та ілюстрація під ним ліворуч, текст і посилання праворуч.
+- **1024:** заголовок та ілюстрація під ним ліворуч, решта праворуч.
 - **1440:** те саме, що на 1024.
 
-**Компоненти:** `TextLink` (`md`), ілюстрація `ExperienceIllustration` (`src/components/sections/AboutIllustrations.tsx`).
+**Компоненти:** `TextLink` (`md`), `TestimonialCard`, ілюстрація `ExperienceIllustration` (`src/components/sections/AboutIllustrations.tsx`).
 
 ## 3. Співпраця · id: `about-work`
 
 **H2:** Jak wygląda współpraca
 
-**Akapit 1:** Pracuję sam, dlatego od pierwszej wiadomości po opiekę nad stroną masz kontakt z jedną osobą. Najpierw pytam o twoją firmę i klientów, a dopiero potem projektuję.
+**Akapit 1:** Pracuję sam, więc od pierwszej wiadomości po opiekę nad stroną rozmawiasz bezpośrednio ze mną. Najpierw pytam, po co ci strona, kim są twoi klienci i jak dziś do ciebie trafiają: dzwonią, piszą czy rezerwują przez aplikację.
 
-**Akapit 2:** Korzystam przy tym z AI. Przyspiesza pracę, ale o tym, co trafia na stronę, decydujemy my: ty i ja.
+**Akapit 2:** Jeśli w jakiejś sprawie mam inne zdanie, najpierw cię wysłucham, a potem wyjaśnię swoje. Gdy klienci oglądają twoją stronę głównie na telefonie, od telefonu zaczniemy. A jeśli tekst będzie za długi, zaproponuję, co skrócić.
+
+**Akapit 3:** Korzystam też z AI. Przyspiesza pracę, ale o tym, co trafia na stronę, decydujemy my: ty i ja.
 
 **Ілюстрація:** одна людина за ноутбуком відповідає на дзвінок (варіант A, вибрав Сергій 29.12.2026).
 
-- **375:** заголовок, ілюстрація, під ним два абзаци.
+- **375:** заголовок, ілюстрація, під ним три абзаци.
 - **768:** так само, текст та ілюстрація до 576 px.
 - **1024:** заголовок та ілюстрація під ним ліворуч, абзаци праворуч.
 - **1440:** те саме, що на 1024.

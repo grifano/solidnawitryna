@@ -11,7 +11,7 @@ const descriptions = {
   cOctopus:
     "Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.",
   simplePrint:
-    "Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.",
+    "Amerykańska platforma druku na żądanie. Na bazie symbolu klienta dopracowałem logo, dobrałem krój pisma i kolory, a potem zaprojektowałem i wdrożyłem stronę z katalogiem produktów.",
 };
 
 export async function Cases() {

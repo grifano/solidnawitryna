@@ -1,7 +1,9 @@
+import { LINKEDIN_PROFILE, UPWORK_PROFILE } from "@/app/company";
+import { TestimonialCard } from "@/components/TestimonialCard";
 import { TextLink } from "@/components/TextLink";
 import { ExperienceIllustration } from "./AboutIllustrations";
 
-/* Тексти дослівно з docs/about.md. */
+/* Тексти дослівно з docs/about.md. Відгук з Upwork (грудень 2022), оригінал дослівно, пропуск (…) однаковий. */
 export function AboutExperience() {
   return (
     <section
@@ -19,15 +21,36 @@ export function AboutExperience() {
       </div>
       <div className="flex max-w-reading flex-col items-start gap-6">
         <p>
-          Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Współpracowałem między
-          innymi ze szkołą sztuk walki z Kalifornii, izraelską firmą od monitoringu wideo i
-          amerykańską platformą druku na żądanie. Teraz pracuję z firmami w Polsce.
+          Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Projektowałem między
+          innymi dla szkoły sztuk walki z Kalifornii i izraelskiej firmy od monitoringu wideo.
         </p>
         <p>
-          Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z
-          innych branż.
+          Dłużej, od 2023 do 2025 roku, pracowałem nad SimplePrint, amerykańską platformą do
+          zamawiania nadruków na koszulkach i innych produktach. Założyciel przyszedł z pierwszymi
+          pomysłami na logo. Zostawiłem jego symbol listka, dobrałem krój pisma i kolory, a potem
+          zaprojektowałem i wdrożyłem stronę z katalogiem. Postępy omawialiśmy co tydzień.
+        </p>
+        <p>
+          Teraz projektuję dla firm w Polsce: szkół, studiów, gabinetów i warsztatów. Jeśli działasz
+          w innej branży, też napisz.
         </p>
         <TextLink href="/#cases">Zobacz realizacje</TextLink>
+        <TestimonialCard
+          name="Elena B."
+          role="Klientka z Upwork"
+          quote="Serhii ukończył stronę, nad którą długo pracowali inni freelancerzy i którą w zasadzie porzucili. Uratował projekt i doprowadził go do końca. (…) Nadal będę z nim współpracować przy aktualizacjach strony."
+          original="Serhii successfully completed a website that was a long time in the making by other freelancers who basically abandoned it. He saved the project, and took it to the finish line. (…) I will continue working with him on website updates."
+          translated
+          sourceHref={UPWORK_PROFILE}
+        />
+        <p>
+          Ukończyłem półroczny kurs UX/UI w GoIT, a teraz rozwijam też własną aplikację mobilną.
+          Więcej o moim doświadczeniu znajdziesz na{" "}
+          {/* Крапка не відривається від посилання на новий рядок. */}
+          <span className="whitespace-nowrap">
+            <TextLink href={LINKEDIN_PROFILE}>LinkedIn</TextLink>.
+          </span>
+        </p>
       </div>
     </section>
   );

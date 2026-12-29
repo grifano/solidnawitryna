@@ -57,7 +57,7 @@ _Квадратне фото з коротким підписом на плаш�
 import { CaptionedPhoto } from "@/components/CaptionedPhoto";
 import photo from "@/assets/about-apron.jpg";
 
-<CaptionedPhoto image={photo} alt="Serhii w żółtym fartuchu" caption="W kawiarni" />
+<CaptionedPhoto image={photo} alt="Serhii w żółtym fartuchu" caption="Z lodami" />
 \`\`\`
 `,
       },
@@ -73,7 +73,7 @@ import photo from "@/assets/about-apron.jpg";
   args: {
     image: photo,
     alt: "Serhii w żółtym fartuchu je deser przy drewnianym stoliku",
-    caption: "W kawiarni",
+    caption: "Z lodami",
     sizes: "36rem",
   },
 } satisfies Meta<typeof CaptionedPhoto>;

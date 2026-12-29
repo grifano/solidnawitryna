@@ -125,7 +125,7 @@
 
 ### 9. Симпатія — тільки справжня
 **Правило.** Перед розмовою досліджую клієнта і шукаю справжнє спільне. Вигадана схожість — це маніпуляція.
-**Моя справжня схожість.** Я сам вів малий бізнес (кав'ярню). *«Sam prowadziłem małą kawiarnię. Wiem, że właściciel nie ma czasu na stronę.»*
+**Моя справжня схожість.** Я сам вів малий бізнес (точка з морозивом, сезон 2025). *«Sam prowadziłem punkt z lodami. Wiem, że właściciel nie ma czasu na stronę.»*
 **Комплімент — тільки конкретний і правдивий.**
 **На сайті.** Справжнє фото, «Про мене» людською мовою.
 
@@ -186,7 +186,7 @@
 
 **Carnegie.** Talk in terms of the client's wants; don't criticise; see from their side; let them talk; let the idea be theirs; dramatise (before/after on phone); appeal to nobler motives (care for their own customers); admit mistakes quickly.
 
-**Cialdini.** Reciprocity (bounded personal gift that really exists in the pricing model, e.g. first-year domain or 30-day free fixes; free mini-audit later); accept thanks without devaluing; rejection-then-retreat (2 packages, Rozszerzony first; retreat to Podstawowy, never to a site without subscription); honest loss framing on the prospect's own site; authority before the meeting (short bio + C-Octopus, Fresno Samurai Arts); admit a small weakness then a benefit; commitment (question-form asks, "OK" summaries, client-written goal quoted in offer, 5-question self-check → mini-audit form); social proof (translated English reviews labelled, Upwork, honest Koszalin pilots); genuine liking (Serhii ran a small café, real photo).
+**Cialdini.** Reciprocity (bounded personal gift that really exists in the pricing model, e.g. first-year domain or 30-day free fixes; free mini-audit later); accept thanks without devaluing; rejection-then-retreat (2 packages, Rozszerzony first; retreat to Podstawowy, never to a site without subscription); honest loss framing on the prospect's own site; authority before the meeting (short bio + C-Octopus, Fresno Samurai Arts); admit a small weakness then a benefit; commitment (question-form asks, "OK" summaries, client-written goal quoted in offer, 5-question self-check → mini-audit form); social proof (translated English reviews labelled, Upwork, honest Koszalin pilots); genuine liking (Serhii ran a seasonal ice cream stand in 2025, real photo).
 
 **Before publishing.** Run the checklist above. Main CTA: the form, the only action on the page (no Calendly for now, decision 06.12.2026).
 
