@@ -13,7 +13,7 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 
 | № | Секція | id | Пункт меню | У коді |
 | --- | --- | --- | --- | --- |
-| 1 | Навігація | `header` | — | є, у `src/app/layout.tsx`, опис у `docs/layout.md` |
+| 1 | Навігація | `header` | — | є, у `src/app/(site)/layout.tsx`, опис у `docs/layout.md` |
 | 2 | Hero | `top` | лого | є |
 | 3 | Usługi | `services` | Usługi | є |
 | 4 | Realizacje | `cases` | Realizacje | є |
@@ -23,7 +23,7 @@ Dec 26, 2026 · рішення заняття 7, зведені з `docs/plan.md
 | 7 | O mnie | `about` | — (пункт O mnie веде на `/about`) | є |
 | 8 | FAQ | `faq` | — | є |
 | 9 | Formularz | `form` | — (пункт Kontakt веде на `/contact`) | є, надсилає листи через Resend, коли задані змінні середовища |
-| 10 | Stopka | `footer` | — | є, у `src/app/layout.tsx`, опис у `docs/layout.md` |
+| 10 | Stopka | `footer` | — | є, у `src/app/(site)/layout.tsx`, опис у `docs/layout.md` |
 
 **Колір і висота секцій** (рішення Сергія 29.12.2026, скасовує темно-синій фон O mnie від 26.12.2026). Усі секції стоять на `canvas` і йдуть за темою, фон сторінки під час скролу не змінюється. Висоту кожної дають вміст і відступи `py-section`, мінімальної висоти на весь екран немає. Картки мають заливку `surface`, щоб не губилися на `canvas`.
 
@@ -83,7 +83,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1440:** те саме, що на 1024.
 
 **Компоненти:** `ServiceRow` ×3, `CaseThumbnail`, `Button` (`primary`, `lg`). Ілюстрації — `src/components/sections/ServiceIllustrations.tsx` (частина сторінки).
-**Бракує:** сторінок кейсів (мініатюри ведуть на `#cases`).
+**Бракує:** нічого. Мініатюра веде на кейс, щойно його опубліковано, до того — на `#cases` (`docs/work.md`).
 
 ## 4. Realizacje · id: `cases`
 
@@ -111,7 +111,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **Без JS і при `motion-reduce`:** секція не закріплюється, ряд гортається вбік звичайною прокруткою.
 
 **Компоненти:** `PinnedRow`, `WorkCard` ×3, `CursorDot`.
-**Бракує:** сторінок кейсів.
+**Бракує:** нічого. Картка веде на кейс, щойно його опубліковано; до того — на `#cases`, без напису «Zobacz projekt» (`docs/work.md`).
 
 ## 5. Opinie · id: `reviews`
 
@@ -275,7 +275,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Загальне**
 
-- 0.1. **Посилань на неіснуючі сторінки — 8:** картки Realizacje (3), мініатюри Usługi (5). Адреси кейсів ще не вирішені. Сторінка політики (`/polityka-prywatnosci`) є.
+- 0.1. Посилань на неіснуючі сторінки немає: картки й мініатюри ведуть на кейс лише після публікації (29.12.2026).
 - 0.3. Текстове посилання потрібне в секціях 2, 8, 9 і 10, компонент `TextLink` є з 26.12.2026. У футері він уже стоїть, у Hero ще звичайна розмітка.
 - 0.4. `Globe` є в системі, але місця на сторінці йому ще не вибрано.
 
@@ -285,7 +285,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **4. Realizacje**
 
-- 4.1. Секцію опубліковано 26.12.2026 до появи сторінок кейсів: поки що картки ведуть на `#cases`. Коли сторінки будуть, поміняти адреси в `src/components/sections/works.ts`.
+- 4.1. Секцію опубліковано 26.12.2026 до появи сторінок кейсів: картки без опублікованого кейсу ведуть на `#cases`. Адресу вибирає `src/components/sections/works.ts` сам.
 
 **6. Cennik**
 

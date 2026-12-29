@@ -7,7 +7,7 @@
 Маркетинговий сайт solidnawitryna.pl (польською) — окремий бізнес: прості сайти з абонементом для малого сервісного бізнесу в Польщі.
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, шрифт DM Sans (`src/app/fonts.ts`, підмножини latin і latin-ext).
-- Сторінки й стилі: `src/app`. Секції сторінок: `src/components/sections`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти системи: `src/components`. Картинки: `src/assets`.
+- Сторінки сайту: `src/app/(site)`, адмінка: `src/app/(admin)`, стилі: `src/app/globals.css`. Секції сторінок: `src/components/sections`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти системи: `src/components`. Картинки: `src/assets`.
 - Скрипти: `npm run dev` (розробка), `npm run build` (Storybook і сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `public/storybook`, на сайті `/storybook`).
 - Джерело правди — код (`@theme`). Figma DS — орієнтир.
 
@@ -140,7 +140,7 @@
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/…"`), не з `public`.
 - Після змін у компонентах оновлюй його історію (Controls) і документацію в Storybook. Новий компонент: одразу історія й docs, потім рядок у розділі «Компоненти».
 - **Секції сторінок** (рішення 29.12.2026): кожну нову секцію створюй у `src/components/sections/`, одна секція — один файл (`Hero.tsx`, `Pricing.tsx`). Там само лежить усе, що належить лише секціям: ілюстрації, форма, спільні посилання (`links.ts`) і проєкти (`works.ts`). `page.tsx` лише збирає секції в потрібному порядку. Секції не є компонентами системи: історій у Storybook не потребують, у розділ «Компоненти» не вносяться.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
 
 ## Форма заявки
 
@@ -149,6 +149,12 @@
 - Змінні: `RESEND_API_KEY`, `CONTACT_EMAIL_TO` (куди) і необов'язкова `CONTACT_EMAIL_FROM` (від кого; без неї тестовий відправник Resend). Лежать у `.env.local` і у Vercel, пояснення в `.env.example`.
 - Файли `.env*` не читаємо й не показуємо, крім `.env.example`.
 - Успіх показуємо, лише коли Resend прийняв лист. Помилку пишемо в `console.error` на сервері без ключа й без даних заявки.
+
+## Кейси й адмінка
+
+- Keystatic на `/keystatic` (налаштування — `src/keystatic.config.ts`), зберігає комітами в GitHub. Записи: `src/content/work`, картинки: `src/assets/work`. Опис — `docs/work.md`.
+- Чернетка не потрапляє ні в список, ні на свою адресу; видно її лише в прев'ю (`src/app/preview`). Збірка має проходити й без жодного кейсу.
+- Змінні: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Без них сайт працює, а вхід в адмінку — ні.
 
 ## Посилання
 
@@ -160,6 +166,7 @@
 - Остаточний опис головної, рішення заняття 7 (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти й чого бракує, зауваження): `docs/homepage.md`
 - Сторінка «Про мене», `/about` (секції, id, поведінка, тексти): `docs/about.md`
 - Сторінка «Контакти», `/contact` (секції, id, поведінка, тексти): `docs/contact.md`
+- Сторінки «Realizacje», `/work` і кейси, адмінка, 404: `docs/work.md`
 - Спільне для всіх сторінок (навігація, футер, обгортка): `docs/layout.md`
 - Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Політика приватності (чернетка): `docs/polityka-prywatnosci.md`
