@@ -162,12 +162,7 @@ export function BackgroundGrid({ className = "" }: BackgroundGridProps) {
     const scheme = window.matchMedia("(prefers-color-scheme: light)");
     scheme.addEventListener("change", onTheme);
     const mo = new MutationObserver(onTheme);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-backdrop"] });
-    // BackdropSection змінює кольори плавно: коли перехід закінчився, беремо остаточний колір ліній.
-    const onRootTransition = (e: TransitionEvent) => {
-      if (e.target === document.documentElement && e.propertyName === "--color-text-muted") onTheme();
-    };
-    document.documentElement.addEventListener("transitionend", onRootTransition);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     return () => {
       cancelAnimationFrame(raf);
@@ -176,7 +171,6 @@ export function BackgroundGrid({ className = "" }: BackgroundGridProps) {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       scheme.removeEventListener("change", onTheme);
       mo.disconnect();
-      document.documentElement.removeEventListener("transitionend", onRootTransition);
     };
   }, []);
 

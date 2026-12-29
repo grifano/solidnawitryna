@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicy() {
-  /* Від 1024 px заголовок ліворуч і стоїть (sticky), поки їде текст, як фото в O mnie. */
+  /* Від 1024 px заголовок ліворуч і стоїть (sticky), поки їде текст, як у FAQ. */
   return (
     <div className="mx-auto grid max-w-page gap-8 py-section lg:grid-cols-2">
       <div className="flex flex-col gap-8 self-start lg:sticky lg:top-section">

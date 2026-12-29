@@ -239,7 +239,7 @@ main :has(> [data-pinned]) {
 }
 
 /*
- * Dark для окремої секції на Light-сторінці (O mnie без JS) або примусово для всього сайту на <html>.
+ * Dark для окремої секції на Light-сторінці або примусово для всього сайту на <html>.
  * Ті самі значення, що в @theme вище: міняй обидва місця.
  */
 [data-theme="dark"] {
@@ -252,91 +252,6 @@ main :has(> [data-pinned]) {
   --color-text: #f2f5ff;
   --color-text-muted: #9fb0dc;
   --color-danger: #ff8a80;
-}
-
-/*
- * Зміна фону сторінки біля O mnie (src/components/BackdropSection.tsx). Поки секція посередині екрана,
- * canvas стає темно-синім (surface з Dark), решта кольорів — із Dark, у Light теж.
- * @property дає змогу плавно змінювати самі змінні: усе на сторінці переходить разом із фоном.
- * Значення Dark ті самі, що в @theme вище.
- */
-@property --color-canvas {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #0b1530;
-}
-
-@property --color-surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #14245a;
-}
-
-@property --color-line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #2c427f;
-}
-
-@property --color-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #6f94ff;
-}
-
-@property --color-accent-hover {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #6081e0;
-}
-
-@property --color-text {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f2f5ff;
-}
-
-@property --color-text-muted {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #9fb0dc;
-}
-
-@property --color-danger {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ff8a80;
-}
-
-:root[data-backdrop] {
-  transition-property:
-    --color-canvas,
-    --color-surface,
-    --color-line,
-    --color-accent,
-    --color-accent-hover,
-    --color-text,
-    --color-text-muted,
-    --color-danger;
-  transition-duration: 700ms;
-  transition-timing-function: ease-in-out;
-}
-
-:root[data-backdrop="on"] {
-  --color-canvas: #14245a;
-  --color-surface: #14245a;
-  --color-line: #2c427f;
-  --color-accent: #6f94ff;
-  --color-accent-hover: #6081e0;
-  --color-text: #f2f5ff;
-  --color-text-muted: #9fb0dc;
-  --color-danger: #ff8a80;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-backdrop] {
-    transition: none;
-  }
 }
 
 /*

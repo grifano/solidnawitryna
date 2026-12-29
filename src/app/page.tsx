@@ -1,5 +1,4 @@
 import { Accordion } from "@/components/Accordion";
-import { BackdropSection } from "@/components/BackdropSection";
 import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { Glow } from "@/components/Glow";
@@ -467,32 +466,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Тексти дослівно з docs/homepage.md, розділ 7. Фон усієї сторінки тут темно-синій в обох
-          темах. Від'ємні поля гасять поля main: без JS свій фон секції йде на всю ширину екрана.
-          Весь текст кольором text, без text-muted; посилання на /about — accent. */}
-      <BackdropSection
+      {/* Тексти дослівно з docs/homepage.md, розділ 7. Фон і висота як у решти секцій (рішення 29.12.2026). */}
+      <section
         id="about"
         aria-labelledby="about-title"
-        className="-mx-4 flex min-h-dvh flex-col justify-center px-4 py-section md:-mx-16 md:px-16"
+        className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
       >
-        <div className="mx-auto grid w-full max-w-page gap-8 lg:grid-cols-2">
-          <div className="flex max-w-reading flex-col gap-6">
-            <h2 id="about-title" className="text-heading">
-              Nazywam się Serhii i projektuję strony dla firm z całej Polski
-            </h2>
-            <p className="text-lead">
-              Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem
-              agencją, więc wszystko ustalasz bezpośrednio ze mną.
-            </p>
-            <TextLink href="/about" className="self-start">
-              Więcej o mnie
-            </TextLink>
-          </div>
-
-          {/* До 1024 px фото над текстом. Далі праворуч і закріплені (sticky), поки текст їде. */}
-          <AboutPhotos className="order-first lg:sticky lg:top-section lg:order-none" />
+        <div className="flex max-w-reading flex-col gap-6">
+          <h2 id="about-title" className="text-heading">
+            Nazywam się Serhii i projektuję strony dla firm z całej Polski
+          </h2>
+          <p className="text-lead">
+            Prowadziłem kiedyś kawiarnię, dlatego wiem, ile czasu wymaga własna firma. Nie jestem
+            agencją, więc wszystko ustalasz bezpośrednio ze mną.
+          </p>
+          <TextLink href="/about" className="self-start">
+            Więcej o mnie
+          </TextLink>
         </div>
-      </BackdropSection>
+
+        {/* До 1024 px фото над текстом, далі праворуч. */}
+        <AboutPhotos className="order-first lg:order-none" />
+      </section>
 
       {/* Залитої кнопки тут немає: до форми веде лише посилання в ліді (docs/homepage.md, розділ 8). */}
       <section
