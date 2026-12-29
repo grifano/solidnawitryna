@@ -3,6 +3,7 @@
 import {
   useActionState,
   useEffect,
+  useId,
   useRef,
   useState,
   type ChangeEvent,
@@ -28,8 +29,6 @@ import {
   type FormState,
 } from "./contact-form";
 
-const fieldId = (field: Field) => `form-${field}`;
-
 interface ContactFormProps {
   /** Адреса для листа, якщо форма не спрацювала. */
   email: string;
@@ -38,10 +37,17 @@ interface ContactFormProps {
 }
 
 /**
- * Форма заявки на картці (частина сторінки, секція `form`). Перевірка — після натискання кнопки,
+ * Форма заявки на картці, одна на дві сторінки: головна (секція `form`) і /contact (`contact-form`).
+ * Заголовок і id секції задає сторінка. Перевірка — після натискання кнопки,
  * у браузері й ще раз на сервері. Після успіху форму замінює картка з галочкою.
  */
 export function ContactForm({ email, privacyHref }: ContactFormProps) {
+  /* Next тримає попередню сторінку прихованою в DOM (cacheComponents), тож на екрані може бути дві
+     форми. Id у кожної свої, інакше мітка чи помилка вели б у приховане поле. */
+  const formId = useId();
+  const fieldId = (field: Field) => `${formId}-${field}`;
+  const summaryTitleId = `${formId}-summary-title`;
+
   const summaryRef = useRef<HTMLDivElement>(null);
   /** Замок від повторного надсилання: діє одразу, ще до того, як pending вимкне кнопку. */
   const sending = useRef(false);
@@ -125,12 +131,12 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
 
   /* Картка успіху нижча за форму, а людина щойно була біля кнопки, унизу форми: сторінка
      коротшає, і картка може лишитися за екраном або під шапкою. Тоді прокручуємо до неї.
-     Від 1024 px ліворуч ще й ілюстрація, з якої відлітає літачок: у екрані мають бути обидві. */
+     Від 1024 px на головній ліворуч ще й ілюстрація, з якої відлітає літачок: у екрані мають бути обидві. */
   useEffect(() => {
     const card = successRef.current;
     if (!succeeded || !card) return;
     const wide = window.matchMedia("(min-width: 64rem)").matches;
-    const illustration = wide && document.querySelector("#form .form-plane")?.closest("svg");
+    const illustration = wide && card.closest("section")?.querySelector(".form-plane")?.closest("svg");
     const { top } = card.getBoundingClientRect();
     const { bottom } = (illustration || card).getBoundingClientRect();
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
@@ -148,10 +154,10 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
               ref={summaryRef}
               tabIndex={-1}
               role="group"
-              aria-labelledby="form-summary-title"
+              aria-labelledby={summaryTitleId}
               className="flex flex-col gap-2 rounded-card border-2 border-danger p-4 outline-accent focus:outline-2 focus:outline-offset-3"
             >
-              <h3 id="form-summary-title" className="text-lead-strong">
+              <h3 id={summaryTitleId} className="text-lead-strong">
                 {TEXT.summaryTitle}
               </h3>
               <ul className="flex flex-col items-start gap-2">
@@ -191,7 +197,7 @@ export function ContactForm({ email, privacyHref }: ContactFormProps) {
             {/* Пастка для ботів: людина її не бачить, Tab і скрінрідер пропускають. */}
             <div aria-hidden="true" className="sr-only">
               <FormField
-                id={`form-${TRAP_NAME}`}
+                id={`${formId}-${TRAP_NAME}`}
                 name={TRAP_NAME}
                 label={TEXT.trap}
                 autoComplete="off"

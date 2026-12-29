@@ -75,7 +75,7 @@
 
 **Tekst:** Wystarczy kilka zdań. Odezwę się w ciągu doby.
 
-**Кнопка:** Napisz do mnie → `/#form`
+**Кнопка:** Napisz do mnie → `/contact`
 
 - **375:** кнопка під текстом, на всю ширину.
 - **768:** кнопка під текстом, за шириною напису.

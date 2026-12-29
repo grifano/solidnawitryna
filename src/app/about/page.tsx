@@ -87,7 +87,7 @@ export default function About() {
             Wystarczy kilka zdań. Odezwę się w ciągu doby.
           </p>
         </div>
-        <Button size="lg" href="/#form">
+        <Button size="lg" href="/contact">
           Napisz do mnie
         </Button>
       </section>

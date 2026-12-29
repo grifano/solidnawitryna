@@ -144,7 +144,7 @@
 
 ## Форма заявки
 
-- Секція `form` на головній: `src/app/ContactForm.tsx`, тексти й перевірки в `src/app/contact-form.ts`.
+- Одна форма на дві сторінки: секція `form` на головній і `contact-form` на `/contact`. Компонент `src/app/ContactForm.tsx` (id секції й заголовок задає сторінка), тексти й перевірки в `src/app/contact-form.ts`.
 - Серверна функція `submitContactForm` у `src/app/actions.ts`: пастка для ботів, перевірка полів, надсилання. Лист надсилає `src/app/send-contact-email.ts` через Resend (простий текст, `replyTo` — пошта відвідувача).
 - Змінні: `RESEND_API_KEY`, `CONTACT_EMAIL_TO` (куди) і необов'язкова `CONTACT_EMAIL_FROM` (від кого; без неї тестовий відправник Resend). Лежать у `.env.local` і у Vercel, пояснення в `.env.example`.
 - Файли `.env*` не читаємо й не показуємо, крім `.env.example`.
@@ -159,6 +159,7 @@
 - Ключові слова й конкуренти в Google (обсяги пошуку, висновки для текстів): `docs/slowa-kluczowe.md`
 - Остаточний опис головної, рішення заняття 7 (секції, id, поведінка на 375, 768, 1024 і 1440, компоненти й чого бракує, зауваження): `docs/homepage.md`
 - Сторінка «Про мене», `/about` (секції, id, поведінка, тексти): `docs/about.md`
+- Сторінка «Контакти», `/contact` (секції, id, поведінка, тексти): `docs/contact.md`
 - Спільне для всіх сторінок (навігація, футер, обгортка): `docs/layout.md`
 - Референси з Refero (що беремо й що відкинули): `docs/references.md`
 - Політика приватності (чернетка): `docs/polityka-prywatnosci.md`
