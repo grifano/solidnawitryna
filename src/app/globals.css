@@ -409,7 +409,7 @@ main :has(> [data-pinned]) {
  * Зміщення в пікселях, а не у відсотках: так він на будь-якій ширині летить туди, куди дивиться ніс.
  */
 @media (prefers-reduced-motion: no-preference) {
-  #form:has([data-form-sent]) .form-plane {
+  section:has([data-form-sent]) .form-plane {
     animation: form-plane-leave 1000ms 400ms forwards;
   }
 

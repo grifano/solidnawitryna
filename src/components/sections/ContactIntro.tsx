@@ -36,7 +36,9 @@ export function ContactIntro() {
         <ul className="flex flex-col items-start gap-3">
           {PROFILES.map((profile) => (
             <li key={profile.name}>
-              <TextLink href={profile.href}>Zobacz mój profil na {profile.name}</TextLink>
+              <TextLink href={profile.href} arrow>
+                Zobacz mój profil na {profile.name}
+              </TextLink>
             </li>
           ))}
         </ul>

@@ -15,6 +15,11 @@ export interface TextLinkProps extends Omit<ComponentPropsWithoutRef<"a">, "href
    */
   size?: TextLinkSize;
   /**
+   * Стрілка ↗ після тексту, видно лише на hover і у фокусі. Для списку зовнішніх профілів.
+   * Місце під неї зайняте завжди, тож текст не зсувається. На вимкненому посиланні її немає.
+   */
+  arrow?: boolean;
+  /**
    * Вимкнене посилання (сторінки чи адреси ще немає). Рендериться `<span role="link">` з
    * `aria-disabled`, без адреси: лишається у фокусі, але нікуди не веде.
    */
@@ -41,12 +46,21 @@ const line =
   "transition-transform duration-300 ease-in-out motion-reduce:transition-none " +
   "group-hover/text-link:scale-x-100 group-focus-visible/text-link:scale-x-100";
 
+/** Стрілка проявляється, під'їжджаючи вгору вправо. При motion-reduce з'являється одразу на місці. */
+const arrowClasses =
+  "ml-2 inline size-4 stroke-current align-middle opacity-0 " +
+  "transition duration-150 ease-out motion-reduce:transition-none " +
+  "motion-safe:-translate-x-1 motion-safe:translate-y-1 " +
+  "group-hover/text-link:translate-0 group-hover/text-link:opacity-100 " +
+  "group-focus-visible/text-link:translate-0 group-focus-visible/text-link:opacity-100";
+
 /**
  * Текстове посилання: контакт у футері, перехід поруч із кнопкою, посилання на документ.
  */
 export function TextLink({
   href,
   size = "md",
+  arrow = false,
   disabled = false,
   disabledReason,
   target,
@@ -104,6 +118,19 @@ export function TextLink({
           {children}
           <span aria-hidden="true" className={`${line} ${size === "lg" ? "h-0.5" : "h-px"}`} />
         </span>
+      )}
+      {arrow && (
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={arrowClasses}
+        >
+          <path d="M6 18 18 6M8 6h10v10" />
+        </svg>
       )}
       {external && <span className="sr-only"> (otwiera się w nowej karcie)</span>}
     </Link>

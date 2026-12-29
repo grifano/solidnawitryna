@@ -25,6 +25,7 @@ _Текстове посилання: контакти у футері, пере
 | --- | --- | --- |
 | \`href\` | сторінка, якір, \`mailto:\` або зовнішня адреса (нова вкладка) | немає |
 | \`size\` | \`sm\`, \`md\`, \`lg\` | \`md\` |
+| \`arrow\` | стрілка ↗ після тексту, видно на hover і у фокусі | \`false\` |
 | \`disabled\` | вимкнене, без адреси | \`false\` |
 | \`disabledReason\` | пояснення під вимкненим посиланням | немає |
 | \`className\` та атрибути \`<a>\` | як у звичайного посилання | немає |
@@ -35,6 +36,7 @@ _Текстове посилання: контакти у футері, пере
 - **md:** поруч із кнопкою, \`text-body-strong\`, колір \`accent\`. Hover: лінія.
 - **sm:** службове, \`text-caption\`, колір \`text-muted\`, підкреслене завжди, бо стоїть серед тексту такого самого кольору. Hover: колір \`text\`.
 - **Hover і focus:** у \`lg\` і \`md\` лінія малюється зліва направо, як у \`WorkCard\`. При \`motion-reduce\` з'являється одразу.
+- **Стрілка (\`arrow\`):** проявляється на hover і у фокусі за 150 мс, місце під неї зайняте завжди. На дотику її немає. При \`motion-reduce\` з'являється без руху.
 - **Focus:** контур \`accent\` з відступом.
 - **Зовнішня адреса:** нова вкладка, скрінрідер чує «(otwiera się w nowej karcie)».
 - **Disabled:** \`text-muted\`, без лінії й адреси, лишається у фокусі (\`aria-disabled\`).
@@ -65,6 +67,7 @@ import { TextLink } from "@/components/TextLink";
     children: { control: "text", description: "Текст посилання" },
     href: { control: "text", description: "Адреса" },
     size: { control: "select", options: ["sm", "md", "lg"], description: "Розмір" },
+    arrow: { control: "boolean", description: "Стрілка ↗ на hover і у фокусі" },
     disabled: { control: "boolean", description: "Вимкнене" },
     disabledReason: { control: "text", description: "Пояснення, видно лише при disabled" },
   },
@@ -72,6 +75,7 @@ import { TextLink } from "@/components/TextLink";
     children: "Zobacz realizacje",
     href: "#cases",
     size: "md",
+    arrow: false,
     disabled: false,
     disabledReason: "",
   },

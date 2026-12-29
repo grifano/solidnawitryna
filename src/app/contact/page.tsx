@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
+import { FormSection } from "@/components/sections/FormSection";
 
 export const metadata: Metadata = {
   title: "Kontakt | SolidnaWitryna",
@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <>
       <ContactIntro />
-      <ContactFormSection />
+      <FormSection id="contact-form" contactLink={false} />
     </>
   );
 }
