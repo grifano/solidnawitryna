@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useId } from "react";
+import { Chip } from "./Chip";
 import { Spotlight } from "./Spotlight";
 
 export interface WorkCardProps {
@@ -8,6 +9,12 @@ export interface WorkCardProps {
   title: string;
   /** Короткий опис роботи: одне-два речення. */
   description: string;
+  /** Роль у проєкті («Projekt i wdrożenie strony»). Стоїть під назвою, разом із роком. */
+  role?: string;
+  /** Рік або період: «2024», «2023–2025». */
+  year?: string;
+  /** Короткі теги під описом, кожен у `Chip`. */
+  tags?: string[];
   /** Обкладинка. Картинку імпортуй з теки `src/assets`: `import cover from "@/assets/cover.jpeg"`. */
   image: StaticImageData;
   /**
@@ -64,6 +71,9 @@ const tilted =
 export function WorkCard({
   title,
   description,
+  role,
+  year,
+  tags = [],
   image,
   imageAlt = "",
   href,
@@ -76,6 +86,7 @@ export function WorkCard({
 }: WorkCardProps) {
   const reasonId = useId();
   const showReason = disabled && Boolean(disabledReason);
+  const details = [role, year].filter(Boolean).join(" · ");
   const isTilted = tilt && !disabled;
 
   const content = (
@@ -104,7 +115,17 @@ export function WorkCard({
         >
           {title}
         </h3>
+        {details && <span className="text-caption text-text-muted">{details}</span>}
         <span className="text-body text-text-muted">{description}</span>
+        {tags.length > 0 && (
+          <ul className="flex flex-wrap gap-3 pt-2">
+            {tags.map((tag) => (
+              <li key={tag} className="flex">
+                <Chip>{tag}</Chip>
+              </li>
+            ))}
+          </ul>
+        )}
         {showReason && (
           <span id={reasonId} className="text-caption text-text-muted">
             {disabledReason}

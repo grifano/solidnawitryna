@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Work } from "@/app/work-body";
+import { Chip } from "@/components/Chip";
 import { Glow } from "@/components/Glow";
 import { TextLink } from "@/components/TextLink";
 import { CaseBody } from "./CaseBody";
@@ -10,6 +11,11 @@ import { CaseBody } from "./CaseBody";
  * preview: картинки чернетки йдуть повз оптимізацію, бо вона не має доступу до прев'ю.
  */
 export function CaseArticle({ work, preview = false }: { work: Work; preview?: boolean }) {
+  const details = [
+    { label: "Rola", value: work.role },
+    { label: "Rok", value: work.year },
+  ].filter(({ value }) => value);
+
   return (
     <article aria-labelledby="case-title" className="mx-auto flex max-w-page flex-col gap-section py-section">
       <header className="grid gap-8 lg:grid-cols-2 lg:items-center">
@@ -20,6 +26,25 @@ export function CaseArticle({ work, preview = false }: { work: Work; preview?: b
             {work.title}
           </h1>
           <p className="max-w-reading text-lead text-text-muted">{work.description}</p>
+          {details.length > 0 && (
+            <dl className="flex flex-wrap gap-x-8 gap-y-4">
+              {details.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-caption text-text-muted">{label}</dt>
+                  <dd className="text-body-strong">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {work.tags.length > 0 && (
+            <ul aria-label="Tagi" className="flex flex-wrap gap-3">
+              {work.tags.map((tag) => (
+                <li key={tag} className="flex">
+                  <Chip>{tag}</Chip>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <Image
           {...work.cover}

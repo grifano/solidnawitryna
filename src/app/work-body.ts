@@ -13,6 +13,10 @@ export interface Work {
   slug: string;
   title: string;
   description: string;
+  /** Роль, рік і теги заповнені не в кожному записі: порожнє сторінка не показує. */
+  role: string;
+  year: string;
+  tags: string[];
   cover: WorkImage;
   coverAlt: string;
   shareImage: WorkImage;

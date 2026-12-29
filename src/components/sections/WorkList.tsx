@@ -32,6 +32,9 @@ export async function WorkList() {
                 <WorkCard
                   title={work.title}
                   description={work.description}
+                  role={work.role}
+                  year={work.year}
+                  tags={work.tags}
                   image={work.cover}
                   imageAlt={work.coverAlt}
                   href={`/work/${work.slug}`}

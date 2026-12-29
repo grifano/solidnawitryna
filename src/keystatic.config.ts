@@ -26,7 +26,11 @@ const keystaticConfig = config({
       previewUrl: "/preview/start?branch={branch}&to=/work/{slug}",
       schema: {
         title: fields.slug({
-          name: { label: "Назва", validation: required },
+          name: {
+            label: "Назва",
+            description: "Назва проєкту: заголовок кейсу й картки.",
+            validation: required,
+          },
           slug: {
             label: "Адреса",
             description: "Кінець адреси кейсу: /work/адреса. Лише малі латинські літери, цифри й дефіс.",
@@ -40,7 +44,7 @@ const keystaticConfig = config({
         }),
         status: fields.select({
           label: "Статус",
-          description: "Чернетку видно лише в прев'ю.",
+          description: "Чернетку видно лише в прев'ю, опублікований кейс бачать усі.",
           options: [
             { label: "Чернетка", value: "draft" },
             { label: "Опубліковано", value: "published" },
@@ -49,9 +53,23 @@ const keystaticConfig = config({
         }),
         order: fields.integer({
           label: "Порядок",
-          description: "Менше число стоїть вище в списку.",
+          description: "Менше число стоїть вище в списку. Номери кейсів не мають повторюватися.",
           defaultValue: 1,
           validation: required,
+        }),
+        /* Без isRequired: старі записи цих полів не мають, і з ним збірка на них падала б. */
+        role: fields.text({
+          label: "Роль",
+          description: "Обов'язково: що робив саме ти, польською. Наприклад: Projekt i wdrożenie strony.",
+        }),
+        year: fields.text({
+          label: "Рік",
+          description: "Обов'язково: рік або період. Наприклад: 2024 чи 2023–2025.",
+        }),
+        tags: fields.array(fields.text({ label: "Тег", description: "Одне-два слова польською." }), {
+          label: "Теги",
+          description: "Обов'язково: два-чотири короткі теги. Наприклад: Logo, Webflow, Katalog.",
+          itemLabel: (tag) => tag.value || "Новий тег",
         }),
         description: fields.text({
           label: "Короткий опис",
@@ -68,7 +86,7 @@ const keystaticConfig = config({
         }),
         coverAlt: fields.text({
           label: "Опис обкладинки",
-          description: "Що на картинці, для людей зі скрінрідером.",
+          description: "Одне речення польською: що на обкладинці, для людей зі скрінрідером.",
           validation: required,
         }),
         shareImage: fields.image({
@@ -80,6 +98,7 @@ const keystaticConfig = config({
         }),
         content: fields.markdoc({
           label: "Текст",
+          description: "Історія проєкту: заголовки Heading 2 і 3, абзаци, списки, картинки з описами.",
           options: {
             heading: [2, 3],
             code: false,

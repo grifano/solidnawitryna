@@ -30,6 +30,9 @@ _Картка однієї реалізації: обкладинка, назв�
 | --- | --- | --- |
 | \`title\` | назва роботи (обов'язковий) | немає |
 | \`description\` | короткий опис, одне-два речення (обов'язковий) | немає |
+| \`role\` | роль у проєкті, під назвою разом із роком | немає |
+| \`year\` | рік або період | немає |
+| \`tags\` | короткі теги під описом, кожен у \`Chip\` | порожній список |
 | \`image\` | обкладинка, імпортована з \`src/assets\` (обов'язковий) | немає |
 | \`imageAlt\` | опис картинки для скрінрідера | порожній рядок (картинка декоративна) |
 | \`href\` | адреса, куди веде картка (обов'язковий) | немає |
@@ -58,12 +61,12 @@ _Картка однієї реалізації: обкладинка, назв�
 ## Токени
 
 - Кольори: \`surface\`, \`line\`, \`accent\`, \`text\`, \`text-muted\`.
-- Текст: \`text-lead-strong\` (назва), \`text-body\` (опис), \`text-body-strong\` (напис зі стрілкою), \`text-caption\` (пояснення в disabled).
+- Текст: \`text-lead-strong\` (назва), \`text-body\` (опис), \`text-body-strong\` (напис зі стрілкою), \`text-caption\` (роль і рік, теги, пояснення в disabled).
 - Радіус: \`rounded-card\`.
 - Тінь: \`shadow-lift\` (hover).
 - Рух: \`transition-lift\`, \`ease-soft\`.
 - Пропорція: \`aspect-cover\`.
-- Відступи: \`p-6\` (всередині під обкладинкою), \`gap-2\` (між назвою й описом).
+- Відступи: \`p-6\` (всередині під обкладинкою), \`gap-2\` (між назвою й описом), \`gap-3\` (між тегами).
 - Шрифт: \`font-sans\`.
 
 ## Коли використовувати
@@ -105,6 +108,9 @@ import { WorkCard } from "@/components/WorkCard";
   argTypes: {
     title: { control: "text", description: "Назва роботи (заголовок h3)" },
     description: { control: "text", description: "Короткий опис роботи" },
+    role: { control: "text", description: "Роль у проєкті (під назвою, разом із роком)" },
+    year: { control: "text", description: "Рік або період" },
+    tags: { control: "object", description: "Короткі теги під описом (Chip)" },
     image: {
       control: false,
       description: "Обкладинка, імпортована з src/assets (у Controls не змінюється)",
@@ -140,6 +146,9 @@ import { WorkCard } from "@/components/WorkCard";
     title: "SimplePrint",
     description:
       "Marka i strona dla amerykańskiej platformy print-on-demand: logo, katalog produktów i układ na każdy ekran.",
+    role: "Logo, projekt i wdrożenie strony",
+    year: "2023–2025",
+    tags: ["Logo", "Webflow", "Katalog"],
     image: cover,
     imageAlt: "Logo SimplePrint i kolaż zdjęć produktów z nadrukiem",
     href: "#",
