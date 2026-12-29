@@ -14,7 +14,7 @@ import portrait from "@/assets/serhii.jpg";
  * Інтро (портрет за 1,8 с після заставки): заставка піднімається вгору, портрет з кільцем
  * відкочується вправо й гасне, на його місці з'являється сцена, а підпис «by Serhii Orlenko»
  * в шапці виїжджає з-під лого. Решту елементів сторінки знаходимо за атрибутами
- * data-intro="by | by-text | reveal" (див. page.tsx).
+ * data-intro="by | by-text | reveal" (шапка в layout.tsx, решта в page.tsx).
  *
  * До 768 px портрета й сцени немає, лишається тільки заставка (рішення 26.12.2026).
  *
@@ -451,6 +451,8 @@ export function HeroStage() {
     return () => {
       wide.removeEventListener("change", playScene);
       resetAll();
+      // Шапка спільна для всіх сторінок: на інших підпис має лишитися видимим.
+      if (by) by.style.opacity = "";
       apiRef.current = null;
     };
   }, []);

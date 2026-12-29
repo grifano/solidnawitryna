@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { BackgroundGrid } from "@/components/BackgroundGrid";
+import { Button } from "@/components/Button";
 import { CursorDot } from "@/components/CursorDot";
+import { Logo } from "@/components/Logo";
+import { Navigation } from "@/components/Navigation";
+import { PosterText } from "@/components/PosterText";
+import { SiteHeader } from "@/components/SiteHeader";
+import { TextLink } from "@/components/TextLink";
+import portrait from "@/assets/serhii.jpg";
+import { EMAIL, PRIVACY_HREF, UPWORK_PROFILE } from "./company";
 import { dmSans } from "./fonts";
+import { HeaderByline } from "./HeaderByline";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SolidnaWitryna",
   description: "Strona, o którą nie trzeba się martwić.",
 };
+
+/* Шапка і футер спільні для всіх сторінок (docs/layout.md). Секції лежать на головній, тому якорі з «/». */
+const menu = [
+  { label: "Usługi", href: "/#services" },
+  { label: "Realizacje", href: "/#cases" },
+  { label: "Cennik", href: "/#pricing" },
+  { label: "O mnie", href: "/#about" },
+  { label: "Kontakt", href: "/#form" },
+];
+
+const FORM_HREF = "/#form";
+
+/*
+ * Футер. Тексти дослівно з docs/layout.md. Пошта й профіль — у company.ts.
+ * LinkedIn і Behance прибрано, поки немає адрес (рішення Сергія 27.12.2026).
+ */
+const PROFILES = [{ label: "Upwork", href: UPWORK_PROFILE }];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -28,7 +55,128 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
         {/* Фонова сітка на весь сайт: лінії text-muted на 10 %, слід миші світлішає до 50 % (рішення 26.12.2026). */}
         <BackgroundGrid />
-        {children}
+        <a
+          href="#main"
+          className="sr-only rounded-control bg-accent px-4 py-2 text-body-strong text-canvas focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 outline-accent focus-visible:outline-2 focus-visible:outline-offset-3"
+        >
+          Przejdź do treści
+        </a>
+
+        <SiteHeader
+          rowClassName="max-w-page"
+          start={
+            <>
+              {/* Лого лежить зверху й має фон: підпис виїжджає з-під нього (див. HeroStage). */}
+              <Logo
+                href="/#top"
+                label="solidnawitryna.pl, strona główna"
+                className="relative z-10 bg-canvas pr-2 group-data-scrolled/header:bg-transparent"
+              />
+              <HeaderByline>
+                <Image
+                  src={portrait}
+                  alt=""
+                  sizes="2rem"
+                  className="aspect-portrait size-8 rounded-control object-cover"
+                />
+                <span data-intro="by-text" className="text-caption whitespace-nowrap text-text-muted">
+                  by{" "}
+                  <span className="text-body-strong block text-text md:inline">
+                    Serhii Orlenko
+                  </span>
+                </span>
+              </HeaderByline>
+            </>
+          }
+        >
+          {/* Поля панелі меню такі самі, як поля сторінки: пункти стоять на одній лінії з контентом. */}
+          <Navigation
+            items={menu}
+            label="Menu główne"
+            menuLabel="Menu"
+            panelClassName="max-lg:px-4 md:max-lg:px-16"
+            panelFooter={
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col md:flex-row">
+                  <Button size="lg" href={FORM_HREF}>
+                    Napisz, czego potrzebujesz
+                  </Button>
+                </div>
+                <p>
+                  <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>
+                </p>
+                {/* Від 768 px фото й підпис стоять у шапці. */}
+                <p className="flex items-center gap-3 text-caption text-text-muted md:hidden">
+                  <Image
+                    src={portrait}
+                    alt=""
+                    sizes="2rem"
+                    className="aspect-portrait size-8 rounded-control object-cover"
+                  />
+                  <span>
+                    by <span className="text-body-strong text-text">Serhii Orlenko</span>
+                  </span>
+                </p>
+              </div>
+            }
+          />
+        </SiteHeader>
+
+        {/* overflow-x-clip: портрет у HeroStage відкочується за правий край. На телефоні clip на body
+            цього не стримує (сторінка ширшала до 426 px), тому обрізаємо ще й тут. */}
+        <main id="main" className="overflow-x-clip px-4 md:px-16">
+          {children}
+        </main>
+
+        {/* Окремо від main: відкрите меню робить футер недоступним (Navigation шукає body > footer). */}
+        <footer id="footer" className="px-4 md:px-16">
+          <div className="mx-auto flex max-w-page flex-col gap-8 border-t border-line pt-section pb-8">
+            <div className="flex flex-col gap-4">
+              <PosterText text="Zaczynamy?" />
+              <p className="text-heading text-text-muted">Dobra strona zaczyna się od rozmowy.</p>
+            </div>
+
+            {/* Контакт у коді перший: на 375 він стоїть над профілями. Від 768 px він праворуч. */}
+            <div className="flex flex-col gap-8 md:flex-row-reverse md:justify-between">
+              <div className="flex flex-col gap-4 md:items-start">
+                <div className="flex flex-col items-start gap-2">
+                  <p className="text-lead text-text-muted">Wolisz napisać bezpośrednio?</p>
+                  <TextLink size="lg" href={`mailto:${EMAIL}`}>
+                    {EMAIL}
+                  </TextLink>
+                </div>
+                <Button size="lg" href={FORM_HREF}>
+                  Napisz, czego potrzebujesz
+                </Button>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="text-lead text-text-muted">Znajdziesz mnie też na</p>
+                <ul className="flex flex-col items-start gap-2 lg:flex-row lg:gap-8">
+                  {PROFILES.map((profile) => (
+                    <li key={profile.label}>
+                      <TextLink size="lg" href={profile.href}>
+                        {profile.label}
+                      </TextLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* 375: одне під одним. 768: два рядки. Від 1024: один рядок, порядок як в описі. */}
+            <div className="flex flex-col items-start gap-3 border-t border-line pt-6 text-caption text-text-muted md:items-stretch lg:flex-row lg:justify-between lg:gap-6">
+              <div className="contents md:flex md:justify-between md:gap-6 lg:contents">
+                <p>© 2026 SolidnaWitryna</p>
+                <p className="max-md:order-1 lg:order-1">
+                  <TextLink size="sm" href={PRIVACY_HREF}>
+                    Polityka prywatności
+                  </TextLink>
+                </p>
+              </div>
+              <p>Projektuję i prowadzę strony firm z całej Polski.</p>
+            </div>
+          </div>
+        </footer>
         {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
         <CursorDot />
         {/* Статистика відвідувань без cookies (рішення 27.12.2026). У розробці нічого не надсилає. */}
