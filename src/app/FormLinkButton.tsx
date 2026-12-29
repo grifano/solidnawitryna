@@ -10,14 +10,8 @@ import { Button } from "@/components/Button";
 export function FormLinkButton() {
   const href = usePathname() === "/contact" ? "/contact#contact-form" : "/#form";
 
-  // Якщо якір уже в адресі, next/link повторно до нього не докручує: докручуємо самі.
-  function handleClick() {
-    const { pathname, hash } = window.location;
-    if (pathname + hash === href) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }
-
   return (
-    <Button size="lg" href={href} onClick={handleClick}>
+    <Button size="lg" href={href}>
       Napisz, czego potrzebujesz
     </Button>
   );

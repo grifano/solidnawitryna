@@ -21,7 +21,7 @@ export const TEXT = {
   success: "Dziękuję za wiadomość. Odezwę się na podany adres e-mail w ciągu doby.",
   messageCounter: "Pozostało znaków:",
   summaryTitle: "Uzupełnij lub popraw dane",
-  trap: "Не заповнюйте це поле",
+  trap: "Nie wypełniaj tego pola",
 };
 
 export interface FormState {

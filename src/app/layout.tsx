@@ -16,6 +16,7 @@ import {
   PRIVACY_HREF,
   UPWORK_PROFILE,
 } from "./company";
+import { AnchorScroll } from "./AnchorScroll";
 import { dmSans } from "./fonts";
 import { FormLinkButton } from "./FormLinkButton";
 import { HeaderByline } from "./HeaderByline";
@@ -191,6 +192,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
         {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
         <CursorDot />
+        {/* Клік по якорю на поточній сторінці завжди докручує до секції, повторний теж. */}
+        <AnchorScroll />
         {/* Статистика відвідувань без cookies (рішення 27.12.2026). У розробці нічого не надсилає. */}
         <Analytics />
       </body>
