@@ -3,7 +3,6 @@ import Image from "next/image";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { BackgroundGrid } from "@/components/BackgroundGrid";
-import { Button } from "@/components/Button";
 import { CursorDot } from "@/components/CursorDot";
 import { Logo } from "@/components/Logo";
 import { PosterText } from "@/components/PosterText";
@@ -18,6 +17,7 @@ import {
   UPWORK_PROFILE,
 } from "./company";
 import { dmSans } from "./fonts";
+import { FormLinkButton } from "./FormLinkButton";
 import { HeaderByline } from "./HeaderByline";
 import { SiteNavigation } from "./SiteNavigation";
 import "./globals.css";
@@ -38,8 +38,6 @@ const menu = [
   ABOUT,
   CONTACT,
 ];
-
-const FORM_HREF = "/#form";
 
 /*
  * Футер. Тексти дослівно з docs/layout.md. Пошта й профілі — у company.ts.
@@ -111,9 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             panelFooter={
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col md:flex-row">
-                  <Button size="lg" href={FORM_HREF}>
-                    Napisz, czego potrzebujesz
-                  </Button>
+                  <FormLinkButton />
                 </div>
                 <p>
                   <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>
@@ -158,9 +154,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     {EMAIL}
                   </TextLink>
                 </div>
-                <Button size="lg" href={FORM_HREF}>
-                  Napisz, czego potrzebujesz
-                </Button>
+                <FormLinkButton />
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-lead text-text-muted">Znajdziesz mnie też na</p>

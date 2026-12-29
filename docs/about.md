@@ -43,7 +43,9 @@
 
 **H2:** Z kim pracowałem
 
-**Akapit:** Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Współpracowałem między innymi ze szkołą sztuk walki z Kalifornii, izraelską firmą od monitoringu wideo i amerykańską platformą druku na żądanie. Teraz pracuję z firmami w Polsce.
+**Akapit 1:** Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Współpracowałem między innymi ze szkołą sztuk walki z Kalifornii, izraelską firmą od monitoringu wideo i amerykańską platformą druku na żądanie. Teraz pracuję z firmami w Polsce.
+
+**Akapit 2:** Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z innych branż.
 
 **Посилання:** Zobacz realizacje → `/#cases`
 

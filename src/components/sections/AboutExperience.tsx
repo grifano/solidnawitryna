@@ -23,6 +23,10 @@ export function AboutExperience() {
           innymi ze szkołą sztuk walki z Kalifornii, izraelską firmą od monitoringu wideo i
           amerykańską platformą druku na żądanie. Teraz pracuję z firmami w Polsce.
         </p>
+        <p>
+          Projektuję dla szkół, studiów, gabinetów i warsztatów, ale chętnie pracuję też z firmami z
+          innych branż.
+        </p>
         <TextLink href="/#cases">Zobacz realizacje</TextLink>
       </div>
     </section>
