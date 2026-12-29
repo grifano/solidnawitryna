@@ -37,7 +37,7 @@
 - **1024:** заголовок і лід ліворуч, канали праворуч (три п'ятих і дві п'ятих ширини, щоб «Porozmawiajmy» вмістилося). Адреса й кнопка в ряд не вміщаються, тож кнопка під адресою.
 - **1440:** заголовок і лід ліворуч, канали праворуч, адреса й кнопка в ряд.
 
-**Компоненти:** `TextLink` (`lg` і `md`), `Button` (`secondary`, `md`) у `src/app/contact/CopyEmailButton.tsx`.
+**Компоненти:** `TextLink` (`lg` і `md`), `Button` (`secondary`, `md`) у `src/components/sections/CopyEmailButton.tsx`.
 
 ## 2. Форма · id: `contact-form`
 

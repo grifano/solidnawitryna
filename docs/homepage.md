@@ -59,7 +59,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1440:** дві колонки, як на 1024. Лід не ширший за 576 px, кнопка й посилання поруч.
 
 **Компоненти:** `RotatingWord`, `Button` (`primary`, `lg`), `HeroStage` (частина сторінки, не компонент системи).
-**Бракує:** компонента текстового посилання: зараз стилі написані просто в `page.tsx`.
+**Бракує:** компонента текстового посилання: зараз стилі написані просто в `src/components/sections/Hero.tsx`.
 
 ## 3. Usługi · id: `services`
 
@@ -82,7 +82,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 - **1024:** кожен рядок в одну лінію: ілюстрація, назва з описом, мініатюри праворуч. Кнопка за шириною тексту.
 - **1440:** те саме, що на 1024.
 
-**Компоненти:** `ServiceRow` ×3, `CaseThumbnail`, `Button` (`primary`, `lg`). Ілюстрації — `src/app/ServiceIllustrations.tsx` (частина сторінки).
+**Компоненти:** `ServiceRow` ×3, `CaseThumbnail`, `Button` (`primary`, `lg`). Ілюстрації — `src/components/sections/ServiceIllustrations.tsx` (частина сторінки).
 **Бракує:** сторінок кейсів (мініатюри ведуть на `#cases`).
 
 ## 4. Realizacje · id: `cases`
@@ -138,7 +138,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 Кожна картка своєї висоти: довша не розтягує сусідні, розгорнутий оригінал теж. Коли відгуків стане більше, сітка буде як у Pinterest.
 
-**Компоненти:** `TestimonialCard` ×3, `Chip` ×2, `Button` (`primary`, `lg`). Ілюстрація — `src/app/ReviewsIllustration.tsx` (частина сторінки).
+**Компоненти:** `TestimonialCard` ×3, `Chip` ×2, `Button` (`primary`, `lg`). Ілюстрація — `src/components/sections/ReviewsIllustration.tsx` (частина сторінки).
 **Бракує:** нічого.
 
 ## 5a. Велика фраза · id: `statement` (у меню її немає)
@@ -165,7 +165,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Картка (рішення 26.12.2026, після перегляду):** велика назва пакета (`text-heading`), ціна за старт і під нею список того, що входить у старт, потім місячна ціна і свій список. Над кожною ціною лінія `line`. У самому низу картки netto й brutto дрібним, як пояснення із зірочкою; зірочка стоїть біля обох цін. Списки із SVG-галочками, в обох картках однакові: чого в пакеті немає (статистика в Podstawowy), стоїть із хрестиком і приглушено (рішення 26.12.2026). Окремої картки Start немає.
 
-**Ілюстрації в картках (рішення 26.12.2026):** те саме вікно сайту: у Rozszerzony графік відвідувань під лупою, у Podstawowy олівець виправляє рядок тексту. До 1024 px над назвою на всю ширину картки, від 1024 праворуч від назви. Код — `src/app/PricingIllustrations.tsx` (частина сторінки).
+**Ілюстрації в картках (рішення 26.12.2026):** те саме вікно сайту: у Rozszerzony графік відвідувань під лупою, у Podstawowy олівець виправляє рядок тексту. До 1024 px над назвою на всю ширину картки, від 1024 праворуч від назви. Код — `src/components/sections/PricingIllustrations.tsx` (частина сторінки).
 
 **Під картками одразу кнопка.** Примітки з умовами немає (рішення 26.12.2026): вона може відлякати. Строк договору, ціна додаткової зміни й що оцінюється окремо — у FAQ.
 
@@ -196,7 +196,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Підписи:** Serhii Orlenko · W kawiarni · Na rowerze (фото у фартуху — з власної кавʼярні Сергія).
 
-**Компоненти:** `CaptionedPhoto` ×3 (спільний блок `src/app/AboutPhotos.tsx`), `TextLink` (`md`, `accent`). Плашок `Chip` тут немає (рішення 26.12.2026). Ілюстрації теж немає (рішення 26.12.2026).
+**Компоненти:** `CaptionedPhoto` ×3 (спільний блок `src/components/sections/AboutPhotos.tsx`), `TextLink` (`md`, `accent`). Плашок `Chip` тут немає (рішення 26.12.2026). Ілюстрації теж немає (рішення 26.12.2026).
 **Бракує:** нічого.
 
 ## 8. FAQ · id: `faq`
@@ -265,7 +265,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **Ілюстрація (рішення 27.12.2026):** паперовий літачок, ліворуч під лідом, лише від 1024 px (`FormIllustration`). Коли з'являється картка успіху, літачок один раз відлітає за край ілюстрації вправо вгору (пауза 400 мс, політ 1000 мс), слід лишається. На 375 і 768 ілюстрації немає, тож менший літачок один раз пролітає навскіс через саму картку, за галочкою й текстом (1200 мс, `PlaneFlyby`, рішення Сергія 27.12.2026). При `motion-reduce` руху немає.
 
-**Компоненти:** `FormField` ×3 (`filled`, Wiadomość — `multiline`), `Button` (`primary`, `md`: з `lg` напис на 375 не вміщається в рядок), `TextLink`. Код — `src/app/ContactForm.tsx`, `contact-form.ts` (тексти й перевірки), `actions.ts` (сервер).
+**Компоненти:** `FormField` ×3 (`filled`, Wiadomość — `multiline`), `Button` (`primary`, `md`: з `lg` напис на 375 не вміщається в рядок), `TextLink`. Код — `src/components/sections/ContactForm.tsx`, `contact-form.ts` (тексти й перевірки), `actions.ts` (сервер).
 Лист надсилає `send-contact-email.ts` через Resend: простий текст, відповідь іде на пошту людини. Змінні `RESEND_API_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM` описані в `.env.example`; без перших двох форма показує збій надсилання.
 **Бракує:** підтвердженого домену в Resend.
 
@@ -285,7 +285,7 @@ Słowa w H1: twórców, lektorów, szkół, warsztatów, gabinetów, salonów
 
 **4. Realizacje**
 
-- 4.1. Секцію опубліковано 26.12.2026 до появи сторінок кейсів: поки що картки ведуть на `#cases`. Коли сторінки будуть, поміняти адреси в `page.tsx`.
+- 4.1. Секцію опубліковано 26.12.2026 до появи сторінок кейсів: поки що картки ведуть на `#cases`. Коли сторінки будуть, поміняти адреси в `src/components/sections/works.ts`.
 
 **6. Cennik**
 

@@ -1,0 +1,58 @@
+import { Glow } from "@/components/Glow";
+import { PinnedRow } from "@/components/PinnedRow";
+import { WorkCard } from "@/components/WorkCard";
+import { cOctopus, fresno, simplePrint } from "./works";
+
+/* Тексти дослівно з docs/homepage.md, розділ 4. */
+const cases = [
+  {
+    ...fresno,
+    description:
+      "Strona szkoły sztuk walki z Kalifornii. Na podstawie logo i tekstów klienta zaprojektowałem i wdrożyłem całość w 2–3 tygodnie.",
+  },
+  {
+    ...cOctopus,
+    description:
+      "Izraelska firma dostarczająca monitoring wideo dla zakładów produkcyjnych. Opracowałem kilka propozycji nowej identyfikacji, a na podstawie wybranej zaprojektowałem i wdrożyłem stronę.",
+  },
+  {
+    ...simplePrint,
+    description:
+      "Amerykańska platforma druku na żądanie. Zaprojektowałem logo z identyfikacją wizualną oraz stronę z katalogiem produktów.",
+  },
+];
+
+export function Cases() {
+  return (
+    <section
+      id="cases"
+      aria-labelledby="cases-title"
+      className="mx-auto max-w-page border-t border-line py-section has-data-pinned:py-0"
+    >
+      <PinnedRow
+        intro={
+          <div className="relative flex flex-col items-start gap-4">
+            <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
+            <h2 id="cases-title" className="text-heading">
+              Projekty dla firm z USA i Izraela
+            </h2>
+            <p className="max-w-reading text-lead text-text-muted">
+              Doświadczenie zdobyte przy tych projektach wykorzystuję teraz we współpracy z
+              firmami w Polsce.
+            </p>
+          </div>
+        }
+      >
+        {cases.map((item) => (
+          <WorkCard
+            key={item.title}
+            {...item}
+            linkLabel="Zobacz projekt"
+            sizes="(min-width: 90rem) 41rem, (min-width: 64rem) 50vw, (min-width: 48rem) 60vw, 92vw"
+            className="w-full"
+          />
+        ))}
+      </PinnedRow>
+    </section>
+  );
+}

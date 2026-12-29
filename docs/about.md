@@ -37,7 +37,7 @@
 - **1024:** текст ліворуч, фото праворуч.
 - **1440:** те саме, що на 1024.
 
-**Компоненти:** `CaptionedPhoto` ×3 (спільний блок `src/app/AboutPhotos.tsx`), `Glow`.
+**Компоненти:** `CaptionedPhoto` ×3 (спільний блок `src/components/sections/AboutPhotos.tsx`), `Glow`.
 
 ## 2. Досвід · id: `about-experience`
 

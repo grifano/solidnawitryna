@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/Button";
 import { ErrorText, FormField } from "@/components/FormField";
 import { TextLink } from "@/components/TextLink";
-import { submitContactForm } from "./actions";
+import { submitContactForm } from "@/app/actions";
 import { PlaneFlyby } from "./FormIllustration";
 import {
   FIELDS,
@@ -27,7 +27,7 @@ import {
   type Errors,
   type Field,
   type FormState,
-} from "./contact-form";
+} from "@/app/contact-form";
 
 interface ContactFormProps {
   /** Адреса для листа, якщо форма не спрацювала. */

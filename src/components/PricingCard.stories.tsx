@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { EditIllustration, StatsIllustration } from "@/app/PricingIllustrations";
+import { EditIllustration, StatsIllustration } from "@/components/sections/PricingIllustrations";
 import { PricingCard } from "./PricingCard";
 
 const meta = {

@@ -1,4 +1,4 @@
-import { Illustration } from "../ServiceIllustrations";
+import { Illustration } from "@/components/sections/ServiceIllustrations";
 
 /**
  * Політика приватності: замок на документі. Після завантаження дужка один раз опускається,

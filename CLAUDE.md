@@ -7,7 +7,7 @@
 Маркетинговий сайт solidnawitryna.pl (польською) — окремий бізнес: прості сайти з абонементом для малого сервісного бізнесу в Польщі.
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, шрифт DM Sans (`src/app/fonts.ts`, підмножини latin і latin-ext).
-- Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти: `src/components`. Картинки: `src/assets`.
+- Сторінки й стилі: `src/app`. Секції сторінок: `src/components/sections`. Токени: блок `@theme` у `src/app/globals.css`. Компоненти системи: `src/components`. Картинки: `src/assets`.
 - Скрипти: `npm run dev` (розробка), `npm run build` (Storybook і сайт), `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook` (статична збірка в `public/storybook`, на сайті `/storybook`).
 - Джерело правди — код (`@theme`). Figma DS — орієнтир.
 
@@ -78,7 +78,7 @@
 
 Загальний характер: спокійний, але округлий і «болд». Не тонкий інженерний, а товсті лінії з круглими кінцями. Еталон товщини — знак логотипу на заставці (`Logo`, `strokeWidth 11` у `viewBox 120`, `strokeLinecap/Join="round"`, колір `accent`). Референси й розбір: project-files `references/sites.md` і `references/screenshots.md`.
 
-- **Ілюстрації** (рішення 26.12.2026): рівні пласкі форми в манері сцени `HeroStage`, без тіней і градієнтів; один простий предмет на одну думку. Кольори лише `scene-*`, лише SVG. Приклад — `src/app/ServiceIllustrations.tsx`.
+- **Ілюстрації** (рішення 26.12.2026): рівні пласкі форми в манері сцени `HeroStage`, без тіней і градієнтів; один простий предмет на одну думку. Кольори лише `scene-*`, лише SVG. Приклад — `src/components/sections/ServiceIllustrations.tsx`.
 - **Фонова сітка на весь сайт** (рішення 26.12.2026): `BackgroundGrid` у `layout.tsx`. Лінії 2 px, крок 120 px від центру екрана, на 10 %; де пройшла миша — 50 % і за ~1,2 с гаснуть. Картки з заливкою сітку перекривають.
 - **Декор у тому ж стилі:** `Globe` — товсті лінії `accent`, нахил 23°, повільне обертання меридіанів. Місце на сторінці не вибране (можливо, O mnie, можливо, ніде).
 - **Світло** (рішення 27.12.2026, референс ai.lounge.ai):
@@ -139,11 +139,12 @@
 - Вимкнена кнопка через `aria-disabled` з поясненням (`disabledReason`), а не атрибут `disabled`.
 - Картинки лежать у `src/assets` і імпортуються (`import cover from "@/assets/…"`), не з `public`.
 - Після змін у компонентах оновлюй його історію (Controls) і документацію в Storybook. Новий компонент: одразу історія й docs, потім рядок у розділі «Компоненти».
+- **Секції сторінок** (рішення 29.12.2026): кожну нову секцію створюй у `src/components/sections/`, одна секція — один файл (`Hero.tsx`, `Pricing.tsx`). Там само лежить усе, що належить лише секціям: ілюстрації, форма, спільні посилання (`links.ts`) і проєкти (`works.ts`). `page.tsx` лише збирає секції в потрібному порядку. Секції не є компонентами системи: історій у Storybook не потребують, у розділ «Компоненти» не вносяться.
 - Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Форма заявки
 
-- Одна форма на дві сторінки: секція `form` на головній і `contact-form` на `/contact`. Компонент `src/app/ContactForm.tsx` (id секції й заголовок задає сторінка), тексти й перевірки в `src/app/contact-form.ts`.
+- Одна форма на дві сторінки: секція `form` на головній і `contact-form` на `/contact`. Компонент `src/components/sections/ContactForm.tsx` (id секції й заголовок задає сторінка), тексти й перевірки в `src/app/contact-form.ts`.
 - Серверна функція `submitContactForm` у `src/app/actions.ts`: пастка для ботів, перевірка полів, надсилання. Лист надсилає `src/app/send-contact-email.ts` через Resend (простий текст, `replyTo` — пошта відвідувача).
 - Змінні: `RESEND_API_KEY`, `CONTACT_EMAIL_TO` (куди) і необов'язкова `CONTACT_EMAIL_FROM` (від кого; без неї тестовий відправник Resend). Лежать у `.env.local` і у Vercel, пояснення в `.env.example`.
 - Файли `.env*` не читаємо й не показуємо, крім `.env.example`.

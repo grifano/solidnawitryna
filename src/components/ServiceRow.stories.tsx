@@ -3,7 +3,7 @@ import {
   CareIllustration,
   LogoIllustration,
   SiteIllustration,
-} from "@/app/ServiceIllustrations";
+} from "@/components/sections/ServiceIllustrations";
 import cOctopusCover from "@/assets/c-octopus-cover.jpeg";
 import fresnoCover from "@/assets/fresno-samurai-arts-cover.jpeg";
 import cover from "@/assets/simpleprint-cover.jpeg";
