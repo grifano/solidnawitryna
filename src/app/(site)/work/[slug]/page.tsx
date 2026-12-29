@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/page-metadata";
 import { getCachedWorks, getPublishedWork } from "@/app/work-content";
 import { getPreviewWork } from "@/app/work-preview";
 import { CaseArticle } from "@/components/sections/CaseArticle";
 import { OtherWorks } from "@/components/sections/OtherWorks";
+import { PreviewFailed } from "@/components/sections/PreviewFailed";
 
 /* Next чекає на готову сторінку, перш ніж відповісти: інакше неіснуючий кейс і чернетка мали б статус 200, а не 404. */
 export const ensureStatic = "navigation";
@@ -26,7 +28,10 @@ async function findWork(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const found = await findWork(slug);
-  if (!found) return { title: "Nie ma takiej strony | SolidnaWitryna" };
+  if (!found) {
+    const { isEnabled } = await draftMode();
+    return { title: `${isEnabled ? "Podgląd" : "Nie ma takiej strony"} | SolidnaWitryna` };
+  }
 
   const { title, description, shareImage, coverAlt } = found.work;
   return pageMetadata({
@@ -46,7 +51,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const found = await findWork(slug);
-  if (!found) notFound();
+  if (!found) {
+    if ((await draftMode()).isEnabled) return <PreviewFailed />;
+    notFound();
+  }
 
   return (
     <>
