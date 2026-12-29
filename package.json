@@ -11,6 +11,9 @@
     "build-storybook": "storybook build -o public/storybook"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
+    "@markdoc/markdoc": "^0.7.0",
     "@vercel/analytics": "^2.0.1",
     "next": "16.4.6",
     "react": "19.3.0",
