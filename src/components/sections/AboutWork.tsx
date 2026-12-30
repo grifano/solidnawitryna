@@ -8,7 +8,8 @@ export function AboutWork() {
       aria-labelledby="about-work-title"
       className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
     >
-      <div className="flex max-w-reading flex-col gap-8">
+      {/* Від 1024 px колонка закріплена (sticky), поки їде текст, як у FAQ. */}
+      <div className="flex max-w-reading flex-col gap-8 lg:sticky lg:top-section lg:self-start">
         <h2 id="about-work-title" className="text-heading">
           Jak wygląda współpraca
         </h2>
