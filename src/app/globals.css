@@ -442,3 +442,76 @@ main :has(> [data-pinned]) {
     transform: translate(220px, -196px);
   }
 }
+
+/*
+ * Ілюстрація, що складається на очах (src/components/sections/RevealOnScroll.tsx): елементи
+ * з'являються по черзі, коли до неї докрутили. Тривалості й криві ті самі, що в сцені HeroStage.
+ * До появи анімації стоять на паузі в першому кадрі, тож готова картинка не блимає.
+ * Один раз. Без JS (scripting) і при motion-reduce ілюстрація одразу готова.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal :is(.reveal-rise, .reveal-pop, .reveal-grow, .reveal-draw) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .reveal .reveal-rise {
+    animation: reveal-rise 600ms cubic-bezier(0.22, 0.8, 0.3, 1) both paused;
+  }
+
+  .reveal .reveal-pop {
+    animation: reveal-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both paused;
+  }
+
+  .reveal .reveal-grow {
+    transform-origin: left;
+    animation: reveal-grow 600ms cubic-bezier(0.22, 0.8, 0.3, 1) both paused;
+  }
+
+  /* Потрібен pathLength="1" на лінії. */
+  .reveal .reveal-draw {
+    animation: reveal-draw 300ms cubic-bezier(0.22, 0.8, 0.3, 1) both paused;
+  }
+
+  .reveal[data-shown] :is(.reveal-rise, .reveal-pop, .reveal-grow, .reveal-draw) {
+    animation-play-state: running;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes reveal-grow {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reveal-draw {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}

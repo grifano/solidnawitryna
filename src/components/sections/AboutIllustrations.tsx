@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { RevealOnScroll } from "./RevealOnScroll";
 import { Illustration } from "./ServiceIllustrations";
 
 /*
@@ -22,37 +24,60 @@ function Head({ x, y, scale }: { x: number; y: number; scale: number }) {
   );
 }
 
-/** Секція Z kim pracowałem: профіль фрилансера з оцінками й готовими проєктами, поруч глобус. */
+const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+
+/* Зірки оцінки: зсув кожної від першої. */
+const STARS = [0, 18, 36, 54, 72];
+
+/* Готові проєкти: висота рядка й довжина його лінії. */
+const ROWS = [
+  { y: 128, width: 104 },
+  { y: 155, width: 78 },
+  { y: 182, width: 60 },
+];
+
+/**
+ * Секція Z kim pracowałem: профіль фрилансера з оцінками й готовими проєктами, поруч глобус.
+ * Складається на очах за ~2,7 с: картка, профіль, зірки, список, глобус, а тоді по черзі галочки.
+ */
 export function ExperienceIllustration() {
   return (
-    <Illustration>
-      <rect width="320" height="240" className="fill-scene-sky" />
-      <circle cx="60" cy="186" r="74" opacity="0.35" className="fill-scene-accent-soft" />
-      <rect x="44" y="28" width="196" height="184" rx="14" strokeWidth="2" className="fill-scene-paper stroke-scene-line" />
-      <circle cx="88" cy="74" r="30" className="fill-scene-sky" />
-      <Head x={88} y={76} scale={0.62} />
-      <rect x="130" y="54" width="78" height="9" rx="4.5" className="fill-scene-ink" />
-      <path d="M136.0 75.5 L137.8 79.5 L142.2 80.0 L139.0 83.0 L139.8 87.3 L136.0 85.1 L132.2 87.3 L133.0 83.0 L129.8 80.0 L134.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="fill-scene-warm stroke-scene-warm" />
-      <path d="M154.0 75.5 L155.8 79.5 L160.2 80.0 L157.0 83.0 L157.8 87.3 L154.0 85.1 L150.2 87.3 L151.0 83.0 L147.8 80.0 L152.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="fill-scene-warm stroke-scene-warm" />
-      <path d="M172.0 75.5 L173.8 79.5 L178.2 80.0 L175.0 83.0 L175.8 87.3 L172.0 85.1 L168.2 87.3 L169.0 83.0 L165.8 80.0 L170.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="fill-scene-warm stroke-scene-warm" />
-      <path d="M190.0 75.5 L191.8 79.5 L196.2 80.0 L193.0 83.0 L193.8 87.3 L190.0 85.1 L186.2 87.3 L187.0 83.0 L183.8 80.0 L188.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="fill-scene-warm stroke-scene-warm" />
-      <path d="M208.0 75.5 L209.8 79.5 L214.2 80.0 L211.0 83.0 L211.8 87.3 L208.0 85.1 L204.2 87.3 L205.0 83.0 L201.8 80.0 L206.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="fill-scene-warm stroke-scene-warm" />
-      <circle cx="70" cy="128" r="9" className="fill-scene-green" />
-      <path d="M66 128 l3 3 l5 -6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-paper" />
-      <rect x="88" y="124" width="104" height="8" rx="4" className="fill-scene-line" />
-      <circle cx="70" cy="155" r="9" className="fill-scene-green" />
-      <path d="M66 155 l3 3 l5 -6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-paper" />
-      <rect x="88" y="151" width="78" height="8" rx="4" className="fill-scene-line" />
-      <circle cx="70" cy="182" r="9" className="fill-scene-green" />
-      <path d="M66 182 l3 3 l5 -6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-paper" />
-      <rect x="88" y="178" width="60" height="8" rx="4" className="fill-scene-line" />
-      <circle cx="238" cy="164" r="56" className="fill-scene-sky" />
-      <circle cx="238" cy="164" r="48" className="fill-scene-accent" />
-      <g transform="rotate(23 238 164)">
-        <path d="M238 121 V207 M195 164 H281" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-accent-soft" />
-        <ellipse cx="238" cy="164" rx="23.04" ry="45.5" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-accent-soft" />
-      </g>
-    </Illustration>
+    <RevealOnScroll>
+      <Illustration>
+        <rect width="320" height="240" className="fill-scene-sky" />
+        <circle cx="60" cy="186" r="74" opacity="0.35" className="fill-scene-accent-soft" />
+        <g className="reveal-rise">
+          <rect x="44" y="28" width="196" height="184" rx="14" strokeWidth="2" className="fill-scene-paper stroke-scene-line" />
+        </g>
+        <g className="reveal-pop" style={delay(300)}>
+          <circle cx="88" cy="74" r="30" className="fill-scene-sky" />
+          <Head x={88} y={76} scale={0.62} />
+        </g>
+        <rect x="130" y="54" width="78" height="9" rx="4.5" className="reveal-grow fill-scene-ink" style={delay(450)} />
+        {STARS.map((x, i) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            <path d="M136 75.5 L137.8 79.5 L142.2 80 L139 83 L139.8 87.3 L136 85.1 L132.2 87.3 L133 83 L129.8 80 L134.2 79.5 Z" strokeWidth="3" strokeLinejoin="round" className="reveal-pop fill-scene-warm stroke-scene-warm" style={delay(600 + i * 70)} />
+          </g>
+        ))}
+        {ROWS.map(({ y, width }, i) => (
+          <g key={y}>
+            {/* Порожній кружок під галочкою: поки не відмічено, видно його. */}
+            <circle cx="70" cy={y} r="8" strokeWidth="2" className="reveal-pop stroke-scene-line" style={delay(900 + i * 130)} />
+            <rect x="88" y={y - 4} width={width} height="8" rx="4" className="reveal-grow fill-scene-line" style={delay(900 + i * 130)} />
+            <circle cx="70" cy={y} r="9" className="reveal-pop fill-scene-green" style={delay(1700 + i * 300)} />
+            <path d={`M66 ${y} l3 3 l5 -6`} pathLength="1" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="reveal-draw stroke-scene-paper" style={delay(1850 + i * 300)} />
+          </g>
+        ))}
+        <g className="reveal-pop" style={delay(1250)}>
+          <circle cx="238" cy="164" r="56" className="fill-scene-sky" />
+          <circle cx="238" cy="164" r="48" className="fill-scene-accent" />
+          <g transform="rotate(23 238 164)">
+            <path d="M238 121 V207 M195 164 H281" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-accent-soft" />
+            <ellipse cx="238" cy="164" rx="23.04" ry="45.5" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-accent-soft" />
+          </g>
+        </g>
+      </Illustration>
+    </RevealOnScroll>
   );
 }
 
