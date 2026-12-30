@@ -81,31 +81,48 @@ export function ExperienceIllustration() {
   );
 }
 
-/** Секція Jak wygląda współpraca: одна людина за ноутбуком сама відповідає на дзвінок. */
+/**
+ * Секція Jak wygląda współpraca: одна людина за ноутбуком сама відповідає на дзвінок.
+ * Складається на очах за ~2,7 с: стіл, людина, ноутбук, горня, а тоді дзвінок і розмова.
+ */
 export function WorkIllustration() {
   return (
-    <Illustration>
-      <rect width="320" height="240" className="fill-scene-sky" />
-      <circle cx="236" cy="70" r="80" opacity="0.35" className="fill-scene-accent-soft" />
-      <path d="M84 206 V178 C84 146 104 134 130 134 H158 C186 134 204 148 204 178 V206 Z" className="fill-scene-ink" />
-      <Head x={144} y={86} scale={1.12} />
-      <g transform="translate(180 94) rotate(-8) scale(1.05)">
-        <rect x="-9" y="-19" width="18" height="38" rx="5" className="fill-scene-ink" />
-        <rect x="-5" y="-13" width="10" height="24" rx="2" className="fill-scene-accent-soft" />
-      </g>
-      <path d="M194 172 L214 146 L190 106" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-ink" />
-      <circle cx="187" cy="102" r="10" className="fill-scene-warm" />
-      <path d="M208 78 Q216 88 214 100 M222 68 Q234 84 230 104" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-warm" />
-      <rect x="20" y="204" width="280" height="12" rx="6" className="fill-scene-accent" />
-      <path d="M78 146 H156 Q164 146 165 154 L170 198 H72 L69 154 Q69 146 78 146 Z" className="fill-scene-paper" />
-      <path d="M78 146 H156 Q164 146 165 154 L170 198 H72 L69 154 Q69 146 78 146 Z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-line" />
-      <circle cx="119" cy="173" r="8" className="fill-scene-accent" />
-      <rect x="60" y="196" width="122" height="8" rx="4" className="fill-scene-line" />
-      <path d="M244 176 H270 V196 Q270 204 262 204 H252 Q244 204 244 196 Z" className="fill-scene-warm" />
-      <path d="M270 182 Q280 182 280 189 Q280 196 270 196" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-warm" />
-      <path d="M34 40 H82 Q92 40 92 50 V76 Q92 86 82 86 H76 L84 102 L58 86 H34 Q24 86 24 76 V50 Q24 40 34 40 Z" strokeWidth="2" className="fill-scene-paper stroke-scene-line" />
-      <rect x="36" y="53" width="44" height="7" rx="3.5" className="fill-scene-line" />
-      <rect x="36" y="67" width="30" height="7" rx="3.5" className="fill-scene-line" />
-    </Illustration>
+    <RevealOnScroll>
+      <Illustration>
+        <rect width="320" height="240" className="fill-scene-sky" />
+        <circle cx="236" cy="70" r="80" opacity="0.35" className="fill-scene-accent-soft" />
+        {/* Обрізано по стільниці: людина піднімається з-за столу, а не проступає під ним. */}
+        <clipPath id="about-work-desk">
+          <rect width="320" height="210" />
+        </clipPath>
+        <g clipPath="url(#about-work-desk)">
+          <g className="reveal-rise" style={delay(200)}>
+            <path d="M84 206 V178 C84 146 104 134 130 134 H158 C186 134 204 148 204 178 V206 Z" className="fill-scene-ink" />
+            <Head x={144} y={86} scale={1.12} />
+            <g transform="translate(180 94) rotate(-8) scale(1.05)">
+              <rect x="-9" y="-19" width="18" height="38" rx="5" className="fill-scene-ink" />
+              <rect x="-5" y="-13" width="10" height="24" rx="2" className="fill-scene-accent-soft" />
+            </g>
+            <path d="M194 172 L214 146 L190 106" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-ink" />
+            <circle cx="187" cy="102" r="10" className="fill-scene-warm" />
+          </g>
+        </g>
+        <path d="M208 78 Q216 88 214 100" pathLength="1" strokeWidth="6" strokeLinecap="round" className="reveal-draw stroke-scene-warm" style={delay(1250)} />
+        <path d="M222 68 Q234 84 230 104" pathLength="1" strokeWidth="6" strokeLinecap="round" className="reveal-draw stroke-scene-warm" style={delay(1450)} />
+        <rect x="20" y="204" width="280" height="12" rx="6" className="reveal-grow fill-scene-accent" />
+        <g className="reveal-pop" style={delay(600)}>
+          <path d="M78 146 H156 Q164 146 165 154 L170 198 H72 L69 154 Q69 146 78 146 Z" strokeWidth="2" strokeLinejoin="round" className="fill-scene-paper stroke-scene-line" />
+          <circle cx="119" cy="173" r="8" className="fill-scene-accent" />
+          <rect x="60" y="196" width="122" height="8" rx="4" className="fill-scene-line" />
+        </g>
+        <g className="reveal-pop" style={delay(850)}>
+          <path d="M244 176 H270 V196 Q270 204 262 204 H252 Q244 204 244 196 Z" className="fill-scene-warm" />
+          <path d="M270 182 Q280 182 280 189 Q280 196 270 196" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-scene-warm" />
+        </g>
+        <path d="M34 40 H82 Q92 40 92 50 V76 Q92 86 82 86 H76 L84 102 L58 86 H34 Q24 86 24 76 V50 Q24 40 34 40 Z" strokeWidth="2" className="reveal-pop fill-scene-paper stroke-scene-line" style={delay(1750)} />
+        <rect x="36" y="53" width="44" height="7" rx="3.5" className="reveal-grow fill-scene-line" style={delay(1950)} />
+        <rect x="36" y="67" width="30" height="7" rx="3.5" className="reveal-grow fill-scene-line" style={delay(2100)} />
+      </Illustration>
+    </RevealOnScroll>
   );
 }
