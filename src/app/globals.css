@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Скіли для агентів: слова з їхніх прикладів не мають ставати класами сайту. */
+@source not "../../.agents";
+
 /*
  * Дизайн-токени SolidnaWitryna.
  * Джерело правди — цей файл (код). Figma DS (файл SolidnaWitryna, сторінка Design System) —
@@ -167,8 +170,9 @@
 }
 
 /*
- * Перехід для елементів, що піднімаються на hover (Button, WorkCard, CaseThumbnail):
- * колір 150 мс, рух і тінь 250 мс. Одним класом, бо тривалості різні.
+ * Перехід станів для Button, WorkCard, CaseThumbnail і FormField: колір 150 мс, рух і тінь 250 мс.
+ * Одним класом, бо тривалості різні. Контуру фокуса тут немає: він з'являється одразу.
+ * При motion-reduce лишається тільки зміна кольору.
  */
 @utility transition-lift {
   transition:
@@ -181,7 +185,9 @@
     box-shadow 250ms var(--ease-soft);
 
   @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
   }
 }
 
@@ -189,27 +195,102 @@
   color-scheme: dark;
 }
 
-/*
- * ДЗ7, замір «до» (31.12.2026): плавні переходи й зсуви на hover, focus і натиск вимкнено на всьому сайті.
- * Стани лишаються, але змінюються одразу. Блок і варіант motion-safe прибрати, коли повертаємо мікровзаємодії.
- * Ілюстрації на animation (reveal-*, padlock, form-plane) не чіпаємо.
- */
-@custom-variant motion-safe {
-  @media not all {
-    @slot;
-  }
-}
-
-*,
-::before,
-::after,
-::details-content {
-  transition: none !important;
-}
-
 /* Шапка-пігулка лежить поверх сторінки: якорі й фокус зупиняються під нею, а не за нею. */
 main :where([id], a, button, input, textarea, select, [tabindex]) {
   scroll-margin-top: 5rem;
+}
+
+/*
+ * Рух сторінки (src/components/sections/PageMotion.tsx, GSAP). Поки JS не запустився, елементи першого
+ * екрана вже стоять у початковому кадрі, тож не блимають; обкладинку кейсу (move) видно від першого кадру.
+ * Далі їх веде GSAP. Якщо JS за 4 с не запустився, вміст показується сам. Без JS його видно одразу.
+ */
+@media (scripting: enabled) {
+  [data-motion] :is([data-enter], [data-enter-children] > :not([aria-hidden])):not(:focus-within, [data-enter="title"]) {
+    opacity: 0;
+    animation: enter-fallback 1ms 4s forwards;
+  }
+
+  [data-motion] [data-enter="move"] {
+    opacity: 1 !important;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-motion] :is([data-enter], [data-enter-children] > :not([aria-hidden])):not(:focus-within, [data-enter="title"]) {
+    transform: translateY(24px);
+  }
+}
+
+/*
+ * Заголовок першого екрана (title): та сама відстань, тривалість і крива, що в PageMotion (power3.out),
+ * але на CSS, тож він рушає з першим кадром і не чекає на JS. Грає при кожному відкритті сторінки.
+ */
+[data-enter="title"] {
+  animation: enter-title 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes enter-title {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter="title"] {
+    animation-name: page-fade;
+  }
+}
+
+@keyframes enter-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* На папері видно все, навіть те, до чого ще не докрутили. */
+@media print {
+  :is([data-enter], [data-reveal], [data-enter-children] > *, [data-reveal-children] > *) {
+    opacity: 1 !important;
+  }
+}
+
+/*
+ * Перехід між сторінками: 200 мс, лише проявлення, тож діє й при motion-reduce. Шапка має власне ім'я
+ * й лежить зверху, інакше на час переходу її перекрила б сторінка. Кліки перехід не перехоплює.
+ */
+[data-site-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
+::view-transition-old(.page-fade) {
+  animation: page-fade 200ms ease-out both reverse;
+}
+
+::view-transition-new(.page-fade) {
+  animation: page-fade 200ms ease-out both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Секція із закріпленим рядом (PinnedRow) сама лишає місце під шапку: якір ставить її на весь екран. */

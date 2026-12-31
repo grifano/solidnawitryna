@@ -13,7 +13,7 @@ const text = "mx-auto w-full max-w-reading";
 /** Текст кейсу з адмінки. Імена компонентів задає markdocConfig у src/app/work-body.ts. */
 export function CaseBody({ body, preview }: { body: RenderableTreeNode; preview: boolean }) {
   const components = {
-    Body: ({ children }: Children) => <div className="flex flex-col gap-6">{children}</div>,
+    Body: ({ children }: Children) => <div data-reveal-children className="flex flex-col gap-6">{children}</div>,
     Heading: ({ level, children }: Children & { level: number }) =>
       level === 2 ? (
         <h2 className={`${text} pt-6 text-heading`}>{children}</h2>

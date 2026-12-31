@@ -63,14 +63,14 @@ export type FormFieldProps = SingleLineProps | MultilineProps;
 const controlBase =
   "w-full border-2 px-6 py-3 font-sans text-body text-text " +
   "placeholder:text-text-muted outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition duration-150 ease-out motion-reduce:transition-none enabled:hover:bg-surface " +
+  "transition-lift enabled:hover:bg-surface enabled:active:bg-surface " +
   "disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-text-muted";
 
 const inputShape = "rounded-control";
 // rounded-control на високому полі зрізав би кути тексту, тому тут радіус картки.
 const textareaShape = "rounded-card resize-y disabled:resize-none";
 
-const controlDefault = "border-text-muted enabled:hover:border-text";
+const controlDefault = "border-text-muted enabled:hover:border-text enabled:active:border-accent";
 // Hover у будь-якому стані дає легку заливку surface (у controlBase). Межа з помилкою лишається danger.
 const controlError = "border-danger";
 

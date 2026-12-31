@@ -15,10 +15,10 @@ export async function WorkList() {
     >
       <div className="relative flex flex-col items-start gap-6">
         <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
-        <h1 id="work-list-title" className="text-heading md:text-display">
+        <h1 data-enter="title" id="work-list-title" className="text-heading md:text-display">
           Realizacje
         </h1>
-        <p className="max-w-reading text-lead text-text-muted">
+        <p data-enter className="max-w-reading text-lead text-text-muted">
           Przy każdym projekcie opisuję zadanie, swoje decyzje i to, co dziś zrobiłbym inaczej.
         </p>
       </div>
@@ -26,7 +26,7 @@ export async function WorkList() {
       {works.length > 0 ? (
         <>
           <h2 className="sr-only">Lista projektów</h2>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul data-enter-children className="grid gap-6 md:grid-cols-2">
             {works.map((work) => (
               <li key={work.slug} className="flex">
                 <WorkCard
@@ -47,7 +47,7 @@ export async function WorkList() {
           </ul>
         </>
       ) : (
-        <div className="flex flex-col items-start gap-4">
+        <div data-enter-children className="flex flex-col items-start gap-4">
           <p>Pełne opisy projektów są w przygotowaniu.</p>
           <TextLink href="/#cases">Zobacz skrót na stronie głównej</TextLink>
         </div>

@@ -6,6 +6,7 @@ import { getCachedWorks, getPublishedWork } from "@/app/work-content";
 import { getPreviewWork } from "@/app/work-preview";
 import { CaseArticle } from "@/components/sections/CaseArticle";
 import { OtherWorks } from "@/components/sections/OtherWorks";
+import { PageMotion } from "@/components/sections/PageMotion";
 import { PreviewFailed } from "@/components/sections/PreviewFailed";
 
 /* Next чекає на готову сторінку, перш ніж відповісти: інакше неіснуючий кейс і чернетка мали б статус 200, а не 404. */
@@ -57,9 +58,9 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   }
 
   return (
-    <>
+    <PageMotion>
       <CaseArticle {...found} />
       <OtherWorks slug={slug} />
-    </>
+    </PageMotion>
   );
 }

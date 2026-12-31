@@ -26,7 +26,7 @@ export function FormSection({ id = "form", contactLink = true }: FormSectionProp
       className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2 lg:items-start"
     >
       <div className="flex flex-col gap-8">
-        <div className="relative flex flex-col items-start gap-4">
+        <div data-reveal-children className="relative flex flex-col items-start gap-4">
           <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
           <h2 id={titleId} className="text-heading md:text-display">
             Napisz, czego potrzebujesz
@@ -37,11 +37,11 @@ export function FormSection({ id = "form", contactLink = true }: FormSectionProp
           </p>
         </div>
         {/* Лише від 1024 px, як у FAQ: на вужчих екранах відсувала б форму вниз. */}
-        <div className="hidden w-3/4 lg:block">
+        <div data-reveal className="hidden w-3/4 lg:block">
           <FormIllustration />
         </div>
       </div>
-      <div className="flex flex-col gap-6">
+      <div data-reveal-children className="flex flex-col gap-6">
         <ContactForm email={EMAIL} privacyHref={PRIVACY_HREF} />
         {contactLink && (
           <p>

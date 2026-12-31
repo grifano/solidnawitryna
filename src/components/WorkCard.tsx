@@ -56,6 +56,7 @@ const base =
   "group relative isolate flex flex-col overflow-hidden rounded-card border border-line bg-surface font-sans " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
   "transition-lift not-aria-disabled:hover:border-accent not-aria-disabled:hover:shadow-lift " +
+  "not-aria-disabled:active:border-accent motion-safe:not-aria-disabled:active:scale-press " +
   "motion-safe:not-aria-disabled:hover:-translate-y-1 aria-disabled:cursor-not-allowed";
 
 /* Нахилена обкладинка (tilt): перспективу дає картка, на hover і у фокусі нахил зникає. */
@@ -107,7 +108,7 @@ export function WorkCard({
         <h3
           className={
             "text-lead-strong text-text transition-colors duration-150 ease-out " +
-            "motion-reduce:transition-none group-aria-disabled:text-text-muted " +
+            "group-aria-disabled:text-text-muted " +
             "group-not-aria-disabled:group-hover:text-accent"
           }
         >

@@ -10,14 +10,14 @@ export function AboutWork() {
     >
       {/* Від 1024 px колонка закріплена (sticky), поки їде текст, як у FAQ. */}
       <div className="flex max-w-reading flex-col gap-8 lg:sticky lg:top-section lg:self-start">
-        <h2 id="about-work-title" className="text-heading">
+        <h2 data-reveal id="about-work-title" className="text-heading">
           Jak wygląda współpraca
         </h2>
         <div className="lg:w-3/4">
           <WorkIllustration />
         </div>
       </div>
-      <div className="flex max-w-reading flex-col gap-6">
+      <div data-reveal-children className="flex max-w-reading flex-col gap-6">
         <p>
           Pracuję sam, więc od pierwszej wiadomości po opiekę nad stroną rozmawiasz bezpośrednio ze
           mną. Najpierw pytam, po co ci strona, kim są twoi klienci i jak dziś do ciebie trafiają:

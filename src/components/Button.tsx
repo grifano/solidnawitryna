@@ -64,9 +64,10 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "border-accent bg-accent text-canvas not-aria-disabled:shadow-glow " +
     "not-aria-disabled:hover:bg-accent-hover not-aria-disabled:hover:shadow-glow-hover " +
+    "not-aria-disabled:active:bg-accent-hover " +
     "motion-safe:not-aria-disabled:hover:-translate-y-0.5",
   secondary:
-    "border-text-muted bg-transparent text-text not-aria-disabled:hover:bg-surface",
+    "border-text-muted bg-transparent text-text not-aria-disabled:hover:bg-surface not-aria-disabled:active:bg-surface",
 };
 
 const sizes: Record<ButtonSize, string> = {

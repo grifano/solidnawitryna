@@ -60,7 +60,7 @@ export interface TestimonialCardProps {
 const linkBase =
   "inline-flex items-center gap-2 self-start rounded-control text-caption-strong " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition-colors duration-150 ease-out motion-reduce:transition-none";
+  "transition-colors duration-150 ease-out";
 
 /* Активне посилання чи кнопка: іменована група, щоб лінія й значок реагували на hover і фокус. */
 const linkActive = `${linkBase} group/link cursor-pointer text-accent`;

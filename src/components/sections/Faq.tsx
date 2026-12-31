@@ -87,7 +87,7 @@ export function Faq() {
     >
       {/* Від 1024 px колонка закріплена (sticky), поки їдуть питання: список набагато довший. */}
       <div className="flex flex-col gap-8 lg:sticky lg:top-section lg:self-start">
-        <div className="relative flex flex-col items-start gap-4">
+        <div data-reveal-children className="relative flex flex-col items-start gap-4">
           <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
           <h2 id="faq-title" className="text-heading">
             Pytania o współpracę
@@ -101,11 +101,13 @@ export function Faq() {
           </p>
         </div>
         {/* Лише від 1024 px: на вужчих екранах відсувала б питання вниз. */}
-        <div className="hidden w-3/4 lg:block">
+        <div data-reveal className="hidden w-3/4 lg:block">
           <FaqIllustration />
         </div>
       </div>
-      <Accordion items={faq} />
+      <div data-reveal>
+        <Accordion items={faq} />
+      </div>
     </section>
   );
 }

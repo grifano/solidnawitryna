@@ -10,8 +10,9 @@ export function Hero() {
     >
       <div className="flex flex-col items-start gap-6">
         {/* Тексти — docs/teksty-glowna.md, розділ 2. Eyebrow немає (рішення 6.12.2026).
-            Слово, що друкувалося (RotatingWord), прибрано для заміру «до» (ДЗ7). */}
-        <h1 className="text-heading uppercase md:text-display">
+            Слово, що друкувалося (RotatingWord), прибрано 31.12.2026.
+            Рух виходу (data-enter) дає PageMotion. */}
+        <h1 data-enter="title" className="text-heading uppercase md:text-display">
           <span className="block">
             Strona dla{" "}
             <span className="whitespace-nowrap">
@@ -20,12 +21,13 @@ export function Hero() {
           </span>
           o którą nie musisz się martwić
         </h1>
-        <p className="max-w-reading text-lead text-text-muted">
+        <p data-enter className="max-w-reading text-lead text-text-muted">
           Projektuję strony internetowe dla firm i opiekuję się nimi po publikacji, a ty
           możesz skupić się na klientach.
         </p>
         {/* 375: кнопки на всю ширину, одна під одною. Від 768: за шириною тексту, в ряд. */}
         <div
+          data-enter
           className="flex w-full flex-col gap-4 md:w-auto md:flex-row md:flex-wrap"
         >
           <Button size="lg" href={FORM_HREF}>

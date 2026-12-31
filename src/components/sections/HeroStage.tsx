@@ -20,7 +20,7 @@ const fromOrigin: CSSProperties = { transformOrigin: "0 0" };
 
 export function HeroStage() {
   return (
-    <div className="relative mx-auto w-full max-w-stage max-md:hidden">
+    <div data-enter className="relative mx-auto w-full max-w-stage max-md:hidden">
       {/* Світло за сценою: велике синє й тепле внизу праворуч (рішення 27.12.2026). */}
       <Glow size="lg" className="top-1/2 left-1/2 -translate-1/2" />
       <Glow color="warm" className="top-1/2 left-1/2" />

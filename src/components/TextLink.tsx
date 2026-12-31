@@ -31,7 +31,7 @@ export interface TextLinkProps extends Omit<ComponentPropsWithoutRef<"a">, "href
 const base =
   "group/text-link inline-block rounded-control font-sans " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition-colors duration-150 ease-out motion-reduce:transition-none " +
+  "transition-colors duration-150 ease-out " +
   "aria-disabled:cursor-not-allowed aria-disabled:text-text-muted";
 
 const sizes: Record<TextLinkSize, string> = {

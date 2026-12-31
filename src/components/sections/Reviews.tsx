@@ -55,7 +55,7 @@ export function Reviews() {
     >
       {/* Ілюстрація лише від 1024 px: на вужчих екранах вона відсувала б відгуки вниз. */}
       <div className="flex items-center justify-between gap-8">
-        <div className="relative flex flex-col items-start gap-4">
+        <div data-reveal-children className="relative flex flex-col items-start gap-4">
           <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
           <p className="text-label text-accent uppercase">Opinie klientów</p>
           <h2 id="reviews-title" className="text-heading">
@@ -74,13 +74,13 @@ export function Reviews() {
             </li>
           </ul>
         </div>
-        <div className="hidden w-1/4 shrink-0 lg:block">
+        <div data-reveal className="hidden w-1/4 shrink-0 lg:block">
           <ReviewsIllustration />
         </div>
       </div>
 
       {/* items-start: кожна картка своєї висоти, розгорнутий оригінал не розтягує сусідні. */}
-      <ul className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal-children className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t, i) => (
           /* 768–1023: дві колонки, третя картка займає весь ряд, щоб не лишати дірки. */
           <li key={t.name} className="md:last:col-span-2 lg:last:col-span-1">
@@ -95,7 +95,7 @@ export function Reviews() {
         ))}
       </ul>
 
-      <div className="flex w-full flex-col md:w-auto md:flex-row">
+      <div data-reveal className="flex w-full flex-col md:w-auto md:flex-row">
         <Button size="lg" href={FORM_HREF}>
           Napisz, czego potrzebujesz
         </Button>

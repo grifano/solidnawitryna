@@ -9,7 +9,7 @@ export function About() {
       aria-labelledby="about-title"
       className="mx-auto grid max-w-page gap-8 border-t border-line py-section lg:grid-cols-2"
     >
-      <div className="flex max-w-reading flex-col gap-6">
+      <div data-reveal-children className="flex max-w-reading flex-col gap-6">
         <h2 id="about-title" className="text-heading">
           Nazywam się Serhii i projektuję strony dla firm z całej Polski
         </h2>

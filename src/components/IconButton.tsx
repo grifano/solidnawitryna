@@ -27,8 +27,8 @@ const base =
   "inline-flex items-center justify-center rounded-control border-2 border-text-muted " +
   "bg-transparent p-3 font-sans text-text cursor-pointer " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition duration-150 ease-out motion-reduce:transition-none " +
-  "not-aria-disabled:hover:bg-surface not-aria-disabled:active:scale-97 " +
+  "transition-lift " +
+  "not-aria-disabled:hover:bg-surface motion-safe:not-aria-disabled:active:scale-97 " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-text-muted";
 
 /**

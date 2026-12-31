@@ -20,7 +20,7 @@ const summary =
   "flex cursor-pointer list-none items-start justify-between gap-4 rounded-card py-4 md:py-6 " +
   "text-lead-strong text-text marker:hidden hover:text-accent " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition-colors duration-150 ease-out motion-reduce:transition-none";
+  "transition-colors duration-150 ease-out";
 
 /**
  * Картка з питаннями, що розгортаються: відкрите лише одне. Рідний `<details name>`, тому працює без JS,

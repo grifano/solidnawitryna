@@ -30,7 +30,7 @@ export async function Cases() {
     >
       <PinnedRow
         intro={
-          <div className="relative flex flex-col items-start gap-4">
+          <div data-reveal-children className="relative flex flex-col items-start gap-4">
             <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
             <h2 id="cases-title" className="text-heading">
               Projekty dla firm z USA i Izraela

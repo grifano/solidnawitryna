@@ -37,7 +37,7 @@ export async function Services() {
       aria-labelledby="services-title"
       className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
     >
-      <div className="relative flex flex-col items-start gap-4">
+      <div data-reveal-children className="relative flex flex-col items-start gap-4">
         <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
         <h2 id="services-title" className="text-heading">
           Strona internetowa dla firmy wraz ze stałą opieką
@@ -48,7 +48,7 @@ export async function Services() {
         </p>
       </div>
 
-      <ul className="flex flex-col gap-6">
+      <ul data-reveal-children className="flex flex-col gap-6">
         {services.map((service) => (
           <li key={service.title}>
             <ServiceRow {...service} />
@@ -56,7 +56,7 @@ export async function Services() {
         ))}
       </ul>
 
-      <div className="flex w-full flex-col md:w-auto md:flex-row">
+      <div data-reveal className="flex w-full flex-col md:w-auto md:flex-row">
         <Button size="lg" href={FORM_HREF}>
           Napisz, czego potrzebujesz
         </Button>

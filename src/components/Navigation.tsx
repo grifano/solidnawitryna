@@ -68,7 +68,7 @@ const itemBase =
   "max-lg:-ml-4 max-lg:pl-3.5 max-md:focus-visible:-outline-offset-2 " +
   "block rounded-control border-2 px-4 py-3 text-heading font-sans md:max-lg:text-display lg:px-3 lg:py-2 lg:text-body-strong lg:whitespace-nowrap xl:px-4 " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
-  "transition duration-150 ease-out motion-reduce:transition-none " +
+  "transition-lift " +
   "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:text-text " +
   // Шапка-пігулка сама має заливку surface, тож на ній hover — canvas.
   "lg:group-data-scrolled/header:not-aria-disabled:hover:bg-canvas";

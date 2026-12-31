@@ -9,9 +9,9 @@ export function AboutIntro() {
       aria-labelledby="about-intro-title"
       className="mx-auto grid max-w-page gap-8 py-section lg:grid-cols-2 lg:items-center"
     >
-      <div className="relative flex max-w-reading flex-col gap-6">
+      <div data-enter-children className="relative flex max-w-reading flex-col gap-6">
         <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
-        <h1 id="about-intro-title" className="text-heading md:text-display">
+        <h1 data-enter="title" id="about-intro-title" className="text-heading md:text-display">
           Nazywam się Serhii Orlenko
         </h1>
         <p className="text-lead text-text-muted">
@@ -28,7 +28,7 @@ export function AboutIntro() {
         </p>
         <p>Po pracy jeżdżę na rowerze i gram na gitarze.</p>
       </div>
-      <AboutPhotos />
+      <AboutPhotos enter />
     </section>
   );
 }

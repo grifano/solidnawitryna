@@ -6,10 +6,18 @@ import aboutPortrait from "@/assets/about-portrait.jpg";
 /**
  * Три фото Сергія: секція O mnie на головній і сторінка /about. Усі квадратні: велике на дві
  * колонки рівне двом малим із проміжком. Місце в розкладці задає `className`.
+ * `enter`: фото стоять на першому екрані й виходять разом із ним (PageMotion).
  */
-export function AboutPhotos({ className = "" }: { className?: string }) {
+export function AboutPhotos({
+  className = "",
+  enter = false,
+}: {
+  className?: string;
+  enter?: boolean;
+}) {
   return (
     <div
+      {...(enter ? { "data-enter-children": "" } : { "data-reveal-children": "" })}
       className={`grid max-w-reading grid-cols-3 gap-3 self-start md:gap-4 lg:w-full lg:max-w-none ${className}`}
     >
       <CaptionedPhoto

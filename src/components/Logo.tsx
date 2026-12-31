@@ -55,7 +55,7 @@ function LogoMark({
         "shrink-0",
         // Hover на посиланні: знак плавно припіднімається вправо й зависає на нижньому правому куті.
         tilts
-          ? "origin-bottom-right transition-transform duration-150 ease-out group-hover:rotate-6 motion-reduce:transition-none"
+          ? "origin-bottom-right transition-transform duration-150 ease-out motion-safe:group-hover:rotate-6 motion-reduce:transition-none"
           : "",
         muted ? "grayscale" : "",
       ]

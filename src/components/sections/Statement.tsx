@@ -8,7 +8,7 @@ export function Statement() {
       className="mx-auto flex max-w-page flex-col gap-6 border-t border-line py-section"
     >
       <StatementText highlight="Dobrą firmę widać" lines={["od pierwszego", "kliknięcia"]} />
-      <p className="text-heading text-text-muted">
+      <p data-reveal className="text-heading text-text-muted">
         Zanim klient zadzwoni, zagląda na twoją stronę.
       </p>
     </section>

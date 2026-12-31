@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/app/page-metadata";
+import { PageMotion } from "@/components/sections/PageMotion";
 import { WorkList } from "@/components/sections/WorkList";
 
 export const metadata = pageMetadata({
@@ -8,5 +9,9 @@ export const metadata = pageMetadata({
 });
 
 export default function WorkPage() {
-  return <WorkList />;
+  return (
+    <PageMotion>
+      <WorkList />
+    </PageMotion>
+  );
 }

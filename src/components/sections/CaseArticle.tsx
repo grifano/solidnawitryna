@@ -19,10 +19,10 @@ export function CaseArticle({ work, preview = false }: { work: Work; preview?: b
   return (
     <article aria-labelledby="case-title" className="mx-auto flex max-w-page flex-col gap-section py-section">
       <header className="grid gap-8 lg:grid-cols-2 lg:items-center">
-        <div className="relative flex flex-col items-start gap-6">
+        <div data-enter-children className="relative flex flex-col items-start gap-6">
           <Glow className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
           <TextLink href="/work">Wszystkie realizacje</TextLink>
-          <h1 id="case-title" className="text-heading md:text-display">
+          <h1 data-enter="title" id="case-title" className="text-heading md:text-display">
             {work.title}
           </h1>
           <p className="max-w-reading text-lead text-text-muted">{work.description}</p>
@@ -47,6 +47,7 @@ export function CaseArticle({ work, preview = false }: { work: Work; preview?: b
           )}
         </div>
         <Image
+          data-enter="move"
           {...work.cover}
           alt={work.coverAlt}
           preload={!preview}

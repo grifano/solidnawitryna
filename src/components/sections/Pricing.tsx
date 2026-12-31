@@ -62,7 +62,7 @@ export function Pricing() {
       aria-labelledby="pricing-title"
       className="mx-auto flex max-w-page flex-col gap-8 border-t border-line py-section"
     >
-      <div className="relative flex flex-col items-start gap-4">
+      <div data-reveal-children className="relative flex flex-col items-start gap-4">
         <Glow color="warm" className="top-1/2 left-0 -translate-x-1/4 -translate-y-1/2" />
         <h2 id="pricing-title" className="text-heading">
           Ile kosztuje strona internetowa dla firmy?
@@ -73,7 +73,7 @@ export function Pricing() {
         </p>
       </div>
 
-      <ul className="grid gap-6 md:grid-cols-2">
+      <ul data-reveal-children className="grid gap-6 md:grid-cols-2">
         {plans.map((plan) => (
           <li key={plan.title}>
             <PricingCard {...plan} />
@@ -81,7 +81,7 @@ export function Pricing() {
         ))}
       </ul>
 
-      <div className="flex w-full flex-col md:w-auto md:flex-row">
+      <div data-reveal className="flex w-full flex-col md:w-auto md:flex-row">
         <Button size="lg" href={FORM_HREF}>
           Napisz, czego potrzebujesz
         </Button>

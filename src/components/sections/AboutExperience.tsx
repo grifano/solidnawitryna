@@ -13,14 +13,14 @@ export function AboutExperience() {
     >
       {/* Від 1024 px колонка закріплена (sticky), поки їде текст, як у FAQ. */}
       <div className="flex max-w-reading flex-col gap-8 lg:sticky lg:top-section lg:self-start">
-        <h2 id="about-experience-title" className="text-heading">
+        <h2 data-reveal id="about-experience-title" className="text-heading">
           Z kim pracowałem
         </h2>
         <div className="lg:w-3/4">
           <ExperienceIllustration />
         </div>
       </div>
-      <div className="flex max-w-reading flex-col items-start gap-6">
+      <div data-reveal-children className="flex max-w-reading flex-col items-start gap-6">
         <p>
           Na Upwork zrealizowałem 39 projektów i mam tam 100% Job Success. Projektowałem między
           innymi dla szkoły sztuk walki z Kalifornii i izraelskiej firmy od monitoringu wideo.
