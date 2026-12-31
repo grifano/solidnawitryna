@@ -1,0 +1,108 @@
+---
+title: SolidnaWitryna
+status: draft
+order: 4
+role: 'Całość: plan, projekt, teksty i wdrożenie z pomocą AI'
+year: '2026'
+tags:
+  - Strona internetowa
+  - Next.js
+  - Claude Code
+description: >-
+  Strona mojej własnej firmy. Zaplanowałem ją i zaprojektowałem sam, a kod
+  powstał z pomocą AI.
+cover: src/assets/work/solidna-witryna/cover.webp
+coverAlt: >-
+  Pierwszy ekran strony solidnawitryna.pl na komputerze i telefonie: hasło,
+  przycisk i ilustracja okna przeglądarki
+shareImage: src/assets/work/solidna-witryna/shareImage.jpg
+---
+Projekt własny, bez zewnętrznego klienta: strona mojej firmy, którą zbudowałem podczas kursu AI UX/UI Engineer.
+
+SolidnaWitryna to proste strony internetowe z miesięczną opieką dla lokalnych firm usługowych w Polsce. Potrzebowałem strony, na której właściciel firmy szybko zrozumie ofertę, zobaczy ceny i do mnie napisze. Zaplanowałem ją, zaprojektowałem i wdrożyłem z pomocą AI.
+
+## Zadanie i ograniczenia
+
+Strona miała mówić o tym, czego potrzebuje klient, a nie o technologii. Pierwszy plan zapisałem 23 listopada 2026 roku, a główna wersja była gotowa pod koniec grudnia.
+
+Pracowałem sam. Ustaliłem też zasady dla AI: kolory, rozmiary i odstępy tylko z mojego systemu, żadnych zmyślonych liczb i żadnej publikacji bez mojej zgody.
+
+## Moja rola i narzędzia
+
+Nie było tu zespołu. Ja stawiałem zadania, wybierałem warianty, sprawdzałem wynik i decydowałem, co trafi na stronę. Kod pisało AI.
+
+- **Claude:** plan strony, szkice tekstów i porównywanie dokumentów.
+- **Claude Code:** kod, ilustracje SVG i testy na czterech szerokościach ekranu.
+- **Figma:** próby kolorów i układu sekcji przed napisaniem kodu.
+- **Storybook:** podgląd przycisków, kart i pól formularza w każdym stanie.
+- **GitHub i Vercel:** historia zmian i publikacja.
+- **Keystatic:** panel, w którym sam dodaję opisy projektów, także ten.
+
+## Najważniejsze decyzje
+
+### Ceny na stronie zamiast oferty w PDF
+
+Na początku cen miało nie być. Plan był taki: rozmowa, a po niej oferta w PDF. Odrzuciłem to, gdy ustaliłem dwa stałe pakiety. Każdą taką ofertę musiałbym przygotowywać osobno. Teraz cena jest na stronie i napiszą do mnie osoby, którym ona odpowiada. Wiem, że ktoś może przez to zrezygnować przed rozmową, i godzę się na to.
+
+### Jeden formularz zamiast kilku dróg
+
+W planie były dwa przyciski: formularz i rezerwacja rozmowy w Calendly. Nad formularzem miał być jeszcze krótki test własnej strony. Zrezygnowałem z Calendly i z testu, żeby strona prowadziła do jednej czynności: napisz, czego potrzebujesz.
+
+## Trzy prompty i co z nich wyszło
+
+Z AI rozmawiałem po ukraińsku, więc prompty cytuję w oryginale.
+
+### 1. Sekcja z projektami
+
+> В новому тред збери секцію «Realizacje» (id: cases) за описом у docs/homepage.md. Дотримуйся CLAUDE.md. Бери компоненти з системи. Якщо потрібного компонента немає, не створюй новий: спитай мене. Тексти — дослівно з опису. […] Запропонуй ілюстрації.
+
+Poprosiłem o sekcję według mojego opisu i o propozycje ilustracji. W miejscu […] był opis zachowania na każdej szerokości ekranu. AI zapytało o brakujący komponent, zbudowało sekcję i narysowało trzy ilustracje: globus, walizkę i trzy okna. Wybrałem globus, ale po obejrzeniu całości zmieniłem zdanie:
+
+> Чесно кажучи, я думаю, що це глобус, цю ілюстрацію з глобусом треба прибрати і просто залишити над картками проєктів, над цим слайдером сам заголовок і підзаголовок.
+
+Teraz nad projektami jest tylko nagłówek z krótkim opisem.\
+![Sekcja z projektami przed zmianą, z ilustracją globusa obok kart, i po zmianie, z samym nagłówkiem nad kartami](src/assets/work/content/solidna-witryna/realizacje-przed-i-po.webp)
+
+### 2. Cennik
+
+> Давай, мабуть, приберемо цей текст взагалі, бо він може відлякати Ми додамо цей текст як питання-відповіді.
+
+Pod cenami stały warunki umowy drobnym drukiem. Uznałem, że mogą odstraszyć, i poprosiłem o przeniesienie ich do pytań i odpowiedzi. AI usunęło tekst i przygotowało dwa nowe pytania do FAQ. Następnym promptem poprosiłem o jednakowe listy w obu pakietach, z wyraźnym znakiem przy tym, czego tańszy pakiet nie obejmuje.\
+![Cennik przed zmianą, z warunkami umowy pod kartami, i po zmianie, bez warunków i z krzyżykiem przy statystykach w pakiecie Podstawowym](src/assets/work/content/solidna-witryna/cennik-przed-i-po.webp)
+
+### 3. Ruch na pierwszym ekranie
+
+> Мені якось не вистачає уваги для першого екрану. Може, давай зробимо хоча б заголовок, щоб появлявся так само, як при завантаженні сторінки, так само, як і на решті секцій.
+
+W pierwszej wersji nagłówek był widoczny od razu i tylko lekko się przesuwał. Napisałem, że pierwszemu ekranowi czegoś brakuje. Po poprawce nagłówek pojawia się tak samo jak w pozostałych sekcjach, na każdej podstronie. Szybkość na telefonie się nie pogorszyła.
+
+## Gdzie AI nie pomogło
+
+Chciałem, żeby zamiast strzałki myszy była widoczna mała kropka. U mnie na ekranie pojawiały się obie naraz. AI nie potrafiło odtworzyć tego błędu, więc dodało obejście na podstawie przypuszczeń i poprosiło, żebym sam sprawdził efekt. Później usunąłem kropkę razem ze starymi animacjami, żeby zmierzyć szybkość strony, i już jej nie przywróciłem. Dziś strona ma zwykły kursor.
+
+## Plan z pierwszego tygodnia a gotowa strona
+
+### Co planowałem
+
+Jedną stronę główną z dwunastoma blokami, trzy opisy projektów i politykę prywatności. Bez cen, z Calendly i testem własnej strony. Oferta miała obejmować pełną markę i stronę.
+
+### Co wyszło
+
+Strona główna ma ofertę, projekty, opinie, cennik, krótką część o mnie, FAQ i formularz. Doszły osobne strony O mnie, Kontakt i Realizacje oraz panel do dodawania projektów.
+
+### Co się zmieniło i dlaczego
+
+- **Ceny są na stronie.** Dwa stałe pakiety łatwo pokazać od razu, a ja nie muszę wyceniać każdej rozmowy od zera.
+- **Warunki umowy są w FAQ.** Pod cenami mogły odstraszać.
+- **Nie ma Calendly ani testu strony.** Zostawiłem jedną czynność: formularz.
+- **Są osobne podstrony.** W planie miały powstać później. Dodałem je wcześniej, bo były częścią zadań na kursie.
+
+## Efekt
+
+Strona działa, formularz wysyła wiadomości na moją pocztę, a projekty dodaję sam, bez zmian w kodzie. W teście PageSpeed z 31 grudnia 2026 strona główna na telefonie dostała 100 punktów za szybkość, a główna treść pojawiła się po 0,9 sekundy.
+
+Nie szukam jeszcze klientów przez tę stronę, więc nie mam wyników sprzedaży. Sprawdzę ją po tym, ile osób po obejrzeniu cennika wyśle formularz i ilu z nich odpowiada podana cena.
+
+## Co dziś zrobiłbym inaczej
+
+Najpierw ustaliłbym ceny i warunki, a dopiero potem pisał teksty. Zrobiłem odwrotnie i w połowie pracy plan, teksty i umowa mówiły co innego. Trzeba było znaleźć i poprawić 20 rozbieżności. Z drugiej strony to właśnie praca nad stroną zmotywowała mnie, żeby dopracować teksty i ustalić cennik. Nauczyłem się też, że AI szybko pokazuje warianty, ale dopiero na gotowym ekranie widzę, który z nich jest zbędny.
