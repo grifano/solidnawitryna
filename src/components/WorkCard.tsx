@@ -2,7 +2,6 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useId } from "react";
 import { Chip } from "./Chip";
-import { Spotlight } from "./Spotlight";
 
 export interface WorkCardProps {
   /** Назва роботи. Показується під обкладинкою як заголовок `h3`. */
@@ -91,7 +90,6 @@ export function WorkCard({
 
   const content = (
     <>
-      {!disabled && <Spotlight />}
       {/* overflow-hidden саме тут: збільшене фото не виходить за обкладинку. */}
       <span className={`relative block aspect-cover w-full overflow-hidden ${isTilted ? tilted : ""}`}>
         <Image

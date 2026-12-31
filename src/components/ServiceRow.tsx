@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CaseThumbnail, type CaseThumbnailProps } from "./CaseThumbnail";
-import { Spotlight } from "./Spotlight";
 
 export interface ServiceRowProps {
   /** Назва послуги. Заголовок `h3`. */
@@ -37,7 +36,6 @@ export function ServiceRow({
 
   return (
     <div className={[base, className].filter(Boolean).join(" ")}>
-      <Spotlight />
       <div className="lg:col-span-3">{illustration}</div>
       {/* Від 1024 обгортка зникає (contents): текст і мініатюри стають колонками рядка. */}
       <div className="flex flex-col gap-4 md:col-span-2 lg:contents">

@@ -189,6 +189,24 @@
   color-scheme: dark;
 }
 
+/*
+ * ДЗ7, замір «до» (31.12.2026): плавні переходи й зсуви на hover, focus і натиск вимкнено на всьому сайті.
+ * Стани лишаються, але змінюються одразу. Блок і варіант motion-safe прибрати, коли повертаємо мікровзаємодії.
+ * Ілюстрації на animation (reveal-*, padlock, form-plane) не чіпаємо.
+ */
+@custom-variant motion-safe {
+  @media not all {
+    @slot;
+  }
+}
+
+*,
+::before,
+::after,
+::details-content {
+  transition: none !important;
+}
+
 /* Шапка-пігулка лежить поверх сторінки: якорі й фокус зупиняються під нею, а не за нею. */
 main :where([id], a, button, input, textarea, select, [tabindex]) {
   scroll-margin-top: 5rem;
@@ -252,14 +270,6 @@ main :has(> [data-pinned]) {
   --color-text: #f2f5ff;
   --color-text-muted: #9fb0dc;
   --color-danger: #ff8a80;
-}
-
-/*
- * Інтро першого екрана (src/components/sections/HeroStage.tsx). Клас no-splash на <html> ставить скрипт у <head>,
- * якщо заставку вже показано в цій сесії: тоді вона не блимає на повторних відкриттях.
- */
-.no-splash [data-sc="splash"] {
-  display: none;
 }
 
 /*

@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Spotlight } from "./Spotlight";
+import { useId, useState, type ReactNode } from "react";
 
 export interface TestimonialCardProps {
   /** Текст відгуку. Лапки компонент додає сам. */
@@ -58,9 +57,6 @@ export interface TestimonialCardProps {
   className?: string;
 }
 
-const EASE = "cubic-bezier(.22,.8,.3,1)";
-const SPRING = "cubic-bezier(.34,1.56,.64,1)";
-
 const linkBase =
   "inline-flex items-center gap-2 self-start rounded-control text-caption-strong " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-3 " +
@@ -116,10 +112,8 @@ export function TestimonialCard({
   sourceLabel = "Opinia na Upwork",
   sourceDisabled = false,
   sourceDisabledReason,
-  revealDelay = 0,
   className,
 }: TestimonialCardProps) {
-  const rootRef = useRef<HTMLElement>(null);
   const reasonId = useId();
   const siteReasonId = useId();
   const originalId = useId();
@@ -131,56 +125,6 @@ export function TestimonialCard({
     .join("")
     .slice(0, 2)
     .toUpperCase();
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-
-    // Картка вже на екрані при завантаженні: не ховаємо її, щоб текст не блимав.
-    const box = el.getBoundingClientRect();
-    if (box.top < window.innerHeight && box.bottom > 0) return;
-
-    const starEls = Array.from(el.querySelectorAll<SVGElement>("[data-star]"));
-    // Ховаємо лише тоді, коли JS точно програє анімацію: без JS картка видима одразу.
-    el.style.opacity = "0";
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        el.style.opacity = "";
-        el.animate(
-          [
-            { opacity: 0, transform: "translateY(24px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 600, delay: revealDelay, easing: EASE, fill: "backwards" },
-        );
-        starEls.forEach((star, i) =>
-          star.animate(
-            [
-              { opacity: 0, transform: "scale(0)" },
-              { opacity: 1, transform: "scale(1)" },
-            ],
-            {
-              duration: 400,
-              delay: revealDelay + 300 + i * 70,
-              easing: SPRING,
-              fill: "backwards",
-            },
-          ),
-        );
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      el.style.opacity = "";
-    };
-  }, [revealDelay]);
 
   const showReason = sourceDisabled && Boolean(sourceDisabledReason);
   const showSiteReason = siteDisabled && Boolean(siteDisabledReason);
@@ -225,7 +169,6 @@ export function TestimonialCard({
 
   return (
     <figure
-      ref={rootRef}
       className={[
         "relative isolate flex flex-col gap-6 rounded-card border border-line bg-surface p-6 font-sans md:p-8",
         className,
@@ -233,7 +176,6 @@ export function TestimonialCard({
         .filter(Boolean)
         .join(" ")}
     >
-      <Spotlight />
       <div role="img" aria-label={`Ocena: ${stars} z 5`} className="flex gap-2">
         {Array.from({ length: 5 }, (_, i) => (
           <svg

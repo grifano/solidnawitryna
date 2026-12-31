@@ -5,11 +5,9 @@ import {
   useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
-  type RefObject,
 } from "react";
 import { Button } from "./Button";
 
@@ -94,52 +92,7 @@ const scrollerBase =
 // Поля панелі, якщо сторінка не передала свої (panelClassName).
 const panelDefault = "max-lg:px-4";
 
-/*
- * Коло розкривається за 700 мс із кривою заставки (HeroStage), пункти виринають
- * (прозорість і зсув 18 px) за 450 мс із кроком 70 мс.
- */
-const LIFT = "cubic-bezier(.7,0,.2,1)";
-const EASE = "cubic-bezier(.22,.8,.3,1)";
-const PANEL_MS = 700;
-const ITEM_MS = 450;
-const ITEM_STEP_MS = 70;
-const ITEMS_DELAY_MS = 300;
-
 const isNarrow = () => window.matchMedia("(width < 64rem)").matches;
-const isReduced = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Коло з центром у кнопці: закрите (радіус 0) і відкрите (до найдальшого кута екрана). */
-function circles(button: Element) {
-  const box = button.getBoundingClientRect();
-  const x = box.left + box.width / 2;
-  const y = box.top + box.height / 2;
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  );
-  return {
-    closed: { clipPath: `circle(0px at ${x}px ${y}px)` },
-    opened: { clipPath: `circle(${Math.ceil(radius)}px at ${x}px ${y}px)` },
-  };
-}
-
-function play(
-  store: RefObject<Animation[]>,
-  el: Element,
-  keyframes: Keyframe[],
-  options: KeyframeAnimationOptions,
-) {
-  const animation = el.animate(keyframes, options);
-  store.current.push(animation);
-  return animation;
-}
-
-function cancelAll(store: RefObject<Animation[]>) {
-  store.current.forEach((animation) => animation.cancel());
-  store.current = [];
-}
-
 /**
  * Навігація сайту: пункти меню. На вузькому екрані згортається в кнопку
  * «Menu», відкрите меню розкривається колом на весь екран і закривається клавішею Escape.
@@ -162,41 +115,10 @@ export function Navigation({
   const [edge, setEdge] = useState({ top: 0, left: 0, width: 0 });
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLSpanElement>(null);
-  const animations = useRef<Animation[]>([]);
 
   const close = useCallback(() => {
     setOpen(false);
-    const panel = panelRef.current;
-    const button = navRef.current?.querySelector("button");
-    if (!panel || !button || !isNarrow() || isReduced()) {
-      setShown(false);
-      return;
-    }
-    cancelAll(animations);
-    panel.querySelectorAll("[data-menu-item]").forEach((item) =>
-      play(animations, item, [{ opacity: 1 }, { opacity: 0 }], {
-        duration: 200,
-        easing: "ease-out",
-        fill: "forwards",
-      }),
-    );
-    // Коло стягується назад у кнопку.
-    const { closed, opened } = circles(button);
-    play(animations, panel, [opened, closed], {
-      duration: PANEL_MS,
-      easing: LIFT,
-      fill: "forwards",
-    }).onfinish = () => setShown(false);
-    // Підкреслення стягується справа наліво.
-    if (lineRef.current)
-      play(
-        animations,
-        lineRef.current,
-        [{ transform: "none" }, { transform: "scaleX(0)" }],
-        { duration: 300, easing: LIFT, fill: "forwards" },
-      );
+    setShown(false);
   }, []);
 
   function toggle() {
@@ -212,49 +134,6 @@ export function Navigation({
       setShown(true);
     }
   }
-
-  // Анімація відкриття. Layout-ефект, щоб перший кадр уже був із закритим колом.
-  useLayoutEffect(() => {
-    const panel = panelRef.current;
-    const button = navRef.current?.querySelector("button");
-    if (!open || !panel || !button || !isNarrow() || isReduced()) return;
-    cancelAll(animations);
-    const { closed, opened } = circles(button);
-    play(animations, panel, [closed, opened], {
-      duration: PANEL_MS,
-      easing: LIFT,
-      fill: "backwards",
-    });
-    // Підкреслення малюється зліва направо, коли коло вже дійшло до лого.
-    if (lineRef.current)
-      play(
-        animations,
-        lineRef.current,
-        [{ transform: "scaleX(0)" }, { transform: "none" }],
-        { duration: 600, delay: 200, easing: LIFT, fill: "backwards" },
-      );
-    panel.querySelectorAll("[data-menu-item]").forEach((item, index) =>
-      play(
-        animations,
-        item,
-        [
-          { opacity: 0, transform: "translateY(18px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        {
-          duration: ITEM_MS,
-          delay: ITEMS_DELAY_MS + index * ITEM_STEP_MS,
-          easing: EASE,
-          fill: "backwards",
-        },
-      ),
-    );
-  }, [open]);
-
-  // Коли список сховано, знімаємо залишки анімацій (fill: forwards після закриття).
-  useEffect(() => {
-    if (!shown) cancelAll(animations);
-  }, [shown]);
 
   useEffect(() => {
     if (!open) return;
@@ -342,7 +221,6 @@ export function Navigation({
       </Button>
       <div
         id={listId}
-        ref={panelRef}
         style={{ paddingTop: edge.top }}
         className={[panelBase, shown ? "" : "max-lg:hidden"].join(" ")}
       >
@@ -403,7 +281,6 @@ export function Navigation({
       {/* Підкреслення шапки: лежить рівно на її нижній межі й малюється, поки меню відкрите. */}
       {shown && (
         <span
-          ref={lineRef}
           aria-hidden="true"
           style={{ top: edge.top - 1, left: edge.left, width: edge.width }}
           className="fixed h-px origin-left bg-accent lg:hidden"

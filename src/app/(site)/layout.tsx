@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { BackgroundGrid } from "@/components/BackgroundGrid";
-import { CursorDot } from "@/components/CursorDot";
 import { Logo } from "@/components/Logo";
 import { PosterText } from "@/components/PosterText";
 import { PreviewBar } from "@/components/sections/PreviewBar";
@@ -58,17 +56,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={dmSans.variable} suppressHydrationWarning>
       {/* overflow-x-clip: портрет відкочується вправо з поворотом, його блок не має давати горизонтальний скрол. */}
       <body className="overflow-x-clip bg-canvas font-sans text-body text-text">
-        {/* Без JS інтро не грає: ховаємо заставку й портрет, показуємо готову сцену. Шапка тоді не їде за екраном. */}
+        {/* Без JS шапка не їде за екраном. */}
         <noscript>
           <style>
-            {`[data-sc="splash"],[data-sc="photo"],[data-sc="rings"],[data-sc="ctrls"]{display:none}[data-sc="scene"],[data-intro="by"]{opacity:1}[data-site-header]{position:static}[data-site-header-space]{display:none}`}
+            {`[data-site-header]{position:static}[data-site-header-space]{display:none}`}
           </style>
         </noscript>
-        {/* Заставку показуємо раз за сесію: на повторних відкриттях ховаємо її до гідратації. */}
-        <Script id="splash-seen" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem('sw-splash-seen')==='1')document.documentElement.classList.add('no-splash')}catch(e){}`}
-        </Script>
-        {/* Фонова сітка на весь сайт: лінії text-muted на 10 %, слід миші світлішає до 50 % (рішення 26.12.2026). */}
+        {/* Фонова сітка на весь сайт: лінії text-muted на 10 % (рішення 26.12.2026). */}
         <BackgroundGrid />
         <a
           href="#main"
@@ -94,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   sizes="2rem"
                   className="aspect-portrait size-8 rounded-control object-cover"
                 />
-                <span data-intro="by-text" className="text-caption whitespace-nowrap text-text-muted">
+                <span className="text-caption whitespace-nowrap text-text-muted">
                   by{" "}
                   <span className="text-body-strong block text-text md:inline">
                     Serhii Orlenko
@@ -194,8 +188,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <PreviewBar />
-        {/* Курсор-крапка: останньою, щоб лежала поверх усього (рішення 26.12.2026). */}
-        <CursorDot />
         {/* Клік по якорю на поточній сторінці завжди докручує до секції, повторний теж. */}
         <AnchorScroll />
         {/* Статистика відвідувань без cookies (рішення 27.12.2026). У розробці нічого не надсилає. */}
