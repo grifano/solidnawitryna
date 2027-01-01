@@ -456,23 +456,20 @@ main :has(> [data-pinned]) {
 
 /*
  * Питання, що розгортаються (src/components/Accordion.tsx): висота відповіді змінюється плавно.
- * Де браузер цього ще не вміє (interpolate-size), відповідь відкривається одразу.
+ * Рядок сітки росте від 0fr до 1fr: так висоту анімує й Safari, де немає interpolate-size.
+ * Де браузер не знає ::details-content, відповідь відкривається одразу.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .accordion-item {
-    interpolate-size: allow-keywords;
-  }
-
   .accordion-item::details-content {
-    height: 0;
-    overflow: clip;
+    display: grid;
+    grid-template-rows: 0fr;
     transition:
-      height 300ms ease-in-out,
-      content-visibility 300ms allow-discrete;
+      grid-template-rows 400ms ease-in-out,
+      content-visibility 400ms allow-discrete;
   }
 
   .accordion-item[open]::details-content {
-    height: auto;
+    grid-template-rows: 1fr;
   }
 }
 

@@ -56,13 +56,16 @@ export function Accordion({ items, defaultOpen = 0, className }: AccordionProps)
                 fill="none"
                 strokeWidth="3"
                 strokeLinecap="round"
-                className="size-6 stroke-accent transition-transform duration-300 ease-in-out group-open/item:rotate-45 motion-reduce:transition-none"
+                className="size-6 stroke-accent transition-transform duration-400 ease-in-out group-open/item:rotate-45 motion-reduce:transition-none"
               >
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </span>
           </summary>
-          <div className="pb-4 text-body text-text md:pr-8 md:pb-6">{answer}</div>
+          {/* Обгортка без відступів: інакше рядок сітки не стиснеться до нуля. */}
+          <div className="min-h-0 overflow-hidden">
+            <div className="pb-4 text-body text-text md:pr-8 md:pb-6">{answer}</div>
+          </div>
         </details>
       ))}
     </div>
