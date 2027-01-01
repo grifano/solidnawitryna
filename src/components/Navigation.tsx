@@ -1,5 +1,7 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import Link from "next/link";
 import {
   useCallback,
@@ -92,7 +94,18 @@ const scrollerBase =
 // Поля панелі, якщо сторінка не передала свої (panelClassName).
 const panelDefault = "max-lg:px-4";
 
+/*
+ * Коло росте від кнопки 400 мс і стягується назад за 300 мс, крива ease in-out.
+ * Це відповідь на натиск, тому швидше за появу блоків на сторінці (700 мс).
+ */
+const OPEN_S = 0.4;
+const CLOSE_S = 0.3;
+const CIRCLE_EASE = "power2.inOut";
+
 const isNarrow = () => window.matchMedia("(width < 64rem)").matches;
+const isReduced = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /**
  * Навігація сайту: пункти меню. На вузькому екрані згортається в кнопку
  * «Menu», відкрите меню розкривається колом на весь екран і закривається клавішею Escape.
@@ -115,11 +128,62 @@ export function Navigation({
   const [edge, setEdge] = useState({ top: 0, left: 0, width: 0 });
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
+  // Наскільки розкрите коло, від 0 до 1. Одне число на відкриття й закриття, тому повторний
+  // натиск посеред руху розвертає коло з того місця, де воно є.
+  const circle = useRef({ progress: 0 });
 
   const close = useCallback(() => {
     setOpen(false);
-    setShown(false);
+    // Із рухом список ховається, коли коло стягнулося (див. useGSAP нижче).
+    if (!isNarrow() || isReduced()) setShown(false);
   }, []);
+
+  // useGSAP працює як layout-ефект: перший кадр відкритого меню вже із закритим колом.
+  useGSAP(
+    () => {
+      const panel = panelRef.current;
+      const button = navRef.current?.querySelector("button");
+      if (!panel || !button || !shown) return;
+
+      const state = circle.current;
+      gsap.killTweensOf(state);
+      if (!isNarrow() || isReduced()) {
+        state.progress = open ? 1 : 0;
+        panel.style.clipPath = "";
+        return;
+      }
+
+      // Центр кола в кнопці, повний радіус — до найдальшого кута екрана.
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+      const draw = () => {
+        panel.style.clipPath = `circle(${state.progress * radius}px at ${x}px ${y}px)`;
+        if (lineRef.current)
+          lineRef.current.style.transform = `scaleX(${state.progress})`;
+      };
+
+      draw();
+      gsap.to(state, {
+        progress: open ? 1 : 0,
+        duration: open ? OPEN_S : CLOSE_S,
+        ease: CIRCLE_EASE,
+        onUpdate: draw,
+        onComplete: () => {
+          // Відкритому меню обрізка не потрібна: після повороту екрана коло було б замале.
+          if (open) panel.style.clipPath = "";
+          else setShown(false);
+        },
+      });
+    },
+    { dependencies: [open], scope: navRef },
+  );
 
   function toggle() {
     if (open) {
@@ -152,6 +216,8 @@ export function Navigation({
     // Екран став широким (поворот планшета): меню-панелі там немає, розблоковуємо сторінку.
     const wide = window.matchMedia("(width >= 64rem)");
     function handleWide() {
+      gsap.killTweensOf(circle.current);
+      circle.current.progress = 0;
       setOpen(false);
       setShown(false);
     }
@@ -221,6 +287,7 @@ export function Navigation({
       </Button>
       <div
         id={listId}
+        ref={panelRef}
         style={{ paddingTop: edge.top }}
         className={[panelBase, shown ? "" : "max-lg:hidden"].join(" ")}
       >
@@ -281,6 +348,7 @@ export function Navigation({
       {/* Підкреслення шапки: лежить рівно на її нижній межі й малюється, поки меню відкрите. */}
       {shown && (
         <span
+          ref={lineRef}
           aria-hidden="true"
           style={{ top: edge.top - 1, left: edge.left, width: edge.width }}
           className="fixed h-px origin-left bg-accent lg:hidden"

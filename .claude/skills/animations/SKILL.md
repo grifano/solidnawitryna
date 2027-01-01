@@ -27,6 +27,7 @@ Next не видаляє попередню сторінку, а ховає її
 | Ряд робіт, що їде за скролом | GSAP ScrollTrigger | `src/components/PinnedRow.tsx` |
 | Заливка фрази | GSAP ScrollTrigger | `src/components/StatementText.tsx` |
 | Напис у футері по літерах | GSAP | `src/components/PosterText.tsx` |
+| Мобільне меню: коло від кнопки, 400 мс, закриття 300 мс | GSAP | `src/components/Navigation.tsx` |
 | Наведення, фокус, натиск | лише Tailwind | сам компонент |
 | Перехід між сторінками | `ViewTransition` | `PageMotion.tsx` і `page-fade` у `globals.css` |
 
